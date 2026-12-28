@@ -129,7 +129,7 @@ function enter(){const g=+$("g").value,c=+$("c").value,no=+$("who").value;
  localStorage.setItem("lego-me",JSON.stringify(me));toast("입장했어요! 오늘도 질문부터 시작해요");render()}
 function needMe(){if(!me){$("app").innerHTML=entryCard();bindEntry();return true}return false}
 function autoFill(){const stu=(ROSTER[$("g").value+"-"+$("c").value]||[]).find(s=>+s.no===+$("who").value);if(stu&&$("autoName")){$("autoName").value=stu.name;$("autoTeam").value=(stu.team||"-")+"모둠"}}
-function bindEntry(){if($("who")){fillWho().then(autoFill);$("g").onchange=()=>fillWho().then(autoFill);$("c").onchange=()=>fillWho().then(autoFill);$("who").onchange=autoFill}}
+function bindEntry(){if($("who")){document.onkeydown=e=>{if(e.key==="Enter"&&view==="home"&&!me)enter()};fillWho().then(autoFill);$("g").onchange=()=>fillWho().then(autoFill);$("c").onchange=()=>fillWho().then(autoFill);$("who").onchange=autoFill}}
 function lessonPicker(){return `<div class="steps">${LESSONS().map(l=>`<button class="sub" style="${lesson===l.n?"outline:3px solid #3B63F6":""}" onclick="lesson=${l.n};render()">${l.n}차시 ${l.title}</button>`).join("")}</div>`}
 function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locked",!!me);if(!me&&view!=="home"&&view!=="admin"){view="home";toast("먼저 연구원으로 입장해 주세요")} 
  renderNav();if(me)gradeView=me.grade;const L=LESSONS()[lesson-1];
@@ -210,7 +210,7 @@ function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locke
   <p class="muted" style="margin-top:14px">기본 자료예요. 공식 수업 프레젠테이션·진행자 노트는 레고 교사 포털에서 확인해 첨삭해 주세요.</p></div>`}
  else if(view==="admin"){
   if(sessionStorage.getItem("lego-admin")!=="1"){
-   $("app").innerHTML=`<div class="card"><h2>⚙️ 로그인</h2><p class="muted" style="margin:8px 0">비밀번호를 입력해 주세요.</p><label>비밀번호</label><input id="pw" type="password"><p style="margin-top:16px"><button class="act" onclick="adminLogin()">로그인</button></p></div>`;return}
+   $("app").innerHTML=`<div class="card"><h2>⚙️ 로그인</h2><p class="muted" style="margin:8px 0">비밀번호를 입력해 주세요.</p><label>비밀번호</label><input id="pw" type="password" onkeydown="if(event.key==='Enter')adminLogin()"><p style="margin-top:16px"><button class="act" onclick="adminLogin()">로그인</button></p></div>`;return}
   const rows=db.notes.map(n=>`<tr><td>${n.grade}-${n.cls}</td><td>${n.lesson}차시</td><td>${n.team}모둠</td><td>${n.q||"-"}</td><td>${n.exp||"-"}</td></tr>`).join("");
   $("app").innerHTML=`<div class="card"><h2>⚙️ 활동 현황</h2><p class="muted" style="margin:8px 0 14px">탐구노트 ${db.notes.length}건 · 돌아보기 ${db.reviews.length}건 · 학급별/차시별 PDF는 인쇄에서 저장해요.</p>
   <h3 style="margin:16px 0 8px">📽️ 연결된 페이지</h3>
