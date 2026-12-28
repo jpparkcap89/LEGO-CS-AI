@@ -85,7 +85,7 @@ let db=JSON.parse(localStorage.getItem("lego-db")||'{"notes":[],"stamps":{},"rev
 const save=()=>localStorage.setItem("lego-db",JSON.stringify(db));
 function confetti(){for(let i=0;i<50;i++){const d=document.createElement("div");d.textContent=["🎉","⭐","🧱","✨"][i%4];d.style.cssText=`position:fixed;top:-30px;left:${Math.random()*100}vw;font-size:${16+Math.random()*16}px;z-index:20;pointer-events:none;transition:all ${1.4+Math.random()}s ease-in`;document.body.appendChild(d);requestAnimationFrame(()=>{d.style.top="105vh";d.style.transform=`rotate(${Math.random()*540-270}deg)`});setTimeout(()=>d.remove(),2600)}}
 function toast(t){const e=$("toast");e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,2200)}
-const NAV=[["home","🏠 홈"],["learn","🔍 배워요"],["note","🛠️ 탐구노트"],["stamp","🎯 미션 스탬프"],["review","⭐ 돌아보기"],["gallery","🖼️ 갤러리"],["slides","📽️ 수업 자료"],["admin","⚙️ 관리자"]];
+const NAV=[["home","🏠 홈"],["learn","🔍 배워요"],["note","🛠️ 탐구노트"],["stamp","🎯 미션 스탬프"],["review","⭐ 돌아보기"],["gallery","🖼️ 갤러리"],["build","🧩 조립 설명서"],["slides","📽️ 수업 자료"],["admin","⚙️ 관리자"]];
 function renderNav(){$("nav").innerHTML=NAV.map(([k,t])=>`<button class="${view===k?"on":""}" onclick="go('${k}')">${t}</button>`).join("")}
 function go(v){view=v;render()}
 function lessonCards(){return LESSONS().map(l=>`<div class="lesson" style="background:${l.color}"><span class="tag">${l.n}차시 · ${l.unit} · 40분</span><h3>${l.title}</h3><p>${l.goal}</p><p style="margin-top:10px"><button class="sub" onclick="lesson=${l.n};go('learn')">배워요 →</button></p></div>`).join("")}
@@ -135,6 +135,31 @@ function render(){
  else if(view==="gallery"){
   $("app").innerHTML=`<div class="card"><h2>🖼️ 우리 반 갤러리</h2><p class="muted" style="margin:8px 0 16px">모둠 탐구노트가 여기에 모여요.</p>
   ${db.notes.length?db.notes.slice().reverse().map(n=>`<div class="lesson" style="background:#f7f9ff;margin-bottom:12px"><span class="tag">${n.grade}학년 ${n.cls}반 ${n.team}모둠 · ${n.lesson}차시</span><h3>❓ ${n.q||"(질문 없음)"}</h3><p>예측: ${n.pred||"-"}<br>결과: ${n.res||"-"}<br>설명: ${n.exp||"-"}</p></div>`).join(""):'<p class="muted">아직 탐구노트가 없어요.</p>'}</div>`}
+ else if(view==="build"){
+  const builds={
+   "5-1":["컨트롤러와 모터 연결하기","웨이터 쟁반이 흔들리지 않게 낮게 조립하기","바퀴가 곧게 가는지 손으로 굴려 보기"],
+   "5-2":["알람 몸통과 바퀴 조립하기","소리·빛 부품이 잘 보이게 달기","도망갈 방향에 장애물이 없는지 확인하기"],
+   "5-3":["해양 보행 로봇 다리 조립하기","센서가 앞을 보게 달기","다리가 바닥에 닿는지 시험하기"],
+   "5-4":["댄스 파트너 팔·몸통 조립하기","모터가 팔을 흔들 수 있게 연결하기","카메라가 나를 볼 수 있게 기기 세우기"],
+   "5-5":["발표 작품 최종 조립하기","움직이는 부분이 걸리지 않는지 확인하기","발표 순서대로 시연 연습하기"],
+   "6-1":["놀이기구 회전축 조립하기","떨어지는 부분이 안전하게 멈추게 하기","중첩 루프 속도를 단계별로 시험하기"],
+   "6-2":["골대와 막는 팔 조립하기","센서가 공을 감지하게 달기","점수 표시가 잘 보이는지 확인하기"],
+   "6-3":["음악 기계 회전 부분 조립하기","소리 부품 위치 정하기","함수별로 동작 나눠 시험하기"],
+   "6-4":["댄스 트레이너 팔·몸통 조립하기","포즈 학습용 카메라 각도 맞추기","학습 예시를 골고루 모으기"],
+   "6-5":["포즈 암호 작품 최종 조립하기","센서·모터 연결 다시 확인하기","발표 시연 동선 연습하기"],
+  };
+  const steps=builds[gradeView+"-"+lesson]||[];
+  $("app").innerHTML=`<div class="card">${lessonPicker()}
+  <div class="steps"><button class="sub" style="${gradeView===5?"outline:3px solid #3B63F6":""}" onclick="gradeView=5;render()">5학년</button><button class="sub" style="${gradeView===6?"outline:3px solid #3B63F6":""}" onclick="gradeView=6;render()">6학년</button></div>
+  <span class="tag">${gradeView}학년 ${L.n}차시 · ${L.unit}</span><h2>🧩 ${L.title} 조립 설명서</h2>
+  <p class="muted" style="margin:8px 0 16px">빌더가 주도하고, 질문장은 순서를 읽고, 코더는 연결을 확인하고, 기록관은 체크해요.</p>
+  <div class="grid g2">
+  <div class="lesson" style="background:#eef3ff"><h3>준비물 체크</h3><p>☐ 키트 1세트<br>☐ 컨트롤러·모터·센서<br>☐ Coding Canvas 기기 1대<br>☐ 탐구노트 열기</p></div>
+  <div class="lesson" style="background:#fff3e0"><h3>안전 약속</h3><p>브릭이 떨어지면 바로 줍기<br>모터가 돌 때 손가락 넣지 않기<br>다 조립한 뒤 전원 켜기</p></div></div>
+  <h3 style="margin:20px 0 10px">조립 순서</h3>
+  ${steps.map((t,i)=>`<div class="q" style="margin-bottom:10px"><b>${i+1}단계</b> · ${t}<br><label style="margin:8px 0 0"><input type="checkbox" style="width:auto"> 했어요</label></div>`).join("")}
+  <div class="q">공식 조립 그림은 Coding Canvas 수업 화면과 레고 교사 포털 자료에서 확인해요. 그림과 다르게 조립했다면 탐구노트에 이유를 적어 보세요.</div>
+  <p style="margin-top:16px"><button class="act" onclick="go('note')">탐구노트로 가기 →</button></p></div>`}
  else if(view==="slides"){
   const slides=[
    ["표지",`🧱 ${gradeView}학년 ${L.n}차시<br>${L.title}`,`${L.unit} · 40분 · 4인 1조`],
