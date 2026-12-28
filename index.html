@@ -113,22 +113,23 @@ function go(v){view=v;render()}
 function lessonCards(){return LESSONS().map(l=>`<div class="lesson" style="background:${l.color}"><span class="tag">${l.n}차시 · ${l.unit} · 40분</span><h3>${l.title}</h3><p>${l.goal}</p><p style="margin-top:10px"><button class="sub" onclick="lesson=${l.n};go('learn')">배워요 →</button></p></div>`).join("")}
 function entryCard(){
  if(me) return `<div class="card"><h3>🚀 ${me.grade}학년 ${me.cls}반 ${me.no}번 ${me.name} · ${me.team}모둠</h3><p class="muted" style="margin:8px 0 14px">오늘 역할은 차시마다 순환해요: ${ROLES.join(" → ")}</p><button class="sub" onclick="me=null;localStorage.removeItem('lego-me');render()">다른 학생으로 입장</button></div>`;
- return `<div class="card entryCard"><h3>🚀 연구원으로 입장</h3><div class="entrySteps"><span>1 학년·반</span><span>2 모둠</span><span>3 내 이름</span><span>4 입장</span></div><p class="muted" style="margin-top:6px">명단에서 내 이름을 선택해요. (미리보기 샘플 명단 · 실제 운영은 명단 시트 연동)</p>
+ return `<div class="card entryCard"><h3>🚀 연구원으로 입장</h3><div class="entrySteps"><span>1 학년·반</span><span>2 번호</span><span>3 이름·모둠 자동</span><span>4 입장</span></div><p class="muted" style="margin-top:6px">학년·반·번호를 고르면 이름과 모둠이 자동으로 입력돼요. (미리보기 샘플 명단 · 실제 운영은 명단 시트 연동)</p>
  <div class="grid g3"><div><label>학년</label><select id="g"><option>5</option><option>6</option></select></div>
  <div><label>반</label><select id="c"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
- <div><label>모둠 (1~7)</label><select id="team">${[1,2,3,4,5,6,7].map(i=>`<option>${i}</option>`).join("")}</select></div></div>
- <label>이름 선택</label><select id="who"></select>
+ <div><label>번호</label><select id="who"></select></div></div>
+ <div class="grid g3"><div><label>이름 (자동)</label><input id="autoName" readonly placeholder="번호를 고르면 나와요"></div><div><label>모둠 (자동)</label><input id="autoTeam" readonly placeholder="자동 입력"></div></div>
  <p style="margin-top:18px"><button class="act" onclick="enter()">입장하기</button></p></div>`;
 }
 async function fillWho(){const k=$("g").value+"-"+$("c").value;
  if(API_URL){try{const d=await apiGet(`action=roster&grade=${$("g").value}&cls=${$("c").value}`);
-  if(d.ok&&d.roster.length){ROSTER[k]=d.roster;$("who").innerHTML=d.roster.map(s=>`<option value="${s.no}">${s.no}번 ${s.name}</option>`).join("");return}}catch(e){}}
- $("who").innerHTML=ROSTER[k].map(s=>`<option value="${s.no}">${s.no}번 ${s.name}</option>`).join("")}
+  if(d.ok&&d.roster.length){ROSTER[k]=d.roster;$("who").innerHTML=d.roster.map(s=>`<option value="${s.no}">${s.no}번</option>`).join("");return}}catch(e){}}
+ $("who").innerHTML=ROSTER[k].map(s=>`<option value="${s.no}">${s.no}번</option>`).join("")}
 function enter(){const g=+$("g").value,c=+$("c").value,no=+$("who").value;
- const stu=ROSTER[g+"-"+c].find(s=>+s.no===no);me={grade:g,cls:c,no,name:stu.name,team:stu.team||+$("team").value};
+ const stu=ROSTER[g+"-"+c].find(s=>+s.no===no);me={grade:g,cls:c,no,name:stu.name,team:stu.team||1};
  localStorage.setItem("lego-me",JSON.stringify(me));toast("입장했어요! 오늘도 질문부터 시작해요");render()}
 function needMe(){if(!me){$("app").innerHTML=entryCard();bindEntry();return true}return false}
-function bindEntry(){if($("who")){fillWho();$("g").onchange=fillWho;$("c").onchange=fillWho}}
+function autoFill(){const stu=(ROSTER[$("g").value+"-"+$("c").value]||[]).find(s=>+s.no===+$("who").value);if(stu&&$("autoName")){$("autoName").value=stu.name;$("autoTeam").value=(stu.team||"-")+"모둠"}}
+function bindEntry(){if($("who")){fillWho().then(autoFill);$("g").onchange=()=>fillWho().then(autoFill);$("c").onchange=()=>fillWho().then(autoFill);$("who").onchange=autoFill}}
 function lessonPicker(){return `<div class="steps">${LESSONS().map(l=>`<button class="sub" style="${lesson===l.n?"outline:3px solid #3B63F6":""}" onclick="lesson=${l.n};render()">${l.n}차시 ${l.title}</button>`).join("")}</div>`}
 function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locked",!!me);if(!me&&view!=="home"&&view!=="admin"){view="home";toast("먼저 연구원으로 입장해 주세요")} 
  renderNav();if(me)gradeView=me.grade;const L=LESSONS()[lesson-1];
