@@ -50,6 +50,17 @@ function doGet(e) {
   CB_=(e.parameter.callback||'').replace(/[^A-Za-z0-9_]/g,'');
   const action = (e.parameter.action || '');
   try {
+    if (action === 'img') {
+      const f = e.parameter.f || '';
+      if (!/^[56]-[1-4]-page-[1-3]\.png$/.test(f)) {
+        return json_({ ok: false, error: 'invalid filename' });
+      }
+      const folder = DriveApp.getFolderById('1fC5YxK16aAZi2ya8zPDIhUoy36iWMza8');
+      const files = folder.getFilesByName(f);
+      if (!files.hasNext()) return json_({ ok: false, error: 'image not found' });
+      const bytes = files.next().getBlob().getBytes();
+      return json_({ ok: true, data: 'data:image/png;base64,' + Utilities.base64Encode(bytes) });
+    }
     if (action === 'roster') {
       // 명단: 학년/반으로 거른 이름 목록만 반환
       const g = e.parameter.grade, c = e.parameter.cls;
