@@ -80,8 +80,19 @@ footer{text-align:center;color:#8a97b5;padding:10px 0 30px;font-size:13px}
 .askBox{margin-top:12px;padding-top:12px;border-top:1px solid #f0d9a8}
 @media print{nav,header p,.rule,button{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
 .bInfo{display:grid;gap:8px;margin:12px 0 16px}.bInfo p{border-radius:14px;padding:9px 14px;font-size:14px;line-height:1.6;color:#44547a}.bInfo b{color:#1e2a4a;margin-right:6px}.bInfo span{display:inline-block;margin-right:10px}
-.buildLink{display:inline-block;margin:14px 0 20px;padding:12px 18px;border-radius:14px;background:#294fcf;color:white;text-decoration:none;font-weight:700}
-.buildLink:hover{text-decoration:underline}
+.guideViewer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin:16px 0;background:#eef3ff;border-radius:16px;padding:10px}
+.guidePages{display:flex;flex-direction:column;gap:8px;position:sticky;top:12px;align-self:start}
+.guideViewer button{border:none;border-radius:12px;background:white;color:#294fcf;font:inherit;font-weight:700;cursor:pointer;padding:10px;min-height:44px}
+.guideViewer button[aria-current=page],.guideViewer .guideOpen{background:#294fcf;color:white}
+.guideViewer button:disabled{opacity:.45;cursor:default}
+.guideViewer img{display:block;width:100%;margin:auto;background:white}
+.guideDialog{margin:auto;border:0;border-radius:16px;width:96vw;height:94dvh}
+.guideDialog::backdrop{background:#101833cc}
+.guideZoom{height:100%;display:flex;flex-direction:column;background:#172343;color:white}
+.guideBar{display:flex;align-items:center;justify-content:center;gap:8px;flex-wrap:wrap;padding:10px}
+.guideScroll{overflow:auto;flex:1}
+.guideScroll img{max-width:1200px}
+.guideZoom.expanded{position:fixed;inset:0}
 .buildSteps{margin:8px 0 16px;padding:14px;border-radius:14px;background:#eef3ff;line-height:1.65;word-break:keep-all}
 .buildSteps p+p{margin-top:8px}
 @media(min-width:700px){.bInfo{grid-template-columns:1fr 1fr}}
@@ -241,10 +252,7 @@ function needMe(){if(!me){$("app").innerHTML=entryCard();bindEntry();return true
 function autoFill(){if(!$("who"))return;const no=$("who").value,stu=no?(ROSTER[$("gradeSel").value+"-"+$("c").value]||[]).find(s=>+s.no===+no):null;$("autoName").value=stu?stu.name:"";$("autoTeam").value=stu?(stu.team||"-")+"모둠":"";$("entryConfirm").textContent=stu?`${stu.name} 학생, 본인이 맞나요?`:"";$("enterBtn").disabled=!stu}
 function bindEntry(){if($("who")){if($("gradeSel"))$("gradeSel").value=gradeView;document.onkeydown=e=>{if(e.key==="Enter"&&view==="home"&&!me)enter()};fillWho().then(autoFill);;$("c").onchange=()=>fillWho().then(autoFill);$("who").onchange=autoFill}}
 function lessonPicker(){return `<div class="steps">${LESSONS().map(l=>`<button class="sub" style="${lesson===l.n?"outline:3px solid #3B63F6":""}" onclick="lesson=${l.n};render()">${l.n}차시 ${l.title}</button>`).join("")}</div>`}
-const buildSlugs={
- "5-1":"robot-food-service","5-2":"wake-up-call","5-3":"game-on","5-4":"dance-partner",
- "6-1":"drop-from-the-top","6-2":"save-or-score","6-3":"funky-functions","6-4":"dance-trainer"
-};
+const guideCounts={"5-1":2,"5-2":2,"5-3":2,"5-4":2,"6-1":3,"6-2":2,"6-3":2,"6-4":2};
 const coding={
  "5-1":"앞으로 가기 → 멈춰서 배달 알리기 → 돌아오기",
  "5-2":"알람 소리와 움직임 반복하기 → 방향 바꾸고 멈추기",
@@ -257,13 +265,58 @@ const coding={
  "6-4":"포즈별 예시 모으기 → AI 학습시키기 → 새 포즈로 동작 시험하기",
  "6-5":"맞힌 암호 포즈 세기 → 모두 맞히면 잠금 열기"
 };
+function guidePath(key,page){return `images/${key}/page-${page}.png`}
+function selectGuide(page){
+ const viewer=$("guideViewer"),key=viewer.dataset.key,count=guideCounts[key];
+ if(page<1||page>count)return;
+ viewer.dataset.page=page;
+ viewer.querySelectorAll(".guidePages [data-page]").forEach(b=>b.setAttribute("aria-current",Number(b.dataset.page)===page?"page":"false"));
+ viewer.querySelectorAll("img").forEach(img=>{
+  img.src=guidePath(key,page);
+  img.alt=`${key} 조립 설명서 ${page}쪽`;
+ });
+ $("guidePosition").textContent=`${page} / ${count}쪽`;
+ $("guidePrev").disabled=page===1;
+ $("guideNext").disabled=page===count;
+ $("guideScroll").scrollTop=0;
+}
+function openGuide(){
+ selectGuide(Number($("guideViewer").dataset.page));
+ $("guideDialog").showModal();
+}
+async function toggleGuideScreen(){
+ const panel=$("guideZoom");
+ if(document.fullscreenElement===panel)return document.exitFullscreen();
+ try{await panel.requestFullscreen()}
+ catch{panel.classList.toggle("expanded")}
+ updateGuideScreen();
+}
+function updateGuideScreen(){
+ const panel=$("guideZoom");
+ $("guideScreen").textContent=document.fullscreenElement===panel||panel.classList.contains("expanded")?"전체 화면 종료":"전체 화면";
+}
 function buildGuide(key){
- const slug=buildSlugs[key];
- if(!slug)return `<p class="buildSteps">발표 차시에는 별도 조립 설명서가 없어요. 모둠 작품의 연결과 동작을 함께 확인해요.</p>`;
- return `<a class="buildLink" href="https://teach.legoeducation.com/ko-kr/computer-science/lesson/${slug}/building-instructions" target="_blank" rel="noopener noreferrer">공식 조립 설명서 열기 ↗ <small>(새 창)</small></a>
+ const count=guideCounts[key];
+ if(!count)return `<p class="buildSteps">발표 차시에는 별도 조립 설명서가 없어요. 모둠 작품의 연결과 동작을 함께 확인해요.</p>`;
+ return `<div class="guideViewer" id="guideViewer" data-key="${key}" data-page="1">
+ <div class="guidePages">
+ ${Array.from({length:count},(_,i)=>`<button data-page="${i+1}" aria-current="${i===0?"page":"false"}" onclick="selectGuide(${i+1})">${i+1}쪽</button>`).join("")}
+ <button class="guideOpen" onclick="openGuide()">전체 보기</button></div>
+ <img src="${guidePath(key,1)}" alt="${key} 조립 설명서 1쪽">
+ <dialog class="guideDialog" id="guideDialog" aria-label="조립 설명서 확대" onclose="$('guideZoom').classList.remove('expanded');updateGuideScreen()">
+ <div class="guideZoom" id="guideZoom" onfullscreenchange="updateGuideScreen()">
+ <div class="guideBar">
+ <button id="guidePrev" onclick="selectGuide(Number($('guideViewer').dataset.page)-1)">이전</button>
+ <span id="guidePosition" aria-live="polite"></span>
+ <button id="guideNext" onclick="selectGuide(Number($('guideViewer').dataset.page)+1)">다음</button>
+ <button id="guideScreen" onclick="toggleGuideScreen()">전체 화면</button>
+ <button onclick="if(document.fullscreenElement)document.exitFullscreen();$('guideDialog').close()">닫기</button>
+ </div>
+ <div class="guideScroll" id="guideScroll"><img alt=""></div>
+ </div></dialog></div>
  <h3>모둠 역할</h3>
  <div class="buildSteps">
- <p><b>나눠 조립하기</b>　🔵 파랑 · 🔴 빨강 · 🟢 초록 · 🟡 노랑 중 한 색씩 맡아요. 설명서 웹페이지에서 내 미니피겨 색상의 섹션을 찾아 단계별 그림을 따라 조립해요.</p>
+ <p><b>나눠 조립하기</b>　🔵 파랑 · 🔴 빨강 · 🟢 초록 · 🟡 노랑 중 한 색씩 맡아요. 설명서 그림에서 내 미니피겨 색상의 섹션을 찾아 단계별 그림을 따라 조립해요.</p>
  <p><b>합치기</b>　각자 조립한 부분을 하나로 합치고 잘 움직이는지 확인해요.</p>
  <p><b>다듬기</b>　둘씩 짝을 지어 한 명은 조립, 한 명은 코딩을 맡아요. 5분마다 서로 역할을 바꿔요.</p>
  </div>`;
