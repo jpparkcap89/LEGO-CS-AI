@@ -104,7 +104,7 @@ let db=JSON.parse(localStorage.getItem("lego-db")||'{"notes":[],"stamps":{},"rev
 const save=()=>localStorage.setItem("lego-db",JSON.stringify(db));
 function confetti(){for(let i=0;i<50;i++){const d=document.createElement("div");d.textContent=["🎉","⭐","💙","✨"][i%4];d.style.cssText=`position:fixed;top:-30px;left:${Math.random()*100}vw;font-size:${16+Math.random()*16}px;z-index:20;pointer-events:none;transition:all ${1.4+Math.random()}s ease-in`;document.body.appendChild(d);requestAnimationFrame(()=>{d.style.top="105vh";d.style.transform=`rotate(${Math.random()*540-270}deg)`});setTimeout(()=>d.remove(),2600)}}
 function toast(t){const e=$("toast");e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,2200)}
-const NAV=[["home","🏠 홈"],["learn","🔍 배워요"],["note","🛠️ 탐구노트"],["stamp","🎯 미션 스탬프"],["review","⭐ 돌아보기"],["gallery","🖼️ 갤러리"],["build","🧩 조립 설명서"],["slides","📽️ 수업 자료"],["admin","⚙️ 관리자"]];
+const NAV=[["home","🏠 홈"],["learn","🔍 배워요"],["note","🛠️ 탐구노트"],["stamp","🎯 미션 스탬프"],["review","⭐ 돌아보기"],["gallery","🖼️ 갤러리"],["build","🧩 조립 설명서"],["slides","📽️ 수업 자료"],["admin","🍎 선생님"]];
 function renderNav(){const nav=$("nav");const old=nav.querySelector("button.on");const oldL=old?old.offsetLeft:6,oldW=old?old.offsetWidth:60;
 nav.innerHTML='<span id="navPill"></span>'+NAV.map(([k,t])=>`<button class="${view===k?"on":""}" onclick="go('${k}')">${t}</button>`).join("");
 const pill=$("navPill"),cur=nav.querySelector("button.on");pill.style.left=oldL+"px";pill.style.width=oldW+"px";
@@ -209,7 +209,7 @@ function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locke
   <p class="muted" style="margin-top:14px">기본 자료예요. 공식 수업 프레젠테이션·진행자 노트는 레고 교사 포털에서 확인해 첨삭해 주세요.</p></div>`}
  else if(view==="admin"){
   if(sessionStorage.getItem("lego-admin")!=="1"){
-   $("app").innerHTML=`<div class="card"><h2>⚙️ 관리자 로그인</h2><p class="muted" style="margin:8px 0">교사 전용이에요. (미리보기 비밀번호: 1234 · 실제 운영은 Apps Script 서버 검증)</p><label>비밀번호</label><input id="pw" type="password"><p style="margin-top:16px"><button class="act" onclick="adminLogin()">로그인</button></p></div>`;return}
+   $("app").innerHTML=`<div class="card"><h2>🍎 선생님 로그인</h2><p class="muted" style="margin:8px 0">선생님 전용이에요. 설정하신 비밀번호를 입력해 주세요.</p><label>비밀번호</label><input id="pw" type="password"><p style="margin-top:16px"><button class="act" onclick="adminLogin()">로그인</button></p></div>`;return}
   const rows=db.notes.map(n=>`<tr><td>${n.grade}-${n.cls}</td><td>${n.lesson}차시</td><td>${n.team}모둠</td><td>${n.q||"-"}</td><td>${n.exp||"-"}</td></tr>`).join("");
   $("app").innerHTML=`<div class="card"><h2>⚙️ 활동 현황</h2><p class="muted" style="margin:8px 0 14px">탐구노트 ${db.notes.length}건 · 돌아보기 ${db.reviews.length}건 · 학급별/차시별 PDF는 인쇄에서 저장해요.</p>
   <h3 style="margin:16px 0 8px">📽️ 연결된 페이지</h3>
@@ -223,7 +223,7 @@ function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locke
 function saveNote(){const payload={action:"saveNote",key:Date.now()+"-"+Math.random().toString(36).slice(2,8),grade:me.grade,cls:me.cls,team:me.team,lesson,q:$("q").value,pred:$("pred").value,res:$("res").value,exp:$("exp").value};if(API_URL)apiPost(payload).catch(()=>toast("시트 저장 실패, 기기에 임시 저장했어요"));db.notes.push({grade:me.grade,cls:me.cls,team:me.team,lesson,q:$("q").value,pred:$("pred").value,res:$("res").value,exp:$("exp").value,at:Date.now()});save();confetti();toast("탐구노트 저장했어요 🎉");go("gallery")}
 function saveReview(){const payload={action:"saveReview",key:Date.now()+"-"+Math.random().toString(36).slice(2,8),grade:me.grade,cls:me.cls,no:me.no,name:me.name,team:me.team,lesson,one:$("one").value,whatif:$("whatif").value,next:$("next").value};if(API_URL)apiPost(payload).catch(()=>toast("시트 저장 실패, 기기에 임시 저장했어요"));db.reviews.push({grade:me.grade,cls:me.cls,no:me.no,lesson,one:$("one").value,whatif:$("whatif").value,next:$("next").value,at:Date.now()});save();toast("돌아보기 저장했어요 ⭐")}
 function stamp(n){const k=me.grade+"-"+me.cls+"-"+me.no;db.stamps[k]=db.stamps[k]||[];if(!db.stamps[k].includes(n)){db.stamps[k].push(n);if(API_URL)apiPost({action:"stamp",grade:me.grade,cls:me.cls,no:me.no,name:me.name,lesson:n,kind:"개인"}).catch(()=>{})}save();confetti();toast("스탬프 획득! 🏅");render()}
-function adminLogin(){if($("pw").value==="1234"){sessionStorage.setItem("lego-admin","1");render()}else toast("비밀번호를 확인해 주세요")}
+async function adminLogin(){try{const d=await apiPost({action:"admin",pw:$("pw").value});if(d&&d.ok){window.adminData=d;sessionStorage.setItem("lego-admin","1");render()}else toast("비밀번호를 확인해 주세요")}catch(e){toast("서버 연결을 확인해 주세요")}}
 render();
 </script>
 </body>
