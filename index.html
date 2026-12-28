@@ -79,30 +79,12 @@ footer{text-align:center;color:#8a97b5;padding:10px 0 30px;font-size:13px}
 .flow li,.roleGrid>div{border-radius:18px;padding:16px;line-height:1.6}.flow p,.roleGrid p{margin-top:4px}.roleGrid>div{background:#fff;border:1px solid #e6ecf5}.roleGrid b{color:#3B63F6}
 .askBox{margin-top:12px;padding-top:12px;border-top:1px solid #f0d9a8}
 @media print{nav,header p,.rule,button{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
-/* 조립 설명서(build): bInfo·bPlan / 수업 자료(slides) 단계별 그림: 나머지 b* */
-.bPlan{list-style:none;display:grid;gap:8px}.bPlan label{display:flex;align-items:center;gap:10px;min-height:48px;margin:0;padding:8px 14px;border:1px solid #e6ecf5;border-radius:14px;background:#fff;font-size:15px;line-height:1.4;word-break:keep-all;cursor:pointer}.bPlan i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;background:#eef3ff;color:#3B63F6}.bPlan input{flex:none;width:20px;height:20px;margin-left:auto}
-.bSub{margin:0 0 8px;font-size:15px}.bList+.bSub{margin-top:16px}
 .bInfo{display:grid;gap:8px;margin:12px 0 16px}.bInfo p{border-radius:14px;padding:9px 14px;font-size:14px;line-height:1.6;color:#44547a}.bInfo b{color:#1e2a4a;margin-right:6px}.bInfo span{display:inline-block;margin-right:10px}
-.bWrap{display:grid;gap:16px;align-items:start}
-.bList{list-style:none;display:grid;gap:8px}
-.bItem{border:2px solid #e6ecf5;border-radius:16px;background:#fff;overflow:hidden;transition:border-color .2s,background .2s}
-.bItem.on{border-color:#3B63F6;background:#eef3ff}
-.bPick{display:flex;gap:10px;align-items:center;width:100%;min-height:48px;padding:10px 12px;border:none;background:none;font:inherit;font-size:15px;font-weight:700;line-height:1.4;color:#1e2a4a;text-align:left;word-break:keep-all;cursor:pointer}
-.bPick i{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:14px;background:#eef3ff;color:#3B63F6}.bItem.on .bPick i{background:#3B63F6;color:#fff}
-.bFig{border:1px solid #e6ecf5;border-radius:20px;background:#fff;overflow:hidden}.bFig svg,.bStage svg{display:block;width:100%;height:auto}
-.bBar{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-top:1px solid #e6ecf5;font-size:13px}.bBar button{flex:none}
-.bNote{font-size:14px;line-height:1.6;margin-top:14px}
-#bModal{width:min(1200px,94vw);max-width:none;max-height:94vh;margin:auto;padding:0;border:none;border-radius:24px;overflow:hidden;color:inherit;box-shadow:0 30px 80px rgba(30,42,74,.35)}#bModal::backdrop{background:rgba(30,42,74,.6)}
-.bBox{display:flex;flex-direction:column;max-height:94vh;background:#fff}
-.bTop,.bNav{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 16px;flex:none}.bTop div{display:flex;gap:8px;flex:none}
-.bStage{flex:1 1 auto;min-height:0;display:flex;align-items:center;justify-content:center}.bStage svg{max-height:calc(94vh - 150px)}
-.bBox:fullscreen{width:100vw;height:100vh;max-height:none}.bBox:fullscreen .bStage svg,#bModal.full .bStage svg{height:100%;max-height:none}
-#bModal.full{width:100vw;height:100vh;height:100dvh;max-height:none;border-radius:0}#bModal.full .bBox{height:100%;max-height:none}
-.bNav button[aria-disabled=true]{opacity:.4;cursor:default}
-.bPick:focus-visible,.bBar button:focus-visible,#bModal button:focus-visible{outline:3px solid #E7A01C;outline-offset:-3px}
-@media(min-width:700px){.bInfo{grid-template-columns:1fr 1fr}.bWrap{grid-template-columns:minmax(210px,290px) minmax(0,1fr)}}
-@media(max-width:520px){.bTop,.bNav{padding:10px}.bTop button,.bNav button{padding:10px 13px;font-size:14px}}
-@media print{.bPick{display:flex}}
+.buildLink{display:inline-block;margin:14px 0 20px;padding:12px 18px;border-radius:14px;background:#294fcf;color:white;text-decoration:none;font-weight:700}
+.buildLink:hover{text-decoration:underline}
+.buildSteps{margin:8px 0 16px;padding:14px;border-radius:14px;background:#eef3ff;line-height:1.65;word-break:keep-all}
+.buildSteps p+p{margin-top:8px}
+@media(min-width:700px){.bInfo{grid-template-columns:1fr 1fr}}
 </style>
 </head>
 <body>
@@ -259,188 +241,33 @@ function needMe(){if(!me){$("app").innerHTML=entryCard();bindEntry();return true
 function autoFill(){if(!$("who"))return;const no=$("who").value,stu=no?(ROSTER[$("gradeSel").value+"-"+$("c").value]||[]).find(s=>+s.no===+no):null;$("autoName").value=stu?stu.name:"";$("autoTeam").value=stu?(stu.team||"-")+"모둠":"";$("entryConfirm").textContent=stu?`${stu.name} 학생, 본인이 맞나요?`:"";$("enterBtn").disabled=!stu}
 function bindEntry(){if($("who")){if($("gradeSel"))$("gradeSel").value=gradeView;document.onkeydown=e=>{if(e.key==="Enter"&&view==="home"&&!me)enter()};fillWho().then(autoFill);;$("c").onchange=()=>fillWho().then(autoFill);$("who").onchange=autoFill}}
 function lessonPicker(){return `<div class="steps">${LESSONS().map(l=>`<button class="sub" style="${lesson===l.n?"outline:3px solid #3B63F6":""}" onclick="lesson=${l.n};render()">${l.n}차시 ${l.title}</button>`).join("")}</div>`}
-/* 차시별 조립 순서 3단계. 조립 설명서(목록)와 수업 자료(그림)가 함께 쓴다 */
-const BUILDS={
- "5-1":["컨트롤러와 모터 연결하기","웨이터 쟁반이 흔들리지 않게 낮게 조립하기","바퀴가 곧게 가는지 손으로 굴려 보기"],
- "5-2":["알람 몸통과 바퀴 조립하기","소리·빛 부품이 잘 보이게 달기","도망갈 방향에 장애물이 없는지 확인하기"],
- "5-3":["해양 보행 로봇 다리 조립하기","센서가 앞을 보게 달기","다리가 바닥에 닿는지 시험하기"],
- "5-4":["댄스 파트너 팔·몸통 조립하기","모터가 팔을 흔들 수 있게 연결하기","카메라가 나를 볼 수 있게 기기 세우기"],
- "5-5":["발표 작품 최종 조립하기","움직이는 부분이 걸리지 않는지 확인하기","발표 순서대로 시연 연습하기"],
- "6-1":["놀이기구 회전축 조립하기","떨어지는 부분이 안전하게 멈추게 하기","중첩 루프 속도를 단계별로 시험하기"],
- "6-2":["골대와 막는 팔 조립하기","센서가 공을 감지하게 달기","점수 표시가 잘 보이는지 확인하기"],
- "6-3":["음악 기계 회전 부분 조립하기","소리 부품 위치 정하기","함수별로 동작 나눠 시험하기"],
- "6-4":["댄스 트레이너 팔·몸통 조립하기","포즈 학습용 카메라 각도 맞추기","학습 예시를 골고루 모으기"],
- "6-5":["포즈 암호 작품 최종 조립하기","센서·모터 연결 다시 확인하기","발표 시연 동선 연습하기"],
+const buildSlugs={
+ "5-1":"robot-food-service","5-2":"wake-up-call","5-3":"game-on","5-4":"dance-partner",
+ "6-1":"drop-from-the-top","6-2":"save-or-score","6-3":"funky-functions","6-4":"dance-trainer"
 };
-/* 차시별 코딩 단계. steps: 단계 제목, stacks: 블록 묶음 목록(묶음마다 한 줄로 쌓음)
- 블록: [넣는 단계, 종류(CKIND), 글자, [안쪽 블록], [아니면 블록]]. 감싸는 블록이 나중 단계면 그 전에는 안쪽 블록만 보인다 */
-const CODE={
- "5-1":{steps:["시작 블록 아래에 앞으로 가기 넣기","멈춰서 배달 알리기","되돌아오기까지 순서 완성하기"],stacks:[[
-  [1,"start","시작하면"],[1,"motor","앞으로 3초 가기"],[2,"motor","멈추기"],[2,"sound","“배달 왔어요” 소리 내기"],[2,"wait","3초 기다리기"],[3,"motor","뒤로 3초 가기"],[3,"motor","멈추기"]]]},
- "5-2":{steps:["알람 소리와 움직임을 한 번 넣기","반복 블록으로 감싸기","방향 바꾸기와 멈추기 넣기"],stacks:[[
-  [1,"start","시작하면"],[2,"loop","5번 반복하기",[[1,"sound","알람 소리 내기"],[1,"motor","앞으로 1초 가기"],[3,"motor","옆으로 돌기"]]],[3,"motor","멈추기"]]]},
- "5-3":{steps:["앞으로 걷기 넣기","센서 조건으로 동작 나누기","계속 반복해서 센서 확인하기"],stacks:[[
-  [1,"start","시작하면"],[3,"loop","계속 반복하기",[[2,"cond","만약 물건이 가까우면",[[2,"motor","멈추기"],[2,"sound","소리 내기"]],[[1,"motor","앞으로 걷기"]]]]]]]},
- "5-4":{steps:["카메라로 포즈 알아보기","포즈 하나에 춤 동작 연결하기","포즈를 더하고 계속 반복하기"],stacks:[[
-  [1,"start","시작하면"],[3,"loop","계속 반복하기",[[1,"ai","카메라로 포즈 알아보기"],[2,"cond","만약 ‘만세’ 포즈라면",[[2,"motor","두 팔 올리기"]]],[3,"cond","만약 ‘옆으로’ 포즈라면",[[3,"motor","두 팔 흔들기"]]]]]]]},
- "5-5":{steps:["보여 줄 동작을 순서대로 잇기","조건과 반복으로 시연 코드 완성하기"],stacks:[[
-  [1,"start","시작하면"],[2,"loop","3번 반복하기",[[2,"cond","만약 손이 가까우면",[[1,"motor","팔 움직이기"],[1,"sound","소리 내기"]]],[2,"wait","2초 기다리기"]]],[2,"sound","끝 인사 소리 내기"]]]},
- "6-1":{steps:["안쪽 반복으로 돌기 만들기","바깥 반복으로 감싸고 떨어지기 넣기","속도를 정하고 멈추기 넣기"],stacks:[[
-  [1,"start","시작하면"],[3,"motor","속도를 느리게 정하기"],[2,"loop","바깥: 2번 반복하기",[[1,"loop","안쪽: 3번 반복하기",[[1,"motor","한 바퀴 돌기"]]],[2,"motor","아래로 떨어지기"],[2,"motor","꼭대기로 올라가기"]]],[3,"motor","멈추기"]]]},
- "6-2":{steps:["점수 변수 만들기","조건으로 공 막기","막을 때마다 점수 올리기"],stacks:[[
-  [1,"start","시작하면"],[1,"data","점수를 0으로 정하기"],[3,"loop","계속 반복하기",[[2,"cond","만약 공이 가까우면",[[2,"motor","팔로 막기"],[3,"data","점수를 1만큼 올리기"],[3,"wait","1초 기다리기"]],[[2,"motor","팔을 제자리로 돌리기"]]]]]]]},
- "6-3":{steps:["리듬을 함수 A로 묶기","다른 리듬을 함수 B로 묶기","함수를 순서대로 부르기"],stacks:[
-  [[1,"fn","함수 A 만들기",[[1,"sound","낮은 소리 내기"],[1,"motor","반 바퀴 돌기"]]],[2,"fn","함수 B 만들기",[[2,"sound","높은 소리 내기"],[2,"motor","한 바퀴 돌기"]]]],
-  [[3,"start","시작하면"],[3,"fn","함수 A 부르기"],[3,"fn","함수 B 부르기"],[3,"fn","함수 A 부르기"]]]},
- "6-4":{steps:["포즈마다 예시를 골고루 모으기","AI를 학습시키고 시험하기","알아본 포즈로 로봇 움직이기"],stacks:[
-  [[1,"ai","포즈 A 예시 모으기"],[1,"ai","포즈 B 예시 모으기"],[2,"ai","AI 학습시키기"],[2,"ai","새 포즈로 시험하기"]],
-  [[3,"start","시작하면"],[3,"loop","계속 반복하기",[[3,"ai","포즈 알아보기"],[3,"cond","만약 포즈 A라면",[[3,"motor","두 팔 올리기"]]],[3,"cond","만약 포즈 B라면",[[3,"motor","두 팔 흔들기"]]]]]]]},
- "6-5":{steps:["맞힌 수를 정하고 포즈 알아보기","맞힌 암호 포즈 세기","모두 맞으면 잠금 열기"],stacks:[[
-  [1,"start","시작하면"],[1,"data","맞힌 수를 0으로 정하기"],[2,"loop","3번 반복하기",[[1,"ai","포즈 알아보기"],[2,"cond","만약 암호 포즈가 맞으면",[[2,"data","맞힌 수를 1만큼 올리기"]]]]],[3,"cond","만약 맞힌 수가 3이면",[[3,"motor","잠금 열기"]],[[3,"sound","경고 소리 내기"]]]]]},
+const coding={
+ "5-1":"앞으로 가기 → 멈춰서 배달 알리기 → 돌아오기",
+ "5-2":"알람 소리와 움직임 반복하기 → 방향 바꾸고 멈추기",
+ "5-3":"센서 값을 계속 확인하기 → 물체가 가까우면 멈추고 아니면 걷기",
+ "5-4":"카메라로 포즈 인식하기 → 포즈에 맞는 춤 동작 반복하기",
+ "5-5":"시연 동작을 순서대로 연결하기 → 조건과 반복 확인하기",
+ "6-1":"안쪽 반복으로 회전하기 → 바깥 반복으로 회전과 급강하 반복하기",
+ "6-2":"점수를 0으로 정하기 → 공이 가까우면 막고 점수 1 올리기",
+ "6-3":"리듬을 함수로 만들기 → 원하는 순서로 함수 호출하기",
+ "6-4":"포즈별 예시 모으기 → AI 학습시키기 → 새 포즈로 동작 시험하기",
+ "6-5":"맞힌 암호 포즈 세기 → 모두 맞히면 잠금 열기"
 };
-/* ===== 수업 자료 단계별 도식: 공식 그림이 아니라 직접 그린 참고용 SVG =====
- parts: [단계, 모양(b 브릭·w 바퀴·k 원기둥·o 공), x,y,z, 가로,세로,높이, 색, {l:왼쪽 면 무늬, r:오른쪽 면 무늬, flat:돌기 없음}]
- marks: [단계, 종류(arrow·arc·ray·wire·ok·wave·label), ...좌표, 글자] */
-const BCOL={R:"#E5484D",B:"#3B63F6",Y:"#F5B82E",G:"#2FA36B",T:"#2BB3A3",O:"#F0803C",P:"#8B5CF6",K:"#EC5F9A",W:"#EDF1F8",D:"#3A4256",L:"#AEB8CA"};
-const BMODEL={
- "5-1":{parts:[[1,"b",.5,.5,.8,2,3,1,"L"],[1,"b",4.5,.5,.8,2,3,1,"L"],[1,"b",0,0,1.8,7,4,1.2,"W",{l:"screen"}],[1,"w",.5,4,0,2,.7,2,"B"],[1,"w",4.5,4,0,2,.7,2,"B"],
-   [2,"b",.5,.5,3,6,3,.4,"Y"],[2,"k",1.2,1,3.4,1.3,1.3,1.4,"R"],[2,"b",4,1,3.4,2,1.6,.8,"O"]],
-  marks:[[3,"arrow",[7.6,2,.2],[11,2,.2]],[3,"arc",[1,5.2,2.4],[2.6,5.2,3.2],[3.4,5.2,1.6]],[3,"label",[10.6,2,1.6],"곧게!"]]},
- "5-2":{parts:[[1,"b",0,0,1,5,4,2.4,"O",{l:"clock"}],[1,"w",0,4,0,2,.7,2,"T"],[1,"w",3,4,0,2,.7,2,"T"],
-   [2,"k",.8,1,3.4,1.5,1.5,1.3,"Y"],[2,"b",3,1,3.4,1.6,2,1.4,"W",{l:"spk",r:"spk"}],[3,"b",7,-3,0,2,1.4,1.2,"G"],[3,"b",7,5,0,2,1.4,1.2,"G"]],
-  marks:[[2,"wave",[4.6,1.6,5]],[2,"label",[1.5,1.7,6],"빛"],[3,"arrow",[5.6,2,.2],[10.5,2,.2]],[3,"label",[10.4,2,1.6],"길 비우기"]]},
- "5-3":{parts:[[1,"b",0,0,3,6,3,1.2,"T"],...[.2,2.5,4.8].flatMap(x=>[0,2].flatMap(y=>[[1,"b",x,y,.4,.9,.9,2.6,"B"],[1,"b",x-.1,y,0,1.2,1.2,.4,"D",{flat:1}]])),
-   [2,"b",3.6,.4,4.2,2.2,2.2,1.1,"Y"],[2,"b",6,.7,3,1,1.6,1.2,"W",{r:"eye"}],[3,"b",-1,-1,-.3,9,5.6,.3,"G",{flat:1}]],
-  marks:[[2,"ray",[7,1.5,3.6],[10.4,1.5,3.6]],[2,"label",[10.4,1.5,4.6],"앞"],[3,"ok",[.6,3.7,0]],[3,"ok",[2.9,3.7,0]],[3,"ok",[5.2,3.7,0]]]},
- "5-4":{parts:[[1,"b",0,0,0,4,3,1,"P"],[1,"b",.5,.5,1,3,2,3,"K",{l:"btn"}],[1,"b",1,.5,4,2,2,1.6,"Y",{l:"face"}],[1,"b",3.5,1,1.5,.8,1,2.1,"B"],[1,"b",-.3,1,1.5,.8,1,2.1,"B"],
-   [2,"b",3.5,.9,3.6,1,1.2,.9,"L"],[2,"b",-.5,.9,3.6,1,1.2,.9,"L"],[3,"b",7,2,0,3,.5,2.8,"D",{flat:1,l:"pose"}]],
-  marks:[[2,"arc",[4.9,1.5,1.8],[6.6,1.5,2.8],[5.4,1.5,4.6]],[2,"arc",[-.9,1.5,1.8],[-2.6,1.5,2.8],[-1.4,1.5,4.6]],[3,"ray",[8.5,2.6,1.5],[8.5,5.6,1.5]],[3,"label",[8.5,6.2,1.5],"나"]]},
- "5-5":{parts:[[1,"b",0,0,0,8,6,.4,"G"],[1,"b",.5,.5,.4,2,2,3,"R",{l:"btn"}],[1,"k",.9,.9,3.4,1.2,1.2,.6,"L"],[1,"b",-1,1.1,4,5,.8,.4,"Y"],[1,"b",4,2,.4,3,3,1,"B"],[1,"b",5,3,1.4,1.2,1.2,1.7,"O",{l:"face"}],
-   [3,"b",.2,7.4,0,1.8,.4,1.6,"P",{flat:1,l:"1"}],[3,"b",3.1,7.4,0,1.8,.4,1.6,"K",{flat:1,l:"2"}],[3,"b",6,7.4,0,1.8,.4,1.6,"T",{flat:1,l:"3"}]],
-  marks:[[2,"arc",[4.6,1.6,4.4],[3.4,-1.6,5.4],[0,-.4,4.6]],[2,"ok",[-1.4,1.6,5.2]],[3,"arrow",[2.1,7.8,.8],[3,7.8,.8]],[3,"arrow",[5,7.8,.8],[5.9,7.8,.8]]]},
- "6-1":{parts:[[1,"b",0,0,0,6,6,.8,"B"],[1,"k",1.2,1.2,.8,3.6,3.6,.6,"L"],[1,"b",2.5,2.5,1.4,1,1,7,"R"],
-   [2,"b",1.5,3.5,5,3,1,1.3,"Y"],[2,"b",3.5,1.5,5,1,2,1.3,"Y"],[2,"b",2.4,3.5,1.4,1.2,1,1,"G"]],
-  marks:[[2,"arrow",[5.6,4.6,6],[5.6,4.6,2.6]],[2,"label",[2.6,6.4,2.2],"멈춤"],[3,"arc",[-.4,6.4,.8],[6.6,8.4,.8],[6.6,.6,.8]],[3,"label",[8.4,2,2.6],"1 느리게"],[3,"label",[8.4,2,4.3],"2 보통"],[3,"label",[8.4,2,6],"3 빠르게"]]},
- "6-2":{parts:[[1,"b",0,0,0,9,6,.3,"G",{flat:1}],[1,"b",0,.4,.3,.8,.8,3.2,"W"],[1,"b",0,4.8,.3,.8,.8,3.2,"W"],[1,"b",0,.4,3.5,.8,5.2,.6,"W"],[1,"b",1.4,2.3,.3,1,1.3,1,"L"],[1,"b",1.5,1.5,1.3,.7,2.9,.7,"R"],
-   [2,"b",3.4,.2,.3,1.2,1,1.5,"B",{l:"eye"}],[2,"o",6.6,2.5,.3,1.3,1.3,1.3,"O"],[3,"b",5,-1.6,0,3.6,.5,3.6,"D",{flat:1,l:"score"}]],
-  marks:[[2,"ray",[4,1.2,1],[4,5.6,1]],[2,"arrow",[6.2,3.2,.9],[4.5,3.2,.9]],[3,"ok",[9.4,-1.6,3.6]]]},
- "6-3":{parts:[[1,"b",0,0,0,7,5,1,"P"],[1,"b",.6,1,1,1.8,2.4,1.1,"L"],[1,"k",3.3,.9,1,3.2,3.2,1.2,"Y"],[1,"k",4.5,1.1,2.2,.7,.7,.7,"R"],[1,"k",3.7,2.3,2.2,.7,.7,.7,"T"],[1,"k",5.3,2.5,2.2,.7,.7,.7,"B"],
-   [2,"b",.6,1.1,2.1,1.8,2.2,2,"K",{l:"spk",r:"spk"}],[3,"b",0,6.6,0,2,.4,1.5,"R",{flat:1,l:"A"}],[3,"b",3,6.6,0,2,.4,1.5,"T",{flat:1,l:"B"}],[3,"b",6,6.6,0,2,.4,1.5,"B",{flat:1,l:"C"}]],
-  marks:[[1,"arc",[7.2,3.6,2.4],[7.6,.6,3.2],[5.2,.2,3]],[2,"wave",[2.6,1.8,4.4]],[3,"arrow",[2.1,7,.7],[2.9,7,.7]],[3,"arrow",[5.1,7,.7],[5.9,7,.7]]]},
- "6-4":{parts:[[1,"b",0,0,0,4,3,.4,"L"],[1,"b",.6,.8,.4,.9,1.2,2,"D"],[1,"b",2.5,.8,.4,.9,1.2,2,"D"],[1,"b",.4,.6,2.4,3.2,1.6,2.2,"G",{l:"btn"}],[1,"b",1.1,.7,4.6,1.8,1.4,1.5,"Y",{l:"face"}],[1,"b",3.6,.9,3.6,.8,1,2.4,"O"],[1,"b",-.4,.9,3.6,.8,1,2.4,"O"],
-   [2,"b",7.2,2.2,0,1.6,1,.8,"L"],[2,"b",6.5,2.5,.8,3,.5,2.6,"D",{flat:1,l:"pose"}],
-   [3,"b",-.6,6.4,0,1.9,.4,2,"P",{flat:1,l:"p1"}],[3,"b",2,6.4,0,1.9,.4,2,"K",{flat:1,l:"p2"}],[3,"b",4.6,6.4,0,1.9,.4,2,"B",{flat:1,l:"p3"}]],
-  marks:[[2,"arc",[10,2.7,1.2],[11,2.7,2.6],[10,2.7,3.8]],[2,"ray",[8,3,2],[8,5.6,2]],[2,"label",[8,6.2,2],"나"],[3,"ok",[7.4,6.6,1.6]]]},
- "6-5":{parts:[[1,"b",0,0,0,7,5,.6,"T"],[1,"b",.8,.8,.6,3.4,3.2,3,"P",{l:"lock"}],[1,"b",.8,.8,3.6,3.4,3.2,.6,"Y"],[1,"b",5.3,.8,.6,1.1,1.1,2.2,"B"],
-   [2,"b",5.2,.7,2.8,1.3,1.3,1.1,"W",{l:"eye",r:"eye"}],[2,"b",5,2.8,.6,1.6,1.6,1,"L"],
-   [3,"k",-.6,6.6,0,1.6,1.6,.2,"R"],[3,"k",2.8,6.6,0,1.6,1.6,.2,"O"],[3,"k",6.2,6.6,0,1.6,1.6,.2,"G"]],
-  marks:[[2,"wire",[5.8,2,3.2],[7.4,3,2.6],[6.4,3.4,1.6]],[2,"wire",[5,3.8,1.2],[4.6,4.6,1],[4.2,3.6,1.4]],[2,"ok",[7.4,3.6,1.4]],[3,"arrow",[1.2,7.4,.2],[2.6,7.4,.2]],[3,"arrow",[4.6,7.4,.2],[6,7.4,.2]],[3,"label",[.2,7.4,1.1],"입장"],[3,"label",[3.6,7.4,1.1],"시연"],[3,"label",[7,7.4,1.1],"질문"]]},
-};
-const BC=Math.cos(Math.PI/6),bf=n=>n.toFixed(1);
-function bMix(hex,to,t){const v=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),a=v(hex),b=v(to);return "#"+a.map((x,i)=>Math.round(x+(b[i]-x)*t).toString(16).padStart(2,"0")).join("")}
-const bIso=([x,y,z])=>[(x-y)*BC,(x+y)/2-z];
-/* 부품들이 상자(X,Y,W,H)에 꼭 맞도록 배율과 위치를 정해 좌표 변환 함수를 만든다 */
-function bFit(pts,X,Y,W,H,max){const q=pts.map(bIso),xs=q.map(p=>p[0]),ys=q.map(p=>p[1]),x0=Math.min(...xs),x1=Math.max(...xs),y0=Math.min(...ys),y1=Math.max(...ys);
- const s=Math.min(W/(x1-x0),H/(y1-y0),max),ox=X+(W-(x1-x0)*s)/2-x0*s,oy=Y+(H-(y1-y0)*s)/2-y0*s;
- const f=(x,y,z)=>{const p=bIso([x,y,z]);return [p[0]*s+ox,p[1]*s+oy]};f.s=s;return f}
-const bCorners=p=>{const [,,x,y,z,w,d,h]=p;return [0,1].flatMap(i=>[0,1].flatMap(j=>[0,1].map(k=>[x+i*w,y+j*d,z+k*(h+.2)])))};
-/* 뒤에 있는 부품부터 그리도록 정렬 */
-function bSort(list){const e=1e-6,behind=(a,b)=>a[2]+a[5]<=b[2]+e||a[3]+a[6]<=b[3]+e||a[4]+a[7]<=b[4]+e,rest=list.slice(),out=[];
- while(rest.length){let i=rest.findIndex(a=>rest.every(b=>a===b||!behind(b,a)||behind(a,b)));out.push(rest.splice(Math.max(i,0),1)[0])}return out}
-/* 브릭 옆면 무늬. 1칸 = 20 */
-function bDecor(k,w,h){const cx=w/2,cy=h/2,m=Math.min(w,h),ink="#26304a";
- const man=a=>`<rect x="${cx-m*.42}" y="${cy-m*.42}" width="${m*.84}" height="${m*.84}" rx="3" fill="#fff"/><g transform="translate(${cx} ${cy}) scale(${m/50})" fill="none" stroke="${ink}" stroke-width="3.5" stroke-linecap="round"><circle cy="-12" r="4.5" fill="${ink}"/><path d="M0-6V6M0 6l-6 11M0 6l6 11M0-3L${a[0]} ${a[1]}M0-3L${a[2]} ${a[3]}"/></g>`;
- if(k==="screen")return `<rect x="${w*.3}" y="${h*.2}" width="${w*.4}" height="${h*.6}" rx="3" fill="${ink}"/><path d="M${w*.36} ${cy}h${w*.2}" stroke="#7fe3d6" stroke-width="3"/>`;
- if(k==="eye")return `<rect x="${w*.1}" y="${cy-h*.28}" width="${w*.8}" height="${h*.56}" rx="4" fill="${ink}"/><circle cx="${w*.32}" cy="${cy}" r="${m*.16}" fill="#7fe3d6"/><circle cx="${w*.68}" cy="${cy}" r="${m*.16}" fill="#7fe3d6"/>`;
- if(k==="spk")return [.38,.25,.1].map((r,i)=>`<circle cx="${cx}" cy="${cy}" r="${m*r}" fill="${["#26304a","#5b6b8c","#e6ecf5"][i]}"/>`).join("");
- if(k==="btn")return [.25,.5,.75].map(y=>`<circle cx="${cx}" cy="${h*y}" r="${m*.07}" fill="#fff"/>`).join("");
- if(k==="face")return `<g fill="${ink}"><circle cx="${w*.32}" cy="${h*.4}" r="${m*.08}"/><circle cx="${w*.68}" cy="${h*.4}" r="${m*.08}"/></g><path d="M${w*.32} ${h*.62}Q${cx} ${h*.85} ${w*.68} ${h*.62}" fill="none" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`;
- if(k==="clock")return `<circle cx="${cx}" cy="${h*.4}" r="${m*.32}" fill="#fff" stroke="${ink}" stroke-width="2"/><path d="M${cx} ${h*.4}v${-m*.2}M${cx} ${h*.4}h${m*.14}" stroke="${ink}" stroke-width="2.5" stroke-linecap="round"/>`;
- if(k==="lock")return `<circle cx="${cx}" cy="${cy}" r="${m*.3}" fill="#fff"/><circle cx="${cx}" cy="${cy-m*.06}" r="${m*.09}" fill="${ink}"/><path d="M${cx} ${cy}v${m*.17}" stroke="${ink}" stroke-width="4"/>`;
- if(k==="pose"||k==="p1")return man([-12,-13,12,-13]);if(k==="p2")return man([-13,-3,13,-3]);if(k==="p3")return man([-11,6,12,-13]);
- return `<text x="${cx}" y="${cy}" dy=".36em" text-anchor="middle" font-size="${k==="score"?30:24}" font-weight="800" fill="#fff">${k==="score"?"3 : 1":k}</text>`}
-function bPart(p,P,old){const [,t,x,y,z,w,d,h,c,o={}]=p,s=P.s,base=old?bMix(BCOL[c],"#EEF1F7",.62):BCOL[c],line=old?"#b3bccd":bMix(BCOL[c],"#141c33",.6);
- const top=bMix(base,"#ffffff",.22),left=base,right=bMix(base,"#141c33",.2),st=`stroke="${line}" stroke-width="${bf(Math.max(1,s*.05))}" stroke-linejoin="round"`;
- const pg=(a,f)=>`<polygon points="${a.map(v=>P(...v).map(bf).join()).join(" ")}" fill="${f}" ${st}/>`;
- const cyl=(cx,cy,z0,z1,r)=>{const [X,Y1]=P(cx,cy,z1),Y0=P(cx,cy,z0)[1],rx=r*1.2247*s,ry=r*.7071*s;return `<path d="M${bf(X-rx)} ${bf(Y1)}V${bf(Y0)}A${bf(rx)} ${bf(ry)} 0 0 0 ${bf(X+rx)} ${bf(Y0)}V${bf(Y1)}Z" fill="${left}" ${st}/><ellipse cx="${bf(X)}" cy="${bf(Y1)}" rx="${bf(rx)}" ry="${bf(ry)}" fill="${top}" ${st}/>`};
- if(t==="k")return cyl(x+w/2,y+d/2,z,z+h,w/2);
- if(t==="o"){const [X,Y]=P(x+w/2,y+d/2,z+h/2),r=w/2*s;return `<circle cx="${bf(X)}" cy="${bf(Y)}" r="${bf(r)}" fill="${base}" ${st}/><circle cx="${bf(X-r*.35)}" cy="${bf(Y-r*.35)}" r="${bf(r*.22)}" fill="#fff" opacity=".8"/>`}
- if(t==="w"){const at=(yy,r,f)=>{const [X,Y]=P(x+w/2,yy,z+h/2);return `<circle r="${r}" transform="matrix(${bf(BC*s)} ${bf(s/2)} 0 ${bf(s)} ${bf(X)} ${bf(Y)})" fill="${f}"/>`},tire=old?"#aab2c2":"#2b3247";
-  return [0,.2,.4,.6,.8].map(k=>at(y+d*k,w/2,old?"#98a1b3":"#171d2e")).join("")+at(y+d,w/2,tire)+at(y+d,w*.29,base)+at(y+d,w*.09,"#fff")}
- let r=pg([[x,y,z+h],[x+w,y,z+h],[x+w,y+d,z+h],[x,y+d,z+h]],top)+pg([[x,y+d,z+h],[x+w,y+d,z+h],[x+w,y+d,z],[x,y+d,z]],left)+pg([[x+w,y+d,z+h],[x+w,y,z+h],[x+w,y,z],[x+w,y+d,z]],right);
- const face=(k,a,sg,len)=>{const [X,Y]=P(...a),u=s/20;return `<g${old?' opacity=".45"':""} transform="matrix(${(BC*u).toFixed(4)} ${(sg*u/2).toFixed(4)} 0 ${u.toFixed(4)} ${bf(X)} ${bf(Y)})">${bDecor(k,len*20,h*20)}</g>`};
- if(o.l)r+=face(o.l,[x,y+d,z+h],1,w);if(o.r)r+=face(o.r,[x+w,y+d,z+h],-1,d);
- if(!o.flat){const nx=Math.max(1,Math.round(w)),ny=Math.max(1,Math.round(d)),sr=Math.min(.3,w/nx*.34,d/ny*.34);for(let i=0;i<nx;i++)for(let j=0;j<ny;j++)r+=cyl(x+(i+.5)*w/nx,y+(j+.5)*d/ny,z+h,z+h+.18,sr)}
- return r}
-function bMark(m,P){const k=m[1],pts=m.slice(2).filter(Array.isArray).map(p=>P(...p)),[a,b,c]=pts,xy=p=>p.map(bf).join(" "),red="#D6293E";
- const tip=(from,to)=>{const t=Math.atan2(to[1]-from[1],to[0]-from[0]),q=(g,l)=>xy([to[0]-l*Math.cos(t+g),to[1]-l*Math.sin(t+g)]);return `<path d="M${xy(to)}L${q(.5,18)}L${q(-.5,18)}Z" fill="${red}" stroke="${red}" stroke-width="3" stroke-linejoin="round"/>`};
- if(k==="arrow")return `<path d="M${xy(a)}L${xy([a[0]+(b[0]-a[0])*.85,a[1]+(b[1]-a[1])*.85])}" stroke="${red}" stroke-width="6" stroke-linecap="round"/>`+tip(a,b);
- if(k==="arc")return `<path d="M${xy(a)}Q${xy(b)} ${xy(c)}" fill="none" stroke="${red}" stroke-width="6" stroke-linecap="round"/>`+tip(b,c);
- if(k==="ray")return `<path d="M${xy(a)}L${xy(b)}" stroke="#0E8F80" stroke-width="5" stroke-dasharray="3 11" stroke-linecap="round"/>`;
- if(k==="wire")return `<path d="M${xy(a)}Q${xy(b)} ${xy(c)}" fill="none" stroke="#26304a" stroke-width="6" stroke-linecap="round"/>`;
- if(k==="wave")return `<g fill="none" stroke="#0E8F80" stroke-width="5" stroke-linecap="round" transform="translate(${xy(a)})">${[14,26,38].map(r=>`<path d="M${bf(r*.5)} ${bf(-r*.87)}A${r} ${r} 0 0 1 ${r} 0"/>`).join("")}</g>`;
- if(k==="ok")return `<g transform="translate(${xy(a)})"><circle r="16" fill="#1F8A57" stroke="#fff" stroke-width="3"/><path d="M-7 0l5 6 9-11" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/></g>`;
- const w=m[3].length*17+22;a[0]=Math.min(Math.max(a[0],200+w/2),790-w/2);return `<g transform="translate(${xy(a)})"><rect x="${-w/2}" y="-17" width="${w}" height="34" rx="17" fill="#fff" stroke="${red}" stroke-width="2.5"/><text dy=".36em" text-anchor="middle" font-size="17" font-weight="800" fill="${red}">${m[3]}</text></g>`}
-/* 한 단계 그림: 이번 단계 부품은 진하게, 앞 단계 부품은 흐리게 */
-function bSvg(key,i,title){const M=BMODEL[key],n=i+1,tint=[["#EEF3FF","#3B63F6"],["#FFF5E3","#B86E00"],["#E6F7F1","#0E7F72"]][i%3];
- const fresh=M.parts.filter(p=>p[0]===n),shown=bSort(M.parts.filter(p=>p[0]<=n)),marks=M.marks.filter(m=>m[0]===n);
- const P=bFit([...M.parts.flatMap(bCorners),...M.marks.flatMap(m=>m.slice(2).filter(Array.isArray))],222,112,540,368,54);
- const kinds=[];fresh.forEach(p=>{const id=[p[1],...p.slice(5,9),JSON.stringify(p[9]||"")].join(),f=kinds.find(k=>k.id===id);f?f.c++:kinds.push({id,p,c:1})});
- const ch=Math.min(92,356/Math.max(1,kinds.length));
- const inset=kinds.length?kinds.map((k,j)=>{const y=134+j*ch;return bPart(k.p,bFit(bCorners(k.p),36,y+4,94,ch-10,22),false)+`<text x="142" y="${bf(y+ch/2)}" dy=".36em" font-size="18" font-weight="800" fill="#1e2a4a">×${k.c}</text>`}).join("")
-  :`<g transform="translate(108 176)"><circle r="26" fill="#1F8A57"/><path d="M-11 0l8 9 14-17" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></g><text x="108" y="232" text-anchor="middle" font-size="16" font-weight="700" fill="#44547a">움직임을 봐요</text>`;
- const ih=kinds.length?ch*kinds.length+40:150;
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="${n}단계 도식: ${title}" font-family="'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif"><rect width="800" height="520" fill="${tint[0]}"/>
- <circle cx="50" cy="46" r="27" fill="${tint[1]}"/><text x="50" y="46" dy=".36em" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">${n}</text><text x="92" y="46" dy=".36em" font-size="27" font-weight="800" fill="#1e2a4a">${title}</text>
- <rect x="24" y="96" width="168" height="${bf(ih)}" rx="16" fill="#fff" stroke="${tint[1]}" stroke-width="2"/><text x="40" y="122" font-size="16" font-weight="800" fill="${tint[1]}">${kinds.length?"이번 부품":"확인하기"}</text>${inset}
- ${shown.map(p=>bPart(p,P,fresh.length>0&&p[0]<n)).join("")}${marks.map(m=>bMark(m,P)).join("")}
- <text x="782" y="507" text-anchor="end" font-size="13" fill="#5b6b8c">참고용 도식 · 공식 조립 그림이 아니에요</text></svg>`}
-/* ----- 코딩 단계 블록 도식 ----- */
-const CKIND={start:["시작","#8A6100"],motor:["움직임","#3B63F6"],sound:["소리","#7C4DE0"],wait:["기다리기","#5B6B8C"],loop:["반복","#C2540F"],cond:["조건","#0E7F72"],data:["변수","#C2344D"],fn:["함수","#A0389B"],ai:["AI","#2A7A3B"]};
-const CR=36,CG=2,CE=26,CF=22,CI=18; /* 블록 높이, 간격, 아니면 줄, 닫는 줄, 들여쓰기 */
-const cLive=(list,n)=>list.flatMap(([s,k,t,a,b])=>{const x=a&&cLive(a,n),y=b&&cLive(b,n);return s<=n?[[s,k,t,x,y]]:[...(x||[]),...(y||[])]});
-const cWide=t=>[...t].reduce((w,c)=>w+(/[가-힣]/.test(c)?16.5:c===" "?5:10),0)+58;
-const cH=list=>list.reduce((h,b)=>h+CR+CG+(b[3]?cH(b[3])+(b[4]?CE+CG+cH(b[4]):0)+CF+CG:0),0);
-const cW=list=>Math.max(0,...list.map(b=>Math.max(cWide(b[2]),b[3]?CI+cW(b[3]):0,b[4]?CI+cW(b[4]):0)));
-function cStack(list,x,y,n,num){return list.map(b=>{const [s,k,t,a,alt]=b,old=s<n,col=old?bMix(CKIND[k][1],"#EEF1F7",.78):CKIND[k][1],ink=old?"#44547a":"#fff",w=cWide(t);
- const bar=(yy,ww,h)=>`<rect x="${x}" y="${bf(yy)}" width="${bf(ww)}" height="${h}" rx="8" fill="${col}"/>`,word=(xx,yy,z,s)=>`<text x="${xx}" y="${bf(yy)}" dy=".36em" font-size="${z}" font-weight="800" fill="${ink}">${s}</text>`;
- let r=bar(y,w,CR)+`<circle cx="${x+20}" cy="${y+CR/2}" r="12" fill="#fff"/><text x="${x+20}" y="${y+CR/2}" dy=".36em" text-anchor="middle" font-size="14" font-weight="800" fill="${old?"#44547a":col}">${++num.v}</text>`+word(x+40,y+CR/2,18,t);
- const top=y;y+=CR+CG;
- if(a){r+=cStack(a,x+CI,y,n,num);y+=cH(a);
-  if(alt){r+=bar(y,110,CE)+word(x+22,y+CE/2,15,"아니면");y+=CE+CG;r+=cStack(alt,x+CI,y,n,num);y+=cH(alt)}
-  r+=bar(y,k==="loop"?190:110,CF)+(k==="loop"?word(x+22,y+CF/2,13,"처음으로 돌아가 반복"):"");y+=CF+CG;
-  r=`<rect x="${x}" y="${bf(top)}" width="${CI-4}" height="${bf(y-CG-top)}" rx="7" fill="${col}"/>`+r}
- return r}).join("")}
-/* 코딩 n단계 그림. i는 조립까지 합친 전체 순서(0부터) */
-function cSvg(key,i,n,title){const all=CODE[key].stacks,live=all.map(s=>cLive(s,n)),gap=26,ws=all.map(cW),W=ws.reduce((a,b)=>a+b,0)+gap*(all.length-1),H=Math.max(...all.map(cH));
- const s=Math.min(546/W,392/H,1.3),tint=[["#EEF3FF","#3B63F6"],["#FFF5E3","#B86E00"],["#E6F7F1","#0E7F72"]][i%3],kinds={};
- const count=l=>l.forEach(b=>{if(b[0]===n)kinds[b[1]]=(kinds[b[1]]||0)+1;count(b[3]||[]);count(b[4]||[])});live.forEach(count);
- let x=0;const body=live.map((l,j)=>{const g=cStack(l,x,0,n,{v:0});x+=ws[j]+gap;return g}).join(""),ks=Object.entries(kinds);
- return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 520" role="img" aria-label="${i+1}단계 코딩 블록 도식: ${title}" font-family="'Pretendard Variable',Pretendard,'Malgun Gothic',sans-serif"><rect width="800" height="520" fill="${tint[0]}"/>
- <circle cx="50" cy="46" r="27" fill="${tint[1]}"/><text x="50" y="46" dy=".36em" text-anchor="middle" font-size="30" font-weight="800" fill="#fff">${i+1}</text><text x="92" y="46" dy=".36em" font-size="27" font-weight="800" fill="#1e2a4a">${title}</text>
- <rect x="24" y="96" width="168" height="${ks.length*38+44}" rx="16" fill="#fff" stroke="${tint[1]}" stroke-width="2"/><text x="40" y="122" font-size="16" font-weight="800" fill="${tint[1]}">이번 블록</text>
- ${ks.map(([k,c],j)=>`<rect x="40" y="${138+j*38}" width="24" height="24" rx="7" fill="${CKIND[k][1]}"/><text x="74" y="${150+j*38}" dy=".36em" font-size="17" font-weight="700" fill="#1e2a4a">${CKIND[k][0]}</text><text x="178" y="${150+j*38}" dy=".36em" text-anchor="end" font-size="17" font-weight="800" fill="#1e2a4a">×${c}</text>`).join("")}
- <g transform="translate(${bf(220+(546-W*s)/2)} 94) scale(${s.toFixed(3)})">${body}</g>
- <text x="782" y="507" text-anchor="end" font-size="13" fill="#5b6b8c">참고용 도식 · 실제 블록 모양과 이름은 Coding Canvas에서 확인해요</text></svg>`}
-/* bSteps: [종류("조립"·"코딩"), 제목, 그 종류 안에서의 순서] */
-let bKey="",bStep=0,bSteps=[];
-function bShow(i){if(i<0||i>=bSteps.length)return;bStep=i;const [kind,title,n]=bSteps[i],code=kind==="코딩",svg=code?cSvg(bKey,i,n,title):bSvg(bKey,i,title),last=bSteps.length-1;
- $("bHint").textContent=code?"진한 블록이 이번 단계에 넣는 블록이에요. 번호 순서로 읽어요.":"진한 브릭이 이번 단계 부품이에요.";
- document.querySelectorAll(".bItem").forEach((e,j)=>{e.classList.toggle("on",j===i);e.querySelector(".bPick").setAttribute("aria-pressed",j===i)});
- $("bFigure").innerHTML=svg;$("bStage").innerHTML=svg;$("bCount").textContent=`${kind} · ${i+1} / ${last+1}단계`;
- $("bPrev").setAttribute("aria-disabled",i===0);$("bNext").setAttribute("aria-disabled",i===last)}
-function bOpen(){$("bModal").showModal();$("bNext").focus()}
-const bFsEl=()=>document.fullscreenElement||document.webkitFullscreenElement;
-function bFsLabel(){const b=$("bFs");if(b)b.textContent=bFsEl()||$("bModal").classList.contains("full")?"화면 줄이기":"전체 화면"}
-/* 브라우저가 전체 화면을 지원하지 않으면(예: 아이폰) 모달을 화면 가득 키운다 */
-async function bFull(){const box=$("bBox"),dlg=$("bModal");
- if(bFsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);
- else if(dlg.classList.contains("full"))dlg.classList.remove("full");
- else{const f=box.requestFullscreen||box.webkitRequestFullscreen;try{if(!f)throw 0;await f.call(box)}catch(e){dlg.classList.add("full")}}
- bFsLabel()}
-function bClosed(){if(bFsEl())(document.exitFullscreen||document.webkitExitFullscreen).call(document);$("bModal").classList.remove("full");bFsLabel()}
-function bKeys(e){const d={ArrowLeft:-1,ArrowRight:1}[e.key];if(d){e.preventDefault();bShow(bStep+d)}}
-["fullscreenchange","webkitfullscreenchange"].forEach(t=>document.addEventListener(t,bFsLabel));
+function buildGuide(key){
+ const slug=buildSlugs[key];
+ if(!slug)return `<p class="buildSteps">발표 차시에는 별도 조립 설명서가 없어요. 모둠 작품의 연결과 동작을 함께 확인해요.</p>`;
+ return `<a class="buildLink" href="https://teach.legoeducation.com/ko-kr/computer-science/lesson/${slug}/building-instructions" target="_blank" rel="noopener noreferrer">공식 조립 설명서 열기 ↗ <small>(새 창)</small></a>
+ <h3>모둠 역할</h3>
+ <div class="buildSteps">
+ <p><b>나눠 조립하기</b>　🔵 파랑 · 🔴 빨강 · 🟢 초록 · 🟡 노랑 중 한 색씩 맡아요. 설명서 웹페이지에서 내 미니피겨 색상의 섹션을 찾아 단계별 그림을 따라 조립해요.</p>
+ <p><b>합치기</b>　각자 조립한 부분을 하나로 합치고 잘 움직이는지 확인해요.</p>
+ <p><b>다듬기</b>　둘씩 짝을 지어 한 명은 조립, 한 명은 코딩을 맡아요. 5분마다 서로 역할을 바꿔요.</p>
+ </div>`;
+}
 function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locked",!!me);if(!me&&view!=="home"&&view!=="admin"){view="home";toast("먼저 연구원으로 입장해 주세요")} 
  renderNav();if(me)gradeView=me.grade;const L=LESSONS()[lesson-1];
  if(view==="home"){$("app").innerHTML=`<div class="homeTop"><div class="card hero"><span class="tag">LEGO CS · AI · EXPLORE &amp; DESIGN</span><h2>질문으로 시작하는 레고 탐구 여행</h2><p class="muted">스스로 질문하고, 예측하고, 만들어 시험하고, 근거로 설명해요.</p><div class="steps gradeToggle" style="justify-content:center;margin-top:16px"><button class="sub" style="${gradeView===5?'outline:3px solid #3B63F6':''}" onclick="gradeView=5;render()">5학년 과정</button><button class="sub" style="${gradeView===6?'outline:3px solid #3B63F6':''}" onclick="gradeView=6;render()">6학년 과정</button></div></div>`+entryCard()+`</div>${me?`<div class="card"><h3>오늘의 탐구 흐름</h3><div class="steps"><span>❓ 질문 만들기</span><span>🔮 예측하기</span><span><span class="logo sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B63F6"/><stop offset=".55" stop-color="#2BB3A3"/><stop offset="1" stop-color="#F2A93B"/></linearGradient></defs><rect x="6" y="18" width="52" height="34" rx="9" fill="url(#g)"/><g fill="#ffffff" fill-opacity=".92"><circle cx="19" cy="30" r="5"/><circle cx="32" cy="30" r="5"/><circle cx="45" cy="30" r="5"/><circle cx="19" cy="43" r="5"/><circle cx="32" cy="43" r="5"/><circle cx="45" cy="43" r="5"/></g></svg></span> 탐구하기</span><span>💬 설명하기</span><span>⭐ 돌아보기</span></div><p class="muted">스스로 질문하고, 그 질문을 해결하기 위해 노력하는 과정을 기록해요.</p></div><div class="grid g3">${lessonCards()}</div>`:""}`;bindEntry()}
@@ -486,13 +313,10 @@ function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locke
   $("app").innerHTML=`<div class="card">${lessonPicker()}
   <div class="steps gradeToggle"><button class="sub" style="${gradeView===5?"outline:3px solid #3B63F6":""}" onclick="gradeView=5;render()">5학년</button><button class="sub" style="${gradeView===6?"outline:3px solid #3B63F6":""}" onclick="gradeView=6;render()">6학년</button></div>
   <span class="tag">${gradeView}학년 ${L.n}차시 · ${L.unit}</span><h2>🧩 ${L.title} 조립 설명서</h2>
-  <p class="muted" style="margin:8px 0 0">빌더가 주도하고, 질문장은 순서를 읽고, 코더는 연결을 확인하고, 기록관은 체크해요.</p>
   <div class="bInfo">
   <p style="background:#eef3ff"><b>🎒 준비물 체크</b><span>☐ 키트 1세트</span><span>☐ 컨트롤러·모터·센서</span><span>☐ Coding Canvas 기기 1대</span><span>☐ 탐구노트 열기</span></p>
   <p style="background:#fff3e0"><b>🦺 안전 약속</b><span>· 브릭이 떨어지면 바로 줍기</span><span>· 모터가 돌 때 손가락 넣지 않기</span><span>· 다 조립한 뒤 전원 켜기</span></p></div>
-  <h3 style="margin-bottom:10px">조립 순서</h3>
-  <ol class="bPlan">${BUILDS[gradeView+"-"+lesson].map((t,i)=>`<li><label><i>${i+1}</i><span>${t}</span><input type="checkbox" aria-label="${i+1}단계 했어요"></label></li>`).join("")}</ol>
-  <p class="muted bNote">공식 조립 그림은 Coding Canvas 수업 화면과 레고 교사 포털 자료에서 확인해요. 그림과 다르게 조립했다면 탐구노트에 이유를 적어 보세요.</p>
+  ${buildGuide(gradeView+"-"+lesson)}
   <p style="margin-top:14px"><button class="act" onclick="go('note')">탐구노트로 가기 →</button></p></div>`}
  else if(view==="slides"){
   const slides=[
@@ -502,13 +326,13 @@ function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locke
    ["질문하는 법","❓ 좋은 탐구 질문 만드는 법","1 무엇을 바꿀지 정해요 · 2 어떻게 될지 묻어요 · 3 왜 그런지 근거를 찾아요<br>예: \u2018속도를 높이면 배달이 어떻게 달라질까?\u2019처럼 바꿀 것과 결과를 함께 넣어요<br><button class=\"sub\" style=\"margin-top:12px\" onclick=\"document.getElementById('qModal').style.display='block'\">질문 만드는 법 자세히 보기</button>"],
    ["오늘의 단어",L.words.join(" · "),"단어 뜻을 모둠에서 먼저 말해 봐요"],
    ["탐구 흐름","질문 → 예측 → 탐구 → 설명 → 돌아보기","예측을 먼저 적고, 실행은 그다음이에요"],
-   ["모둠 역할","질문장 · 빌더 · 코더 · 기록관","차시마다 역할을 바꿔요. 결석이면 겸임해요"],
+   lesson===5?["모둠 역할","시연과 설명을 나눠 맡아요","함께 발표 순서를 맞춰 봐요"]:["모둠 역할","🔵 파랑 · 🔴 빨강 · 🟢 초록 · 🟡 노랑","미니피겨 색상별로 조립한 부분을 합쳐요. 다듬을 때는 둘씩 짝을 지어 5분마다 조립과 코딩을 바꿔 맡아요."],
    ["활동","조립하고, 코딩하고, 시험해요","안 되면 원인을 찾고 한 가지만 바꿔 다시 시험해요"],
    ["설명하기","예측과 결과를 비교해요","실패했다면 원인을 적으면 인정이에요"],
    ["돌아보기","내 말로 한 문장 + 조건을 바꾸면?","탐구노트와 돌아보기를 저장하고 스탬프를 받아요"],
   ];
   slide=Math.max(0,Math.min(slide,slides.length-1));
-  const cur=slides[slide],key=gradeView+"-"+lesson,steps=[...BUILDS[key].map((t,i)=>["조립",t,i+1]),...CODE[key].steps.map((t,i)=>["코딩",t,i+1])];
+  const cur=slides[slide],key=gradeView+"-"+lesson;
   $("app").innerHTML=`<div class="card">${lessonPicker()}
   <div class="steps gradeToggle"><button class="sub" style="${gradeView===5?"outline:3px solid #3B63F6":""}" onclick="gradeView=5;slide=0;render()">5학년</button><button class="sub" style="${gradeView===6?"outline:3px solid #3B63F6":""}" onclick="gradeView=6;slide=0;render()">6학년</button></div>
   <div class="hero" style="border-radius:24px;padding:56px 28px;text-align:center">
@@ -520,14 +344,9 @@ function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locke
   <button class="sub" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">전체 화면</button>
   <button class="act" onclick="slide++;render()">다음 →</button></p>
   <p class="muted" style="margin-top:14px">기본 자료예요. 공식 수업 프레젠테이션·진행자 노트는 레고 교사 포털에서 확인해 첨삭해 주세요.</p></div>
-  <div class="card"><h2 style="margin-bottom:14px">🧩 조립·코딩 단계별 그림</h2>
-  <div class="bWrap"><section>${["조립","코딩"].map(k=>`<h3 class="bSub">${k==="조립"?"🔧 조립 단계":"💻 코딩 단계"}</h3><ol class="bList">${steps.map(([kind,t],i)=>kind===k?`<li class="bItem"><button type="button" class="bPick" onclick="bShow(${i})"><i>${i+1}</i><span>${t}</span></button></li>`:"").join("")}</ol>`).join("")}</section>
-  <div class="bFig"><div id="bFigure" aria-live="polite"></div><div class="bBar"><span class="muted" id="bHint"></span><button type="button" class="sub" onclick="bOpen()">🔍 전체 보기</button></div></div></div>
-  <dialog id="bModal" aria-label="${L.title} 단계별 그림 크게 보기" onclose="bClosed()" onkeydown="bKeys(event)" onclick="if(event.target===this)this.close()"><div class="bBox" id="bBox">
-  <div class="bTop"><b>🧩 ${L.n}차시 ${L.title}</b><div><button type="button" class="sub" id="bFs" onclick="bFull()">전체 화면</button><button type="button" class="sub" onclick="document.getElementById('bModal').close()">닫기</button></div></div>
-  <div class="bStage" id="bStage"></div>
-  <div class="bNav"><button type="button" class="sub" id="bPrev" onclick="bShow(bStep-1)">← 이전</button><b id="bCount" aria-live="polite"></b><button type="button" class="act" id="bNext" onclick="bShow(bStep+1)">다음 →</button></div></div></dialog></div>`;
-  if(key!==bKey){bKey=key;bStep=0}bSteps=steps;bShow(bStep)}
+  <div class="card"><h2>🧩 조립과 코딩</h2>
+  ${buildGuide(key)}
+  <h3>💻 코딩 단계</h3><p class="buildSteps">${coding[key]}</p></div>`}
  else if(view==="admin"){
   if(sessionStorage.getItem("lego-admin")!=="1"){
    $("app").innerHTML=`<div class="card"><h2>⚙️ 로그인</h2><p class="muted" style="margin:8px 0">비밀번호를 입력해 주세요.</p><label>비밀번호</label><input id="pw" type="password" onkeydown="if(event.key==='Enter')adminLogin()"><p style="margin-top:16px"><button class="act" onclick="adminLogin()">로그인</button></p></div>`;return}
