@@ -419,9 +419,8 @@ function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locke
   <button class="sub" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">전체 화면</button>
   <button class="act" onclick="slide++;render()">다음 →</button></p>
   <p class="muted" style="margin-top:14px">기본 자료예요. 공식 수업 프레젠테이션·진행자 노트는 레고 교사 포털에서 확인해 첨삭해 주세요.</p></div>
-  <div class="card"><h2>🧩 조립과 코딩</h2>
-  ${buildGuide(key)}
-  <h3>💻 코딩 단계</h3><p class="buildSteps">${coding[key]}</p></div>`}
+  <div class="card"><h2>💻 코딩 단계</h2><p class="buildSteps">${coding[key]}</p>
+  ${guideCounts[key]?`<button class="act" onclick="go('build');scrollTo(0,0)">🧩 ${L.n}차시 조립 설명서 보기 →</button>`:""}</div>`}
  else if(view==="admin"){
   if(sessionStorage.getItem("lego-admin")!=="1"){
    $("app").innerHTML=`<div class="card"><h2>⚙️ 로그인</h2><p class="muted" style="margin:8px 0">비밀번호를 입력해 주세요.</p><label>비밀번호</label><input id="pw" type="password" onkeydown="if(event.key==='Enter')adminLogin()"><p style="margin-top:16px"><button class="act" onclick="adminLogin()">로그인</button></p></div>`;return}
