@@ -122,7 +122,7 @@ function lessonCards(){return LESSONS().map(l=>`<div class="lesson" style="backg
 function entryCard(){
  if(me) return `<div class="card"><h3>🚀 ${me.grade}학년 ${me.cls}반 ${me.no}번 ${me.name} · ${me.team}모둠</h3><p class="muted" style="margin:8px 0 14px">오늘 역할은 차시마다 순환해요: ${ROLES.join(" → ")}</p><button class="sub" onclick="me=null;localStorage.removeItem('lego-me');render()">다른 학생으로 입장</button></div>`;
  return `<div class="card entryCard"><h3>🚀 연구원으로 입장</h3><div class="entrySteps"><span>1 학년·반</span><span>2 번호</span><span>3 이름·모둠 자동</span><span>4 입장</span></div><p class="muted" style="margin-top:6px">학년·반·번호를 고르면 이름과 모둠이 자동으로 입력돼요.</p>
- <div class="grid g3"><div><label>학년</label><select id="gradeSel"><option>5</option><option>6</option></select></div>
+ <div class="grid g3"><div><label>학년</label><input id="gradeSel" readonly value="5"></div>
  <div><label>반</label><select id="c"><option>1</option><option>2</option><option>3</option><option>4</option></select></div>
  <div><label>번호</label><select id="who"></select></div></div>
  <div class="grid g3"><div><label>이름 (자동)</label><input id="autoName" readonly placeholder="번호를 고르면 나와요"></div><div><label>모둠 (자동)</label><input id="autoTeam" readonly placeholder="자동 입력"></div></div>
@@ -144,7 +144,7 @@ function enter(){const g=+$("gradeSel").value,c=+$("c").value,no=+$("who").value
  localStorage.setItem("lego-me",JSON.stringify(me));toast("입장했어요! 오늘도 질문부터 시작해요");render()}
 function needMe(){if(!me){$("app").innerHTML=entryCard();bindEntry();return true}return false}
 function autoFill(){if(!$("who"))return;const stu=(ROSTER[$("gradeSel").value+"-"+$("c").value]||[]).find(s=>+s.no===+$("who").value);if(stu&&$("autoName")){$("autoName").value=stu.name;$("autoTeam").value=(stu.team||"-")+"모둠"}}
-function bindEntry(){if($("who")){if($("gradeSel"))$("gradeSel").value=gradeView;document.onkeydown=e=>{if(e.key==="Enter"&&view==="home"&&!me)enter()};fillWho().then(autoFill);$("gradeSel").onchange=()=>{gradeView=+$("gradeSel").value;render()};$("c").onchange=()=>fillWho().then(autoFill);$("who").onchange=autoFill}}
+function bindEntry(){if($("who")){if($("gradeSel"))$("gradeSel").value=gradeView;document.onkeydown=e=>{if(e.key==="Enter"&&view==="home"&&!me)enter()};fillWho().then(autoFill);;$("c").onchange=()=>fillWho().then(autoFill);$("who").onchange=autoFill}}
 function lessonPicker(){return `<div class="steps">${LESSONS().map(l=>`<button class="sub" style="${lesson===l.n?"outline:3px solid #3B63F6":""}" onclick="lesson=${l.n};render()">${l.n}차시 ${l.title}</button>`).join("")}</div>`}
 function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locked",!!me);if(!me&&view!=="home"&&view!=="admin"){view="home";toast("먼저 연구원으로 입장해 주세요")} 
  renderNav();if(me)gradeView=me.grade;const L=LESSONS()[lesson-1];
