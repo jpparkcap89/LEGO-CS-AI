@@ -28,9 +28,11 @@ function sheet_(name) {
   return sh;
 }
 
+let CB_='';
 function json_(obj) {
-  return ContentService.createTextOutput(JSON.stringify(obj))
-    .setMimeType(ContentService.MimeType.JSON);
+  const text=JSON.stringify(obj);
+  if(CB_)return ContentService.createTextOutput(CB_+'('+text+')').setMimeType(ContentService.MimeType.JAVASCRIPT);
+  return ContentService.createTextOutput(text).setMimeType(ContentService.MimeType.JSON);
 }
 
 function rows_(name) {
@@ -45,6 +47,7 @@ function rows_(name) {
 }
 
 function doGet(e) {
+  CB_=(e.parameter.callback||'').replace(/[^A-Za-z0-9_]/g,'');
   const action = (e.parameter.action || '');
   try {
     if (action === 'roster') {

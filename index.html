@@ -93,7 +93,7 @@ const LESSONS6=[
 let gradeView=5;
 const LESSONS=()=>gradeView===6?LESSONS6:LESSONS5;
 const API_URL="https://script.google.com/macros/s/AKfycbzjsaHgK4adl_HPmF6e0LSBV963lKrZ2Rqw022j-Q1HxvhhBPL5ojRWF6eFgnEiGgm7lw/exec"; /* Apps Script 웹 앱 URL을 넣으면 시트 연동, 비우면 샘플 모드 */
-async function apiGet(q){const r=await fetch(API_URL+"?"+q);return r.json()}
+function apiGet(q){return new Promise((res,rej)=>{const cb="cb"+Date.now()+Math.floor(Math.random()*9999);const sc=document.createElement("script");window[cb]=d=>{delete window[cb];sc.remove();res(d)};sc.onerror=rej;sc.src=API_URL+"?"+q+"&callback="+cb;document.head.appendChild(sc);setTimeout(()=>rej(new Error("timeout")),15000)})}
 async function apiPost(body){const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)});return r.json()}
 const ROLES=["질문장","빌더","코더","기록관"];
 /* 학생 명단: 실제 운영에서는 별도 시트(명단)에서 Apps Script로 불러옵니다. 아래는 미리보기용 샘플입니다. */
