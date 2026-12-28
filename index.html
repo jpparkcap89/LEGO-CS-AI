@@ -27,6 +27,7 @@ nav button.on{background:transparent;box-shadow:none}
 .hero{background:linear-gradient(120deg,#eef3ff,#e6f7f1 55%,#fff3e0)!important}.hero h2{white-space:nowrap;font-size:clamp(26px,3.4vw,42px);letter-spacing:-.03em}@media(max-width:700px){.hero h2{white-space:normal}}
 .homeTop{display:grid;grid-template-columns:1.15fr .85fr;gap:20px;align-items:stretch}.homeTop .hero{display:flex;flex-direction:column;justify-content:center}@media(max-width:900px){.homeTop{grid-template-columns:1fr}}
 .logo.sm svg{width:34px;height:34px;vertical-align:-6px}
+body.locked .gradeToggle{display:none}
 </style>
 <style>
 *{box-sizing:border-box;margin:0;padding:0}
@@ -101,7 +102,7 @@ const $=id=>document.getElementById(id);
 let view="home", lesson=1, slide=0, me=JSON.parse(localStorage.getItem("lego-me")||"null");
 let db=JSON.parse(localStorage.getItem("lego-db")||'{"notes":[],"stamps":{},"reviews":[]}');
 const save=()=>localStorage.setItem("lego-db",JSON.stringify(db));
-function confetti(){for(let i=0;i<50;i++){const d=document.createElement("div");d.textContent=["🎉","⭐","<span class="logo sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B63F6"/><stop offset=".55" stop-color="#2BB3A3"/><stop offset="1" stop-color="#F2A93B"/></linearGradient></defs><rect x="6" y="18" data-w="52" height="34" rx="9" fill="url(#g)"/><g fill="#ffffff" fill-opacity=".92"><circle cx="19" cy="30" r="5"/><circle cx="32" cy="30" r="5"/><circle cx="45" cy="30" r="5"/><circle cx="19" cy="43" r="5"/><circle cx="32" cy="43" r="5"/><circle cx="45" cy="43" r="5"/></g></svg></span>","✨"][i%4];d.style.cssText=`position:fixed;top:-30px;left:${Math.random()*100}vw;font-size:${16+Math.random()*16}px;z-index:20;pointer-events:none;transition:all ${1.4+Math.random()}s ease-in`;document.body.appendChild(d);requestAnimationFrame(()=>{d.style.top="105vh";d.style.transform=`rotate(${Math.random()*540-270}deg)`});setTimeout(()=>d.remove(),2600)}}
+function confetti(){for(let i=0;i<50;i++){const d=document.createElement("div");d.textContent=["🎉","⭐","💙","✨"][i%4];d.style.cssText=`position:fixed;top:-30px;left:${Math.random()*100}vw;font-size:${16+Math.random()*16}px;z-index:20;pointer-events:none;transition:all ${1.4+Math.random()}s ease-in`;document.body.appendChild(d);requestAnimationFrame(()=>{d.style.top="105vh";d.style.transform=`rotate(${Math.random()*540-270}deg)`});setTimeout(()=>d.remove(),2600)}}
 function toast(t){const e=$("toast");e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,2200)}
 const NAV=[["home","🏠 홈"],["learn","🔍 배워요"],["note","🛠️ 탐구노트"],["stamp","🎯 미션 스탬프"],["review","⭐ 돌아보기"],["gallery","🖼️ 갤러리"],["build","🧩 조립 설명서"],["slides","📽️ 수업 자료"],["admin","⚙️ 관리자"]];
 function renderNav(){const nav=$("nav");const old=nav.querySelector("button.on");const oldL=old?old.offsetLeft:6,oldW=old?old.offsetWidth:60;
@@ -129,9 +130,9 @@ function enter(){const g=+$("g").value,c=+$("c").value,no=+$("who").value;
 function needMe(){if(!me){$("app").innerHTML=entryCard();bindEntry();return true}return false}
 function bindEntry(){if($("who")){fillWho();$("g").onchange=fillWho;$("c").onchange=fillWho}}
 function lessonPicker(){return `<div class="steps">${LESSONS().map(l=>`<button class="sub" style="${lesson===l.n?"outline:3px solid #3B63F6":""}" onclick="lesson=${l.n};render()">${l.n}차시 ${l.title}</button>`).join("")}</div>`}
-function render(){
+function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locked",!!me);if(!me&&view!=="home"&&view!=="admin"){view="home";toast("먼저 연구원으로 입장해 주세요")} 
  renderNav();if(me)gradeView=me.grade;const L=LESSONS()[lesson-1];
- if(view==="home"){$("app").innerHTML=`<div class="homeTop"><div class="card hero"><span class="tag">LEGO CS · AI · EXPLORE &amp; DESIGN</span><h2>질문으로 시작하는 레고 탐구 여행</h2><p class="muted">스스로 질문하고, 예측하고, 만들어 시험하고, 근거로 설명해요.</p><div class="steps" style="justify-content:center;margin-top:16px"><button class="sub" style="${gradeView===5?'outline:3px solid #3B63F6':''}" onclick="gradeView=5;render()">5학년 과정</button><button class="sub" style="${gradeView===6?'outline:3px solid #3B63F6':''}" onclick="gradeView=6;render()">6학년 과정</button></div></div>`+entryCard()+`</div><div class="card"><h3>오늘의 탐구 흐름</h3><div class="steps"><span>❓ 질문 만들기</span><span>🔮 예측하기</span><span><span class="logo sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B63F6"/><stop offset=".55" stop-color="#2BB3A3"/><stop offset="1" stop-color="#F2A93B"/></linearGradient></defs><rect x="6" y="18" data-w="52" height="34" rx="9" fill="url(#g)"/><g fill="#ffffff" fill-opacity=".92"><circle cx="19" cy="30" r="5"/><circle cx="32" cy="30" r="5"/><circle cx="45" cy="30" r="5"/><circle cx="19" cy="43" r="5"/><circle cx="32" cy="43" r="5"/><circle cx="45" cy="43" r="5"/></g></svg></span> 탐구하기</span><span>💬 설명하기</span><span>⭐ 돌아보기</span></div><p class="muted">스스로 질문하고, 그 질문을 해결하기 위해 노력하는 과정을 기록해요.</p></div><div class="grid g3">${lessonCards()}</div>`;bindEntry()}
+ if(view==="home"){$("app").innerHTML=`<div class="homeTop"><div class="card hero"><span class="tag">LEGO CS · AI · EXPLORE &amp; DESIGN</span><h2>질문으로 시작하는 레고 탐구 여행</h2><p class="muted">스스로 질문하고, 예측하고, 만들어 시험하고, 근거로 설명해요.</p><div class="steps gradeToggle" style="justify-content:center;margin-top:16px"><button class="sub" style="${gradeView===5?'outline:3px solid #3B63F6':''}" onclick="gradeView=5;render()">5학년 과정</button><button class="sub" style="${gradeView===6?'outline:3px solid #3B63F6':''}" onclick="gradeView=6;render()">6학년 과정</button></div></div>`+entryCard()+`</div>${me?`<div class="card"><h3>오늘의 탐구 흐름</h3><div class="steps"><span>❓ 질문 만들기</span><span>🔮 예측하기</span><span><span class="logo sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B63F6"/><stop offset=".55" stop-color="#2BB3A3"/><stop offset="1" stop-color="#F2A93B"/></linearGradient></defs><rect x="6" y="18" data-w="52" height="34" rx="9" fill="url(#g)"/><g fill="#ffffff" fill-opacity=".92"><circle cx="19" cy="30" r="5"/><circle cx="32" cy="30" r="5"/><circle cx="45" cy="30" r="5"/><circle cx="19" cy="43" r="5"/><circle cx="32" cy="43" r="5"/><circle cx="45" cy="43" r="5"/></g></svg></span> 탐구하기</span><span>💬 설명하기</span><span>⭐ 돌아보기</span></div><p class="muted">스스로 질문하고, 그 질문을 해결하기 위해 노력하는 과정을 기록해요.</p></div><div class="grid g3">${lessonCards()}</div>`:""}`;bindEntry()}
  else if(view==="learn"){$("app").innerHTML=`<div class="card">${lessonPicker()}<span class="tag">${L.n}차시 · ${L.unit}</span><h2>${L.title}</h2><p style="margin:10px 0" class="muted">${L.goal}</p>
  <label>오늘의 단어</label><div class="steps">${L.words.map(w=>`<span>${w}</span>`).join("")}</div>
  <div class="q">❓ 가이드 질문<br><b>${L.guide}</b><br><span class="muted">모둠에서 이 질문을 우리만의 탐구 질문으로 바꿔 보세요.</span></div>
@@ -171,7 +172,7 @@ function render(){
   };
   const steps=builds[gradeView+"-"+lesson]||[];
   $("app").innerHTML=`<div class="card">${lessonPicker()}
-  <div class="steps"><button class="sub" style="${gradeView===5?"outline:3px solid #3B63F6":""}" onclick="gradeView=5;render()">5학년</button><button class="sub" style="${gradeView===6?"outline:3px solid #3B63F6":""}" onclick="gradeView=6;render()">6학년</button></div>
+  <div class="steps gradeToggle"><button class="sub" style="${gradeView===5?"outline:3px solid #3B63F6":""}" onclick="gradeView=5;render()">5학년</button><button class="sub" style="${gradeView===6?"outline:3px solid #3B63F6":""}" onclick="gradeView=6;render()">6학년</button></div>
   <span class="tag">${gradeView}학년 ${L.n}차시 · ${L.unit}</span><h2>🧩 ${L.title} 조립 설명서</h2>
   <p class="muted" style="margin:8px 0 16px">빌더가 주도하고, 질문장은 순서를 읽고, 코더는 연결을 확인하고, 기록관은 체크해요.</p>
   <div class="grid g2">
@@ -196,7 +197,7 @@ function render(){
   slide=Math.max(0,Math.min(slide,slides.length-1));
   const cur=slides[slide];
   $("app").innerHTML=`<div class="card">${lessonPicker()}
-  <div class="steps"><button class="sub" style="${gradeView===5?"outline:3px solid #3B63F6":""}" onclick="gradeView=5;slide=0;render()">5학년</button><button class="sub" style="${gradeView===6?"outline:3px solid #3B63F6":""}" onclick="gradeView=6;slide=0;render()">6학년</button></div>
+  <div class="steps gradeToggle"><button class="sub" style="${gradeView===5?"outline:3px solid #3B63F6":""}" onclick="gradeView=5;slide=0;render()">5학년</button><button class="sub" style="${gradeView===6?"outline:3px solid #3B63F6":""}" onclick="gradeView=6;slide=0;render()">6학년</button></div>
   <div class="hero" style="border-radius:24px;padding:56px 28px;text-align:center">
   <span class="tag">${cur[0]} · ${slide+1}/${slides.length}</span>
   <h2 style="font-size:clamp(28px,5vw,44px);line-height:1.35;margin:16px 0">${cur[1]}</h2>
