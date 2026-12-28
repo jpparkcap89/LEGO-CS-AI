@@ -130,3 +130,32 @@ function doPost(e) {
 function setup() {
   Object.keys(HEADERS).forEach(sheet_);
 }
+
+function formatSheets() {
+  const ss = SpreadsheetApp.getActiveSpreadsheet();
+  const widths = {
+    '명단': [70, 70, 70, 130, 70],
+    '탐구노트': [150, 70, 70, 70, 70, 320, 320, 360, 320, 180],
+    '돌아보기': [150, 70, 70, 70, 130, 70, 70, 360, 320, 320, 180],
+    '스탬프': [150, 70, 70, 70, 130, 70, 110]
+  };
+  Object.keys(widths).forEach(name => {
+    const sh = ss.getSheetByName(name);
+    if (!sh) return;
+    const cols = widths[name].length;
+    widths[name].forEach((w, i) => sh.setColumnWidth(i + 1, w));
+    const head = sh.getRange(1, 1, 1, cols);
+    head.setBackground('#3B63F6').setFontColor('#FFFFFF').setFontWeight('bold')
+      .setHorizontalAlignment('center').setVerticalAlignment('middle');
+    sh.setRowHeight(1, 32);
+    sh.setFrozenRows(1);
+    const rows = Math.max(sh.getMaxRows(), 200);
+    sh.getRange(2, 1, rows - 1, cols)
+      .setVerticalAlignment('middle').setWrap(true);
+    sh.getRange(1, 1, rows, cols)
+      .setBorder(true, true, true, true, true, true, '#D9E2F3', SpreadsheetApp.BorderStyle.SOLID);
+    // 짧은 값 열은 가운데 정렬
+    sh.getRange(2, 1, rows - 1, cols).setHorizontalAlignment('left');
+    [2,3,4,5,6,7].forEach(c => { if (c <= cols) sh.getRange(2, c, rows - 1, 1).setHorizontalAlignment('center'); });
+  });
+}
