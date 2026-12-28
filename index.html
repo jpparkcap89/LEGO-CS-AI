@@ -87,7 +87,7 @@ const LESSONS6=[
 ];
 let gradeView=5;
 const LESSONS=()=>gradeView===6?LESSONS6:LESSONS5;
-const API_URL=""; /* Apps Script 웹 앱 URL을 넣으면 시트 연동, 비우면 샘플 모드 */
+const API_URL="https://script.google.com/macros/s/AKfycbzjsaHgK4adl_HPmF6e0LSBV963lKrZ2Rqw022j-Q1HxvhhBPL5ojRWF6eFgnEiGgm7lw/exec"; /* Apps Script 웹 앱 URL을 넣으면 시트 연동, 비우면 샘플 모드 */
 async function apiGet(q){const r=await fetch(API_URL+"?"+q);return r.json()}
 async function apiPost(body){const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)});return r.json()}
 const ROLES=["질문장","빌더","코더","기록관"];
