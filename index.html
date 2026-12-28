@@ -118,6 +118,30 @@ footer{padding:6px 0 16px;font-size:15px}
 .homeTop{grid-template-columns:minmax(0,1fr) minmax(0,2fr)}
 .guideDialog{width:calc(96vw / .9);height:calc(94dvh / .9);max-width:none;max-height:none}
 }
+/* 수업 자료 슬라이드 */
+.slideCard .steps{margin:0 0 10px}
+.slideStage{border-radius:24px;padding:22px 30px;min-height:400px;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;word-break:keep-all;background:linear-gradient(120deg,var(--c),#fff 60%,var(--c))!important;border:1px solid #e6ecf5}
+.slideStage h2{white-space:normal;font-size:32px;line-height:1.35;margin:2px 0 16px}.slideStage.cover h2{font-size:46px}.slideBody{width:100%;max-width:1120px;display:grid;gap:14px;justify-items:center}
+.sText{font-size:21px;line-height:1.75}.sBig{font-size:24px;font-weight:800;line-height:1.5;color:#2F55E8}.sTip{background:#fff;border:2px dashed #f0c078;border-radius:16px;padding:10px 20px;font-size:18px;line-height:1.55}
+.sCards,.sFix{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;width:100%}.sCards>div,.sFix>div{background:#fff;border:1px solid #dfe7f5;border-radius:18px;padding:14px 16px}.sCards i{font-style:normal;font-size:28px;display:block}.sCards b,.sFix b{font-size:19px}.sCards p,.sFix p{font-size:17px;line-height:1.55;margin-top:4px;color:#44547a}.sLevels i{font-size:20px}
+.sTwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;width:100%;align-items:center}
+.sSeq{list-style:none;counter-reset:s;display:flex;flex-wrap:wrap;justify-content:center;gap:26px;width:100%}.sSeq li{counter-increment:s;position:relative;flex:1 1 150px;max-width:230px;background:#fff;border:1px solid #dfe7f5;border-radius:18px;padding:14px 12px;font-size:18px;line-height:1.5;font-weight:700}.sSeq li::before{content:counter(s);display:block;width:30px;height:30px;line-height:30px;margin:0 auto 6px;border-radius:50%;background:#2F55E8;color:#fff}.sSeq li:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:calc(50% - 14px);color:#2F55E8}
+.sCode{background:#172343;color:#e8eeff;border-radius:18px;padding:16px 18px;text-align:left;font-size:18px;line-height:1.5;width:100%}.sCode figcaption{color:#a9b8e0;font-size:15px;margin-bottom:8px}.sCode div{padding:5px 12px;border-radius:10px;background:#26355f;margin-top:5px}.sCode div.on{background:#2F55E8;font-weight:800}
+.sTable{background:#fff;border-radius:14px;overflow:hidden;font-size:17px}.sTable th{background:#2F55E8;color:#fff}.sTable th,.sTable td{padding:11px 12px;text-align:center;border:1px solid #dfe7f5}
+.sHide{margin-top:12px;font-size:18px;line-height:1.55}.sHide summary{cursor:pointer;font-weight:800;color:#2F55E8;padding:8px}.sHide p{background:#fff;border-radius:14px;padding:10px 14px}
+.sSim{width:100%;display:grid;gap:14px;justify-items:center}.simRow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}.simMsg{font-size:20px;line-height:1.5;font-weight:600}.simNote{font-size:15px;color:#5b6b8c}.sSim .sub{font-family:inherit;font-size:17px;background:#fff;color:#2F55E8;border:2px solid #cfdcfb}.sSim .sub.done{background:#2F55E8;color:#fff;border-color:#2F55E8}
+.simTrack{position:relative;width:min(100%,640px);height:76px;background:#fff;border-radius:18px;border:1px solid #dfe7f5;overflow:hidden}.simTrack span{position:absolute;top:8px;font-size:44px;line-height:1.3;transition:left .4s}
+.simScene{font-size:46px;line-height:1.2}.simEye{margin-left:24px;color:#8a97b5}.simBranch{display:flex;gap:14px}.simBranch div{background:#fff;border:3px solid #e6ecf5;border-radius:18px;padding:12px 24px;font-size:18px;line-height:1.6;opacity:.5}.simBranch .on{border-color:#2F55E8;opacity:1}
+.simPose{width:118px;background:#fff;border:3px solid #e6ecf5;border-radius:18px;padding:10px 6px;font:inherit;font-size:17px;color:#5a6b8c;cursor:pointer}.simPose svg{height:96px;display:block;margin:auto}.simPose.on{border-color:#2F55E8;color:#2F55E8}
+.simStep{display:flex;align-items:center;gap:8px;background:#fff;border-radius:18px;padding:8px 14px;font-size:18px;font-weight:700}.simStep .sub{width:48px;padding:0;font-size:22px}.simStep b{min-width:30px;font-size:24px}
+.simNest{display:grid;gap:4px}.simNest div{background:#fff;border-radius:12px;padding:4px 16px;font-size:22px;text-align:left}.simNest small{font-size:15px;color:#5b6b8c;margin-right:12px}
+.simBox{background:#fff;border:4px solid #2F55E8;border-radius:20px;padding:8px 36px}.simBox small{display:block;font-size:17px;font-weight:700;color:#5b6b8c}.simBox b{font-size:48px;line-height:1.2;color:#2F55E8}
+.simSong{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;min-height:50px;font-size:17px}.simSong span{background:#172343;color:#fff;border-radius:12px;padding:8px 12px;font-weight:700}
+.simBar{display:grid;grid-template-columns:130px 1fr 60px;gap:12px;align-items:center;width:min(100%,640px);font-size:18px;font-weight:700}.simBar i{height:24px;background:#fff;border-radius:99px;overflow:hidden}.simBar u{display:block;height:100%;background:linear-gradient(90deg,#3B63F6,#52B9D7)}
+.simClock{font-size:110px;font-weight:800;line-height:1;color:#2F55E8;font-variant-numeric:tabular-nums}.simClock.hot{color:#c2344d}
+.slideDots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}.slideDots button{border:0;background:#eef3ff;color:#4a5b85;border-radius:99px;padding:8px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.slideDots .on{background:#2F55E8;color:#fff}
+.slideNav{display:flex;justify-content:space-between;gap:10px}.slideNav button:disabled{opacity:.4;cursor:default}
+:fullscreen header,:fullscreen nav,:fullscreen footer,:fullscreen .noPresent{display:none}:fullscreen .slideStage{min-height:72vh}
 </style>
 </head>
 <body>
@@ -130,6 +154,7 @@ footer{padding:6px 0 16px;font-size:15px}
 <main id="app"></main>
 <footer>질문하고 탐구하는 율포초 어린이 © lego.yulpo.es.kr</footer>
 <div id="toast"></div>
+<script src="slides.js?v=1"></script>
 <script>
 "use strict";
 const LESSONS5=[
@@ -415,33 +440,21 @@ function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locke
   <p style="margin-top:14px"><button class="act" onclick="go('note')">탐구노트로 가기 →</button></p></div>`;
   if($("guideViewer"))selectGuide(1)}
  else if(view==="slides"){
-  const slides=[
-   ["표지",`<span class="logo sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3B63F6"/><stop offset=".55" stop-color="#2BB3A3"/><stop offset="1" stop-color="#F2A93B"/></linearGradient></defs><rect x="6" y="18" width="52" height="34" rx="9" fill="url(#g)"/><g fill="#ffffff" fill-opacity=".92"><circle cx="19" cy="30" r="5"/><circle cx="32" cy="30" r="5"/><circle cx="45" cy="30" r="5"/><circle cx="19" cy="43" r="5"/><circle cx="32" cy="43" r="5"/><circle cx="45" cy="43" r="5"/></g></svg></span> ${gradeView}학년 ${L.n}차시<br>${L.title}`,`${L.unit} · 40분 · 4인 1조`],
-   ["할 수 있다",`오늘 나는<br>${L.goal}`,"수업 목표를 소리 내어 읽어 봐요"],
-   ["가이드 질문",`❓ ${L.guide}`,"모둠에서 우리만의 탐구 질문으로 바꿔요"],
-   ["질문하는 법","❓ 좋은 탐구 질문 만드는 법","1 무엇을 바꿀지 정해요 · 2 어떻게 될지 묻어요 · 3 왜 그런지 근거를 찾아요<br>예: \u2018속도를 높이면 배달이 어떻게 달라질까?\u2019처럼 바꿀 것과 결과를 함께 넣어요<br><button class=\"sub\" style=\"margin-top:12px\" onclick=\"document.getElementById('qModal').style.display='block'\">질문 만드는 법 자세히 보기</button>"],
-   ["오늘의 단어",L.words.join(" · "),"단어 뜻을 모둠에서 먼저 말해 봐요"],
-   ["탐구 흐름","질문 → 예측 → 탐구 → 설명 → 돌아보기","예측을 먼저 적고, 실행은 그다음이에요"],
-   lesson===5?["모둠 역할","시연과 설명을 나눠 맡아요","함께 발표 순서를 맞춰 봐요"]:["모둠 역할","🔵 파랑 · 🔴 빨강 · 🟢 초록 · 🟡 노랑","미니피겨 색상별로 조립한 부분을 합쳐요. 다듬을 때는 둘씩 짝을 지어 5분마다 조립과 코딩을 바꿔 맡아요."],
-   ["활동","조립하고, 코딩하고, 시험해요","안 되면 원인을 찾고 한 가지만 바꿔 다시 시험해요"],
-   ["설명하기","예측과 결과를 비교해요","실패했다면 원인을 적으면 인정이에요"],
-   ["돌아보기","내 말로 한 문장 + 조건을 바꾸면?","탐구노트와 돌아보기를 저장하고 스탬프를 받아요"],
-  ];
+  const key=gradeView+"-"+lesson,cover=["표지",`${gradeView}학년 ${L.n}차시<br>${L.title}`,`<p class="sText">${L.unit} · 40분 · 4인 1조</p><p class="sTip">🎯 ${L.goal}</p>`],slides=[cover,...SLIDES[key]];
   slide=Math.max(0,Math.min(slide,slides.length-1));
-  const cur=slides[slide],key=gradeView+"-"+lesson;
-  $("app").innerHTML=`<div class="card">${lessonPicker()}
-  <div class="steps gradeToggle"><button class="sub${gradeView===5?" on":""}" aria-pressed="${gradeView===5}" onclick="gradeView=5;slide=0;render()">5학년</button><button class="sub${gradeView===6?" on":""}" aria-pressed="${gradeView===6}" onclick="gradeView=6;slide=0;render()">6학년</button></div>
-  <div class="hero" style="border-radius:24px;padding:56px 28px;text-align:center">
+  const cur=slides[slide];
+  $("app").innerHTML=`<div class="card slideCard"><div class="noPresent">${lessonPicker().replaceAll("render()","slide=0;render()")}
+  <div class="steps gradeToggle"><button class="sub${gradeView===5?" on":""}" aria-pressed="${gradeView===5}" onclick="gradeView=5;slide=0;render()">5학년</button><button class="sub${gradeView===6?" on":""}" aria-pressed="${gradeView===6}" onclick="gradeView=6;slide=0;render()">6학년</button></div></div>
+  <div class="hero slideStage${slide?"":" cover"}" style="--c:${L.color}">
   <span class="tag">${cur[0]} · ${slide+1}/${slides.length}</span>
-  <h2 style="font-size:clamp(28px,5vw,44px);line-height:1.35;margin:16px 0">${cur[1]}</h2>
-  <p class="muted" style="font-size:18px">${cur[2]}</p></div>
-  <div class="xp"><i style="width:${(slide+1)/slides.length*100}%"></i></div>
-  <p style="display:flex;gap:10px;justify-content:space-between"><button class="sub" onclick="slide--;render()">← 이전</button>
-  <button class="sub" onclick="document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">전체 화면</button>
-  <button class="act" onclick="slide++;render()">다음 →</button></p>
-  <p class="muted" style="margin-top:14px">기본 자료예요. 공식 수업 프레젠테이션·진행자 노트는 레고 교사 포털에서 확인해 첨삭해 주세요.</p></div>
-  <div class="card"><h2>💻 코딩 단계</h2><p class="buildSteps">${coding[key]}</p>
-  ${guideCounts[key]?`<button class="act" onclick="go('build');scrollTo(0,0)">🧩 ${L.n}차시 조립 설명서 보기 →</button>`:""}</div>`}
+  <h2>${cur[1]}</h2>
+  <div class="slideBody">${cur[2]}</div></div>
+  <div class="slideDots">${slides.map((x,i)=>`<button class="${i===slide?"on":""}" ${i===slide?'aria-current="step"':""} onclick="slide=${i};render()">${x[0]}</button>`).join("")}</div>
+  <p class="slideNav"><button class="sub" ${slide?"":"disabled"} onclick="slide--;render()">← 이전</button>
+  <button class="sub" onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen&&document.documentElement.requestFullscreen()">전체 화면</button>
+  <button class="act" ${slide<slides.length-1?"":"disabled"} onclick="slide++;render()">다음 →</button></p></div>
+  <div class="card noPresent"><h2>💻 코딩 단계</h2><p class="buildSteps">${coding[key]}</p>
+  ${guideCounts[key]?`<button class="act" onclick="go('build');scrollTo(0,0)">🧩 ${L.n}차시 조립 설명서 보기 →</button>`:""}</div>`;startSims()}
  else if(view==="admin"){
   if(sessionStorage.getItem("lego-admin")!=="1"){
    $("app").innerHTML=`<div class="card"><h2>⚙️ 로그인</h2><p class="muted" style="margin:8px 0">비밀번호를 입력해 주세요.</p><label>비밀번호</label><input id="pw" type="password" onkeydown="if(event.key==='Enter')adminLogin()"><p style="margin-top:16px"><button class="act" onclick="adminLogin()">로그인</button></p></div>`;return}
