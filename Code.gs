@@ -173,3 +173,7 @@ function formatSheets() {
     [2,3,4,5,6,7].forEach(c => { if (c <= cols) sh.getRange(2, c, rows - 1, 1).setHorizontalAlignment('center'); });
   });
 }
+
+function authorizeDrive() {
+  DriveApp.getFolderById('1fC5YxK16aAZi2ya8zPDIhUoy36iWMza8').getName();
+}
