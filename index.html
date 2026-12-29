@@ -89,6 +89,8 @@ html:has(body.teach){zoom:1;overflow-x:hidden}body.teach{padding:0;margin:0;min-
 .gateBtn{position:relative;overflow:hidden;width:100%;min-height:56px;border:0;border-radius:999px;background:#3B63F6;color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 12px 26px rgba(59,99,246,.3)}.gateBtn span{position:relative;z-index:1}.gateBtn::before{content:"";position:absolute;inset:0;background:#12806f;transform:scaleX(0);transform-origin:left}.gateBtn:focus-visible{outline:3px solid #1e2a4a;outline-offset:3px}.gateBtn:disabled{cursor:progress}
 .gateBtn.loading::before{transform:scaleX(.85);transition:transform 2.4s cubic-bezier(.2,.7,.3,1)}.gateBtn.done::before{transform:scaleX(1);transition:transform .45s ease-out}
 .gateCard.shake{animation:gateShake .35s}@keyframes gateShake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}@media (prefers-reduced-motion:reduce){.gateCard.shake{animation:none}}
+button.simClock{border:0;background:none;padding:0;cursor:pointer;font-family:inherit}button.simClock span{font-size:.45em;opacity:.6;vertical-align:middle}button.simClock:focus-visible{outline:3px solid #2F55E8;border-radius:12px}
+.bigTimer{width:100vw;height:100vh;max-width:none;max-height:none;margin:0;padding:3vh 4vw;border:0;box-sizing:border-box;background:#17233F;color:#FFF6E3;text-align:center}.bigTimer[open]{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2vh}.btSay{margin:0;font-size:clamp(28px,4vw,72px);font-weight:800}.btTime{font-size:min(38vw,58vh);line-height:1;font-weight:900;font-variant-numeric:tabular-nums;letter-spacing:-.02em}.btBar{width:80%;height:22px;border-radius:99px;background:#33415F;overflow:hidden}.btBar i{display:block;height:100%;border-radius:99px;background:#FFC53A;transition:width .3s linear}.btRow{display:flex;gap:16px;margin-top:2vh}.btRow button{min-height:56px;padding:10px 28px;border:0;border-radius:99px;background:#FFF6E3;color:#17233F;font:inherit;font-size:20px;font-weight:800;cursor:pointer}.btRow button:first-child{background:#FFC53A}.bigTimer.hot{background:#C2341C}.bigTimer.hot .btBar{background:#8E2412}
 .qLabel{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0 8px}.qLabel label{margin:0}.qHelp{min-height:44px;padding:8px 18px;border:2px solid #f0c078;border-radius:999px;background:#fff8e6;color:#8a4a08;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.qHelp:hover{background:#ffedc9}
 .qDialog{margin:auto;padding:0;border:0;border-radius:24px;width:min(860px,94vw);max-height:90vh;background:#fff;color:inherit;box-shadow:0 24px 70px rgba(30,42,74,.35)}.qDialog[open]{display:flex;flex-direction:column}.qDialog::backdrop{background:rgba(30,42,74,.5)}
 .qHead{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid #e4eaf6}.qHead h2{margin:0}.qClose{width:44px;height:44px;border:0;border-radius:50%;background:#eef3ff;color:#1e2a4a;font-size:18px;font-weight:800;cursor:pointer}.qBody{overflow:auto;word-break:keep-all;padding:18px 24px;line-height:1.6;font-size:16px}.qBody h3{margin:20px 0 8px}.qBody ul{margin:4px 0;padding-left:22px}
@@ -102,7 +104,7 @@ html:has(body.teach){zoom:1;overflow-x:hidden}body.teach{padding:0;margin:0;min-
 .guideViewer button[aria-current=page],.guideViewer .guideOpen{background:#294fcf;color:white}
 .guideViewer button:disabled{opacity:.45;cursor:default}
 .guideViewer .guideShot{display:block;width:100%;padding:0;background:#fff;overflow:hidden;cursor:zoom-in;position:relative;min-height:120px;font-weight:600}.guideShot .guideImage{display:block;padding:4px}.guideHint{position:absolute;right:12px;bottom:12px;background:#172343e0;color:#fff;border-radius:99px;padding:8px 16px;font-size:15px}
-.slideGuide{width:100%}.slideGuide .officialGuide{margin:4px 0 12px;justify-content:center}.slideGuide .guideViewer{margin:0}.slideGuide .guideShot img{width:auto;max-width:100%;max-height:560px}
+.slideGuide{width:100%}.slideGuide .officialGuide{margin:4px 0 12px;justify-content:center}.slideGuide .guideViewer{margin:0}.slideGuide .guideShot{max-height:560px;overflow-y:auto}.slideGuide .guideShot img{width:100%;height:auto;max-height:none}.slideGuide .guideHint{position:sticky;display:block;width:max-content;margin:0 0 0 auto}
 .guideViewer img{display:block;width:100%;margin:auto;background:white}
 .guideDialog{margin:auto;border:0;border-radius:16px;width:96vw;height:94dvh}
 .guideDialog::backdrop{background:#101833cc}
@@ -185,7 +187,8 @@ footer{padding:6px 0 16px;font-size:15px}
 <main id="app"></main>
 <footer>질문하고 탐구하는 율포초 어린이 © lego.yulpo.es.kr</footer>
 <div id="toast"></div>
-<script src="slides.js?v=5"></script>
+<dialog id="bigTimer" class="bigTimer" aria-label="큰 타이머"></dialog>
+<script src="slides.js?v=6"></script>
 <script src="teacher.js?v=2"></script>
 <script>
 "use strict";
@@ -278,10 +281,10 @@ const API_URL="https://script.google.com/macros/s/AKfycbzjsaHgK4adl_HPmF6e0LSBV9
 /* JSONP 우선, 실패하면(예: callback 미지원 구버전 배포) 일반 fetch로 재시도 */
 function apiJsonp(q){return new Promise((res,rej)=>{const cb="cb"+Date.now()+Math.floor(Math.random()*9999);const sc=document.createElement("script");let done=false;
  const finish=(f,v)=>{if(done)return;done=true;clearTimeout(timer);sc.remove();window[cb]=()=>{};setTimeout(()=>{delete window[cb]},60000);f(v)};
- const timer=setTimeout(()=>finish(rej,new Error("timeout")),15000);
+ const timer=setTimeout(()=>finish(rej,new Error("timeout")),q.startsWith("action=img")?45000:15000);
  window[cb]=d=>finish(res,d);sc.onerror=()=>finish(rej,new Error("script error"));sc.onload=()=>finish(rej,new Error("no callback"));
  sc.src=API_URL+"?"+q+"&callback="+cb;document.head.appendChild(sc)})}
-async function apiFetch(q){const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),15000);try{const r=await fetch(API_URL+"?"+q,{signal:ac.signal});return await r.json()}finally{clearTimeout(timer)}}
+async function apiFetch(q){const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),q.startsWith("action=img")?45000:15000);try{const r=await fetch(API_URL+"?"+q,{signal:ac.signal});return await r.json()}finally{clearTimeout(timer)}}
 /* 학생 입장: 비밀번호는 서버(스크립트 속성 CLASS_CODE)가 확인하고, 통과하면 받은 토큰을 모든 요청에 붙임. 토큰은 이 탭을 닫으면 사라짐 */
 let gate=JSON.parse(sessionStorage.getItem("lego-gate")||"null");
 function needGate(d){if(d&&d.error==="login"){sessionStorage.removeItem("lego-gate");gate=null;showGate("비밀번호를 다시 넣어 주세요");}return d}
@@ -334,7 +337,7 @@ function needMe(){if(!me){$("app").innerHTML=entryCard();bindEntry();return true
 function autoFill(){if(!$("who"))return;const no=$("who").value,stu=no?(ROSTER[$("gradeSel").value+"-"+$("c").value]||[]).find(s=>+s.no===+no):null;$("autoName").value=stu?stu.name:"";$("autoTeam").value=stu?(stu.team||"-")+"모둠":"";$("entryConfirm").textContent=stu?`${stu.name} 학생, 본인이 맞나요?`:"";$("enterBtn").disabled=!stu}
 function bindEntry(){if($("who")){if($("gradeSel"))$("gradeSel").value=gradeView;document.onkeydown=e=>{if(e.key==="Enter"&&view==="home"&&!me)enter()};fillWho().then(autoFill);;$("c").onchange=()=>fillWho().then(autoFill);$("who").onchange=autoFill}}
 function lessonPicker(){return `<div class="steps">${LESSONS().map(l=>`<button class="sub" style="${lesson===l.n?"outline:3px solid #3B63F6":""}" onclick="lesson=${l.n};render()">${l.n}차시 ${l.title}</button>`).join("")}</div>`}
-const guideCounts={"5-1":2,"5-2":2,"5-3":2,"5-4":2,"6-1":3,"6-2":2,"6-3":2,"6-4":2};
+const guideCounts={"5-1":1,"5-2":1,"5-3":1,"5-4":1,"6-1":1,"6-2":1,"6-3":1,"6-4":1};
 /* 차시별 레고 수업 정보: [주소 이름, 수업 ID, 책자 쪽, Coding Canvas PIN]. 공식 설명서는 교사 로그인이 필요해 관리자 화면에만 둔다 */
 const officialGuides={"5-1":["robot-food-service","C102",16,1302],"5-2":["wake-up-call","C108",68,1308],"5-3":["game-on","C111",80,1311],"5-4":["dance-partner","C126",194,1326],"6-1":["drop-from-the-top","C106",42,1306],"6-2":["save-or-score","C116",118,1316],"6-3":["funky-functions","C122",160,1322],"6-4":["dance-trainer","C127",204,1327]};
 function officialGuide(key){const [,id,page,pin]=officialGuides[key];return `<div class="officialGuide"><p class="guideBook">📖 키트 책자(C1) <b>${page}쪽</b>을 펴세요 <small>${id}</small></p><a href="https://code.legoeducation.com/ko-kr/word/${pin}/connect/" target="_blank" rel="noopener">💻 Coding Canvas 열기 <small>(PIN ${pin})</small></a></div>`}
@@ -388,14 +391,15 @@ const coding={
  "6-4":"클래스마다 예시 5개 이상 모으기 → 모델 훈련하기 → 시험하고 예시 보충하기",
  "6-5":"맞힌 암호 포즈 세기 → 모두 맞히면 잠금 열기"
 };
-const fullGuides=new Set(); /* 한 장짜리 그림(예: 5-2-full.png)이 드라이브에 있는 차시. 서버가 입장할 때 알려 줌 */
+const fullGuides=new Set(Object.keys(guideCounts)); /* 모든 차시가 드라이브의 한 장짜리 그림(예: 5-2-full.png)을 씀 */
 const guideCache={}; /* 한 번 받은 그림은 다시 받지 않음 */
 async function selectGuide(page){
  const viewer=$("guideViewer"),key=viewer.dataset.key,count=guideCounts[key];
  if(page<1||page>count)return;
  viewer.dataset.page=page;
  viewer.querySelectorAll(".guidePages [data-page]").forEach(b=>b.setAttribute("aria-current",Number(b.dataset.page)===page?"page":"false"));
- $("guidePosition").textContent=`${page} / ${count}쪽`;
+ $("guidePosition").textContent=count>1?`${page} / ${count}쪽`:"아래로 내려가며 봐요";
+ $("guidePrev").hidden=$("guideNext").hidden=count<2;
  $("guidePrev").disabled=page===1;
  $("guideNext").disabled=page===count;
  $("guideScroll").scrollTop=0;
@@ -564,7 +568,7 @@ function stamp(n,kind){const k=me.grade+"-"+me.cls+"-"+me.no,id=n+"-"+kind;db.st
  db.stamps[k].push(id);if(API_URL)apiPost({action:"stamp",grade:me.grade,cls:me.cls,no:me.no,name:me.name,lesson:n,kind}).catch(()=>{});save();confetti();toast(`${n}차시 ${kind} 스탬프 획득! 🏅`);render()}
 async function adminLogin(){try{const d=await apiPost({action:"admin",password:$("pw").value});if(d&&d.ok){window.adminData=d;sessionStorage.setItem("lego-admin","1");render()}else toast("비밀번호를 확인해 주세요")}catch(e){toast("서버 연결을 확인해 주세요")}}
 function showGate(msg){document.body.classList.add("gated");const b=$("gateBtn");b.disabled=false;b.className="gateBtn";$("gateMsg").textContent=msg||"";$("gatePw").value="";$("gatePw").focus()}
-function openApp(){(gate&&gate.full||[]).forEach(k=>{fullGuides.add(k);guideCounts[k]=1});document.body.classList.remove("gated");render()}
+function openApp(){document.body.classList.remove("gated");render()}
 const pause=ms=>new Promise(r=>setTimeout(r,ms));
 $("gateForm").onsubmit=async e=>{e.preventDefault();const b=$("gateBtn"),pw=$("gatePw").value.trim();if(b.disabled)return;
  const fail=t=>{showGate(t);const c=$("gateForm");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")};

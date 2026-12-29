@@ -263,8 +263,22 @@ const SIM = {
     const mini = +box.dataset.min || 0;
     let total = mini ? mini * 60 : 120, left = total, t = null, end = 0;
     const fmt = s => Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
-    simRun(box, () => `<div class="simClock${left <= 20 ? " hot" : ""}" role="timer">${fmt(left)}</div><p class="simMsg">${left === 0 ? (mini ? "⏰ 시간이 다 됐어요!" : "👏 시간이 다 됐어요. 큰 박수!") : t && left <= 20 ? "마무리할 시간이에요" : mini ? (mini === 5 ? "5분이 지나면 조립팀과 코딩팀이 역할을 바꿔요" : "조립 시간 " + mini + "분") : "질문 → 예측 → 시연 → 결과와 근거"}</p><div class="simRow">${simBtn(t ? "⏸ 잠시 멈춤" : "▶ 시작", "go", "act")}${mini ? simBtn("다시", String(mini * 60)) : simBtn("1분", "60") + simBtn("2분", "120") + simBtn("3분", "180")}</div>`,
+    const say = () => left === 0 ? "⏰ 시간이 다 됐어요!" : left <= 20 ? "마무리할 시간이에요" : mini === 5 ? "역할을 나누어 완성해요" : mini ? "조립 시간" : "발표 시간";
+    /* 큰 화면 타이머: 닫아도 시간은 계속 흐름 */
+    const big = open => {
+      const d = $("bigTimer");
+      if (open && !d.open) { d.showModal(); d.owner = box; }
+      if (!d.open || d.owner !== box) return;
+      if (!d.firstChild) d.innerHTML = `<p class="btSay" aria-live="polite"></p><div class="btTime" role="timer"></div><div class="btBar"><i></i></div><div class="btRow"><button data-b="go"></button><button data-b="re">↺ 처음부터</button><button data-b="x">작게 보기</button></div>`;
+      d.classList.toggle("hot", left <= 20);
+      d.querySelector(".btSay").textContent = say(); d.querySelector(".btTime").textContent = fmt(left);
+      d.querySelector(".btBar i").style.width = left / total * 100 + "%"; d.querySelector("[data-b=go]").textContent = t ? "⏸ 잠시 멈춤" : "▶ 시작";
+      d.onclick = e => { const b = e.target.closest("[data-b]"); if (!b) return; if (b.dataset.b === "x") return d.close(); box.querySelector(`[data-act="${b.dataset.b === "go" ? "go" : total}"]`).click(); };
+    };
+    simRun(box, () => { setTimeout(big); return `<button type="button" class="simClock${left <= 20 ? " hot" : ""}" data-act="big" title="누르면 크게 보여요" aria-label="남은 시간 ${fmt(left)}, 크게 보기">${fmt(left)} <span aria-hidden="true">⛶</span></button><p class="simMsg">${left === 0 ? (mini ? "⏰ 시간이 다 됐어요!" : "👏 시간이 다 됐어요. 큰 박수!") : t && left <= 20 ? "마무리할 시간이에요" : mini ? (mini === 5 ? "5분이 지나면 조립팀과 코딩팀이 역할을 바꿔요" : "조립 시간 " + mini + "분") : "질문 → 예측 → 시연 → 결과와 근거"}</p><div class="simRow">${simBtn(t ? "⏸ 잠시 멈춤" : "▶ 시작", "go", "act")}${mini ? simBtn("다시", String(mini * 60)) : simBtn("1분", "60") + simBtn("2분", "120") + simBtn("3분", "180")}</div>`; },
       (a, paint) => {
+        if (a === "big") return big(true);
+        if (a === "go" && !t) setTimeout(() => big(true));
         clearInterval(t);
         if (a === "go" && !t) {
           if (!left) left = total; end = Date.now() + left * 1000;
@@ -279,7 +293,7 @@ function startSims() {
   document.querySelectorAll("[data-sim]").forEach(b => SIM[b.dataset.sim](b)); }
 /* 수업 자료 화면에서 ← → 키로 넘기기 */
 document.addEventListener("keydown", e => {
-  if (view !== "slides" || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || document.querySelector("dialog[open]")) return;
+  if (view !== "slides" || $("bigTimer").open || e.altKey || e.ctrlKey || e.metaKey || /INPUT|TEXTAREA|SELECT/.test(e.target.tagName) || document.querySelector("dialog[open]")) return;
   if (e.key === "ArrowRight" || e.key === "PageDown") { e.preventDefault(); slide++; render(); }
   if (e.key === "ArrowLeft" || e.key === "PageUp") { e.preventDefault(); slide--; render(); }
 });
