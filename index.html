@@ -170,6 +170,21 @@ footer{padding:6px 0 16px;font-size:15px}
 .slideDots{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin:12px 0}.slideDots button{border:0;background:#eef3ff;color:#4a5b85;border-radius:99px;padding:8px 13px;font:inherit;font-size:14px;font-weight:700;cursor:pointer}.slideDots .on{background:#2F55E8;color:#fff}
 .slideNav{display:flex;justify-content:space-between;gap:10px}.slideNav button:disabled{opacity:.4;cursor:default}
 :fullscreen header,:fullscreen nav,:fullscreen footer,:fullscreen .noPresent{display:none}:fullscreen .slideStage{min-height:72vh}
+/* 파스텔 슬라이드 */
+.slideStage{position:relative;border:0;color:#35304F;background:radial-gradient(circle at 6% 10%,rgba(255,255,255,.75) 0 7%,transparent 7.3%),radial-gradient(circle at 95% 16%,var(--m) 0 5%,transparent 5.3%),radial-gradient(circle at 98% 92%,rgba(255,255,255,.6) 0 11%,transparent 11.3%),radial-gradient(circle at 3% 94%,var(--m) 0 6%,transparent 6.3%),linear-gradient(125deg,var(--a),var(--b))!important}
+.slideStage h2{color:var(--d)}.slideStage .tag{background:#fff;color:var(--d);font-size:15px}.miniArt svg{width:58px;height:58px;display:block}.miniArt{display:flex;align-items:center;gap:8px;margin:0}.miniArt .tag{margin:0}.coverArt svg{width:270px;height:270px;display:block}
+.slideStage.cover .fit{display:grid;grid-template-columns:1.35fr 1fr;column-gap:20px;align-items:center;justify-items:center}.cover .coverArt{grid-column:2;grid-row:1/4}.cover .fit>.tag,.cover .fit>h2,.cover .fit>.slideBody{grid-column:1}.cover .fit>.tag{align-self:end}@media(max-width:700px){.slideStage.cover .fit{grid-template-columns:1fr}.cover .coverArt,.cover .fit>.tag,.cover .fit>h2,.cover .fit>.slideBody{grid-column:1;grid-row:auto}}
+.slideStage .sBig,.slideStage .simMsg b,.slideStage .sHide summary{color:var(--d)}.slideStage .sTip{border:3px dashed var(--m);border-radius:22px}
+.slideStage .sCards>div,.slideStage .sFix>div,.slideStage .doCard,.slideStage .sSeq li{border:4px solid #fff;border-radius:24px;box-shadow:0 6px 16px rgba(80,60,120,.1)}
+.slideStage .sCards>div:nth-child(4n+1),.slideStage .sFix>div:nth-child(4n+1),.slideStage .doCard:nth-child(4n+1),.slideStage .sSeq li:nth-child(4n+1){background:#FFE1EA}.slideStage .sCards>div:nth-child(4n+2),.slideStage .sFix>div:nth-child(4n+2),.slideStage .doCard:nth-child(4n+2),.slideStage .sSeq li:nth-child(4n+2){background:#FFF2C6}.slideStage .sCards>div:nth-child(4n+3),.slideStage .sFix>div:nth-child(4n+3),.slideStage .doCard:nth-child(4n+3),.slideStage .sSeq li:nth-child(4n+3){background:#D8F6E6}.slideStage .sCards>div:nth-child(4n+4),.slideStage .sFix>div:nth-child(4n+4),.slideStage .doCard:nth-child(4n+4),.slideStage .sSeq li:nth-child(4n+4){background:#DAEEFF}.slideStage .sTwo>.sCards:nth-child(2)>div:first-child{background:#DAEEFF}.slideStage .slideBody>button.sub,.slideStage [data-ask] button{background:#fff;color:var(--d);border:3px solid var(--m)}
+.slideStage .sCards p,.slideStage .sFix p{color:#45405F}.slideStage .sSeq li::before,.slideStage .doCard h3 em{background:var(--d)}.slideStage .sSeq li:not(:last-child)::after{color:var(--d)}
+.slideStage .sCode,.slideStage .simRule{background:#fff;color:#35304F;border:4px solid var(--m);border-radius:24px}.slideStage .sCode div{background:var(--b)}.slideStage .sCode div.on{background:var(--d);color:#fff}.slideStage .sCode figcaption{color:#5A5478;font-weight:700}.slideStage .sCode figcaption button{color:var(--d);border-color:var(--m);background:#fff}
+.slideStage .sTable{border-radius:20px}.slideStage .sTable th{background:var(--d)}.slideStage .sTable th,.slideStage .sTable td{border-color:var(--b)}.slideStage .sTable tr:nth-child(odd) td{background:#FFFCF4}
+.slideStage .sSim .sub{color:var(--d);border-color:var(--m)}.slideStage .sSim .sub.done{background:var(--d);color:#fff;border-color:var(--d)}.slideStage .sSim .act,.slideStage .doBox .act{background:var(--d);box-shadow:none}.slideStage .simBox{border-color:var(--m)}.slideStage .simBox b,.slideStage .simClock:not(.hot){color:var(--d)}.slideStage .simPose.on{border-color:var(--d);color:var(--d)}
+.slideStage .doPath span{background:var(--d)}.slideStage .doPath b{background:#fff;border:2px solid var(--m);color:var(--d)}.slideStage .doCard .doEx{background:rgba(255,255,255,.8);color:#45405F}.slideStage .doEx b{color:var(--d)}.slideStage .guideOpen{background:var(--d)}
+.teach .slideCard{background:none;border:0;box-shadow:none;padding:0}
+.bigTimer{color:var(--d);background:linear-gradient(125deg,var(--a),var(--b))}.bigTimer .btBar{background:rgba(255,255,255,.8)}.bigTimer .btBar i{background:var(--m)}.btRow button{background:#fff;color:var(--d)}.btRow button:first-child{background:var(--d);color:#fff}.bigTimer.hot{color:#B3202C;background:linear-gradient(125deg,#FFC9CF,#FFE3C9)}.bigTimer.hot .btBar{background:#fff}.bigTimer.hot .btBar i{background:#F2606E}
+@media (prefers-reduced-motion:no-preference){.coverArt svg{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-6px)}to{transform:translateY(6px)}}}
 </style>
 </head>
 <body class="gated">
@@ -190,8 +205,8 @@ footer{padding:6px 0 16px;font-size:15px}
 <footer>질문하고 탐구하는 율포초 어린이 © lego.yulpo.es.kr</footer>
 <div id="toast"></div>
 <dialog id="bigTimer" class="bigTimer" aria-label="큰 타이머"></dialog>
-<script src="slides.js?v=7"></script>
-<script src="teacher.js?v=4"></script>
+<script src="slides.js?v=8"></script>
+<script src="teacher.js?v=5"></script>
 <script>
 "use strict";
 const LESSONS5=[
@@ -551,8 +566,8 @@ function draw(){if(me&&!teach)gradeView=me.grade;document.body.classList.toggle(
   $("app").innerHTML=`<div class="card slideCard"><div class="noPresent">${lessonPicker().replaceAll("render()","slide=0;render()")}
   <div class="steps gradeToggle"><button class="sub${gradeView===5?" on":""}" aria-pressed="${gradeView===5}" onclick="gradeView=5;slide=0;render()">5학년</button><button class="sub${gradeView===6?" on":""}" aria-pressed="${gradeView===6}" onclick="gradeView=6;slide=0;render()">6학년</button></div></div>
   ${lessonCode(key)}
-  <div class="hero slideStage${slide?"":" cover"}" style="--c:${L.color}">
-  <div class="fit"><span class="tag">${cur[0]} · ${slide+1}/${slides.length}</span>
+  <div class="hero slideStage${slide?"":" cover"}" style="${themeVars(key)}">
+  <div class="fit">${slide?`<div class="miniArt">${ART[key]}<span class="tag">${cur[0]} · ${slide+1}/${slides.length}</span></div>`:`<div class="coverArt">${ART[key]}</div><span class="tag">${cur[0]} · ${slide+1}/${slides.length}</span>`}
   <h2>${cur[1]}</h2>
   <div class="slideBody">${cur[2]}</div></div></div>
   <div class="slideDots">${slides.map((x,i)=>`<button class="${i===slide?"on":""}" ${i===slide?'aria-current="step"':""} onclick="slide=${i};render()">${x[0]}</button>`).join("")}</div>
