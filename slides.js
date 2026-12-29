@@ -15,7 +15,7 @@ const sFix = a => `<div class="sFix">${a.map(([p, f]) => `<div><b>😵 ${p}</b><
 const sLevels = a => `<div class="sCards sLevels">${a.map(([t, d], i) => `<div><i>${"⭐".repeat(i + 1)}</i><b>${t}</b><p>${d}</p></div>`).join("")}</div>`;
 const sAsk = key => `<div class="sAskSlot" data-ask="${key}"></div>`;
 const askHtml = L => `<p class="sBig">“${L.guide}”</p>` + sCards(L.ask.map((t, i) => ["💡", `탐구 질문 예시 ${i + 1}`, t])) +
-  `<button class="sub" onclick="openQuestionHelp()">질문 만드는 법 보기</button>`;
+  `<button class="sub" onclick="openQuestionHelp()">질문 만드는 방법</button>`;
 const sAnswer = t => `<details class="sHide"><summary>정답 보기</summary><p>${t}</p></details>`;
 const sTimer = min => `<div class="sSim sMini" data-sim="timer" data-min="${min}"></div>`;
 const sGuide = () => `<div class="slideGuide" data-guide></div>`;

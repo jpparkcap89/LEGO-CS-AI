@@ -169,7 +169,7 @@ footer{padding:6px 0 16px;font-size:15px}
 <main id="app"></main>
 <footer>질문하고 탐구하는 율포초 어린이 © lego.yulpo.es.kr</footer>
 <div id="toast"></div>
-<script src="slides.js?v=4"></script>
+<script src="slides.js?v=5"></script>
 <script>
 "use strict";
 const LESSONS5=[
@@ -450,7 +450,7 @@ function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locke
  <h3>✅ 확인 퀴즈</h3><p>${L.quiz[0]}</p>${L.quiz[1].map((o,i)=>`<p style="margin-top:8px"><button class="sub" onclick="toast(${i===L.quiz[2]}?'정답이에요! 🎉':'다시 생각해 봐요')">${o}</button></p>`).join("")}</div>`}
  else if(view==="note"){if(needMe())return;
   $("app").innerHTML=`<div class="card">${lessonPicker()}<h2>🛠️ 탐구노트 · ${L.n}차시 ${L.title}</h2><p class="muted" style="margin-top:6px">${me.team}모둠 공동 작성 · 가이드 질문: ${L.guide}</p>
-  <div class="qLabel"><label for="q">1. 우리 모둠의 탐구 질문</label><button type="button" class="qHelp" onclick="openQuestionHelp()">💡 질문 만드는 방법 보기</button></div><textarea id="q" placeholder="스스로 만든 질문을 적어요"></textarea>
+  <div class="qLabel"><label for="q">1. 우리 모둠의 탐구 질문</label><button type="button" class="qHelp" onclick="openQuestionHelp()">💡 질문 만드는 방법</button></div><textarea id="q" placeholder="스스로 만든 질문을 적어요"></textarea>
   <label>2. 예측 (이렇게 될 것 같아요, 왜냐하면…)</label><textarea id="pred"></textarea>
   <label>3. 탐구 과정과 결과 (조립·코딩·디버깅에서 있었던 일)</label><textarea id="res"></textarea>
   <label>4. 설명 (예측과 결과를 비교하면… 실패했다면 원인)</label><textarea id="exp"></textarea>
