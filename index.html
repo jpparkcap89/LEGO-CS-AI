@@ -127,6 +127,12 @@ footer{padding:6px 0 16px;font-size:15px}
 .sTwo{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:18px;width:100%;align-items:center}
 .sSeq{list-style:none;counter-reset:s;display:flex;flex-wrap:wrap;justify-content:center;gap:26px;width:100%}.sSeq li{counter-increment:s;position:relative;flex:1 1 150px;max-width:230px;background:#fff;border:1px solid #dfe7f5;border-radius:18px;padding:14px 12px;font-size:18px;line-height:1.5;font-weight:700}.sSeq li::before{content:counter(s);display:block;width:30px;height:30px;line-height:30px;margin:0 auto 6px;border-radius:50%;background:#2F55E8;color:#fff}.sSeq li:not(:last-child)::after{content:"→";position:absolute;right:-22px;top:calc(50% - 14px);color:#2F55E8}
 .sCode{background:#172343;color:#e8eeff;border-radius:18px;padding:16px 18px;text-align:left;font-size:18px;line-height:1.5;width:100%}.sCode figcaption{color:#a9b8e0;font-size:15px;margin-bottom:8px}.sCode div{padding:5px 12px;border-radius:10px;background:#26355f;margin-top:5px}.sCode div.on{background:#2F55E8;font-weight:800}
+.sCode figcaption{display:flex;justify-content:space-between;align-items:center;gap:8px}.sCode figcaption button{border:1px solid #4b5d92;background:transparent;color:#dbe4ff;border-radius:99px;padding:5px 11px;font:inherit;font-size:14px;cursor:pointer;flex:none}
+.sAskSlot{width:100%;display:grid;gap:14px;justify-items:center}.sFigs{display:flex;justify-content:center;gap:26px;color:#2F55E8}.sFigs svg{height:170px}
+.simRule{background:#172343;color:#fff;border-radius:16px;padding:12px 18px;font-size:17px;line-height:1.7}.simRule .sub{min-height:40px;padding:6px 14px;font-size:15px;margin-top:4px}
+.simGoal{display:grid;grid-template-columns:repeat(3,1fr);width:min(100%,520px);height:84px;border:6px solid #5b6b8c;border-bottom:0;border-radius:12px 12px 0 0;background:#fff}.simGoal span{font-size:38px;line-height:76px}
+.sSim.sMini{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:14px}.sMini .simClock{font-size:38px}.sMini .simMsg{font-size:17px}.sMini .act,.sMini .sub{min-height:42px;padding:6px 16px;font-size:16px}
+.pseudoDialog,.pseudoBox{word-break:keep-all}.pseudoDialog{margin:auto;border:0;border-radius:24px;padding:28px;width:min(92vw,900px);text-align:center;color:#1e2a4a}.pseudoDialog::backdrop{background:#101833aa}.pseudoDialog>*{margin-bottom:14px}.pseudoBox{text-align:center;margin-top:14px}.pseudoBox>*{margin:0 auto 12px}
 .sTable{background:#fff;border-radius:14px;overflow:hidden;font-size:17px}.sTable th{background:#2F55E8;color:#fff}.sTable th,.sTable td{padding:11px 12px;text-align:center;border:1px solid #dfe7f5}
 .sHide{margin-top:12px;font-size:18px;line-height:1.55}.sHide summary{cursor:pointer;font-weight:800;color:#2F55E8;padding:8px}.sHide p{background:#fff;border-radius:14px;padding:10px 14px}
 .sSim{width:100%;display:grid;gap:14px;justify-items:center}.simRow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;align-items:center}.simMsg{font-size:20px;line-height:1.5;font-weight:600}.simNote{font-size:15px;color:#5b6b8c}.sSim .sub{font-family:inherit;font-size:17px;background:#fff;color:#2F55E8;border:2px solid #cfdcfb}.sSim .sub.done{background:#2F55E8;color:#fff;border-color:#2F55E8}
@@ -154,21 +160,21 @@ footer{padding:6px 0 16px;font-size:15px}
 <main id="app"></main>
 <footer>질문하고 탐구하는 율포초 어린이 © lego.yulpo.es.kr</footer>
 <div id="toast"></div>
-<script src="slides.js?v=1"></script>
+<script src="slides.js?v=2"></script>
 <script>
 "use strict";
 const LESSONS5=[
- {n:1,title:"로봇 웨이터 출동",unit:"기초 · 순서",color:"#eef3ff",goal:"하드웨어와 Coding Canvas를 익히고, 웨이터 로봇이 주문을 순서대로 배달하게 해요.",words:["하드웨어","순서","슈도코드","모터"],guide:"주문을 틀리지 않고 배달하려면 명령을 어떤 순서로 나눠야 할까?",quiz:["슈도코드는 무엇인가요?",["문제를 단계로 나눈 글","로봇 이름","센서 종류"],0]},
- {n:2,title:"도망가는 모닝콜",unit:"루프",color:"#fff3e0",goal:"반복(루프)으로 알람이 계속 울리고 도망가게 만들어요.",words:["루프","반복","횟수","디버깅"],guide:"알람이 멈추지 않고 계속 도망가게 하려면 어떻게 반복시킬까?",quiz:["루프는 무엇을 하나요?",["한 번만 실행","같은 코드를 반복","코드를 삭제"],1]},
- {n:3,title:"게임 시작!",unit:"조건문",color:"#e6f7f1",goal:"센서 조건에 따라 로봇이 다르게 움직이는 게임을 만들어요.",words:["조건","참","거짓","센서"],guide:"센서 값이 달라지면 로봇은 어떻게 다르게 반응해야 할까?",quiz:["조건문은 언제 다른 동작을 하나요?",["항상","조건 결과에 따라","무작위로"],1]},
- {n:4,title:"댄스 파트너 AI",unit:"AI와 데이터",color:"#f3efff",goal:"카메라가 내 몸동작(포즈)을 알아보고 로봇이 따라 춤추게 해요.",words:["데이터","분류","포즈","학습"],guide:"어떤 동작을 보여 줘야 AI가 잘 알아볼까?",quiz:["AI 분류에서 중요한 것은?",["특징이 담긴 데이터","큰 소리","빠른 손"],0]},
+ {n:1,title:"로봇 웨이터 출동",unit:"기초 · 이벤트",color:"#eef3ff",goal:"슈도코드로 계획을 세우고, 색을 감지하면 움직이는 로봇 웨이터를 만들어요.",words:["슈도코드","이벤트","컬러 센서","디버깅"],guide:"로봇이 어떻게 식당에서 음식을 나를 수 있을까?",quiz:["슈도코드는 무엇인가요?",["문제를 단계로 나눈 글","로봇 이름","센서 종류"],0]},
+ {n:2,title:"도망가는 모닝콜",unit:"루프",color:"#fff3e0",goal:"‘~까지 반복하기’ 루프로 끌 때까지 울리는 알람을 만들고, 주석으로 설명해요.",words:["루프","~까지 반복하기","조건","주석"],guide:"알람이 언제까지 울리게 하면 좋을까?",quiz:["루프는 무엇을 하나요?",["한 번만 실행","같은 코드를 반복","코드를 삭제"],1]},
+ {n:3,title:"게임 시작!",unit:"조건문",color:"#e6f7f1",goal:"‘만약 ~라면’ 조건문으로 살아 움직이는 비디오 게임의 규칙을 만들어요.",words:["조건문","참","거짓","컬러 센서"],guide:"나만의 비디오 게임에 어떤 규칙을 넣을까?",quiz:["조건문은 언제 다른 동작을 하나요?",["항상","조건 결과에 따라","무작위로"],1]},
+ {n:4,title:"댄스 파트너 AI",unit:"AI와 데이터",color:"#f3efff",goal:"미리 훈련된 AI가 내 포즈를 알아보고 로봇이 따라 춤추게 해요.",words:["분류기","데이터","포즈","예측"],guide:"AI는 내가 어떤 포즈를 했는지 어떻게 알아볼까?",quiz:["AI 분류에서 중요한 것은?",["특징이 담긴 데이터","큰 소리","빠른 손"],0]},
  {n:5,title:"우리 모둠 쇼케이스",unit:"종합 발표",color:"#ffeef2",goal:"배운 내용을 종합해 우리 모둠의 탐구 질문과 해결 과정을 발표해요.",words:["종합","근거","발표","피드백"],guide:"우리 모둠의 질문은 어떻게 해결됐고, 무엇을 배웠을까?",quiz:["발표에서 가장 중요한 것은?",["질문과 근거","목소리 크기","슬라이드 수"],0]},
 ];
 const LESSONS6=[
- {n:1,title:"꼭대기에서 급강하",unit:"루프 · 중첩 루프",color:"#eef3ff",goal:"놀이기구처럼 돌고 떨어지는 움직임을 중첩 루프로 설계해요.",words:["중첩 루프","반복","속도","설계"],guide:"돌면서 떨어지는 놀이기구를 만들려면 반복 안에 무엇을 넣어야 할까?",quiz:["중첩 루프는 무엇인가요?",["반복 안의 반복","센서 두 개","모터 두 개"],0]},
- {n:2,title:"막느냐, 넣느냐",unit:"조건문 · 변수",color:"#fff3e0",goal:"조건으로 골을 막고, 변수로 점수를 기록하는 게임을 만들어요.",words:["조건","변수","점수","데이터"],guide:"점수를 기억하고 조건에 따라 다르게 반응하게 하려면 어떻게 할까?",quiz:["변수는 무엇을 하나요?",["데이터 저장","부품 조립","전원 끄기"],0]},
- {n:3,title:"펑키 함수 음악 기계",unit:"함수",color:"#e6f7f1",goal:"자주 쓰는 동작을 함수로 묶어 음악 기계를 깔끔하게 만들어요.",words:["함수","모듈","재사용","구조"],guide:"같은 동작을 여러 번 부르려면 코드를 어떻게 묶어야 할까?",quiz:["함수의 좋은 점은?",["재사용할 수 있다","빨리 닳는다","센서가 늘어난다"],0]},
- {n:4,title:"댄스 트레이너 AI",unit:"AI와 데이터",color:"#f3efff",goal:"포즈를 직접 학습시켜 AI 분류 정확도를 높이고 로봇을 움직여요.",words:["학습 데이터","분류","정확도","편향"],guide:"예시가 적거나 치우치면 AI는 왜 틀릴까? 어떻게 고칠까?",quiz:["AI가 자주 틀리면 먼저 볼 것은?",["학습 데이터","로봇 색","책상 위치"],0]},
+ {n:1,title:"꼭대기에서 급강하",unit:"루프 · 중첩 루프",color:"#eef3ff",goal:"루프로 조금씩 올라갔다가 떨어지는 드롭 타워를 만들고, 시험하며 더 좋게 고쳐요.",words:["루프","중첩 루프","시험","개선"],guide:"신나는 드롭 타워를 만들려면 어떤 움직임을 되풀이해야 할까?",quiz:["중첩 루프는 무엇인가요?",["반복 안의 반복","센서 두 개","모터 두 개"],0]},
+ {n:2,title:"막느냐, 넣느냐",unit:"변수",color:"#fff3e0",goal:"변수의 값을 바꾸어 골키퍼의 위치를 정하고 골 넣기 게임을 만들어요.",words:["변수","값","위치","수정"],guide:"골키퍼가 어느 쪽을 막을지 어떻게 정할까?",quiz:["변수는 무엇을 하나요?",["데이터 저장","부품 조립","전원 끄기"],0]},
+ {n:3,title:"펑키 함수 음악 기계",unit:"함수",color:"#e6f7f1",goal:"멜로디와 비트를 함수로 만들고, 원하는 순간에 불러 DJ 공연을 해요.",words:["함수","정의","호출","출처"],guide:"DJ는 멜로디를 언제 불러낼지 어떻게 정할까?",quiz:["함수의 좋은 점은?",["재사용할 수 있다","빨리 닳는다","센서가 늘어난다"],0]},
+ {n:4,title:"댄스 트레이너 AI",unit:"AI와 데이터",color:"#f3efff",goal:"예시를 모아 AI에게 우리만의 포즈를 가르치고 정확도를 높여요.",words:["클래스","훈련 데이터","정확도","편향"],guide:"예시가 적거나 치우치면 AI는 왜 틀릴까? 어떻게 고칠까?",quiz:["AI가 자주 틀리면 먼저 볼 것은?",["학습 데이터","로봇 색","책상 위치"],0]},
  {n:5,title:"포즈 암호 설계 발표",unit:"종합 발표",color:"#ffeef2",goal:"배운 개념을 종합해 포즈 암호·스마트 파크 같은 작품을 설계해 발표해요.",words:["종합","설계","근거","피드백"],guide:"우리 작품은 어떤 질문에서 출발했고, 개념을 어떻게 썼을까?",quiz:["발표에서 가장 중요한 것은?",["질문과 근거","목소리 크기","슬라이드 수"],0]},
 ];
 /* 배워요 화면용 차시 안내. can: 할 수 있다, prep: 차시별 추가 준비물, flow: [분, 활동](도입·탐구·설명·돌아보기 순, 합계 40분), roles: 질문장·빌더·코더·기록관 순, safe: 차시별 안전 약속, ask: 탐구 질문 예시 2개 */
@@ -176,30 +182,30 @@ const PREP_COMMON=["레고 CS·AI 키트 1세트","Coding Canvas 기기 1대","�
 const SAFE_COMMON=["모터가 돌 때 손가락을 넣지 않아요","떨어진 브릭은 바로 주워요"];
 const FLOW_STEPS=[["🚪","도입","#dfe8ff"],["🔧","탐구","#d5f1e8"],["💬","설명","#ffe9c4"],["⭐","돌아보기","#ffdfe6"]];
 const DETAIL5=[
- {can:["모터와 컨트롤러가 하는 일을 말할 수 있다.","배달 과정을 순서대로 나누어 슈도코드로 쓸 수 있다.","순서가 틀린 곳을 찾아 고칠 수 있다."],
-  prep:["주문 카드 3장","배달할 가벼운 물건","출발·도착 표시 테이프"],
-  flow:[[6,"주문 카드를 보고 배달 순서를 말로 해 봐요. 탐구 질문과 예측을 적어요."],[22,"웨이터 로봇을 조립하고, 슈도코드대로 코딩해 배달을 시험해요."],[7,"예측한 순서와 실제 움직임을 비교해 설명해요."],[5,"퀴즈를 풀고 오늘 배운 순서를 한 문장으로 적어요."]],
-  roles:["주문을 읽고 탐구 질문을 정리해요","쟁반이 흔들리지 않게 조립해요","슈도코드를 명령 블록으로 옮겨요","배달 성공과 실패를 표시해요"],
+ {can:["슈도코드로 배달 계획을 쓸 수 있다.","‘~일 때 ~한다’로 이벤트를 설명할 수 있다.","이벤트의 색을 고쳐 버그를 해결할 수 있다."],
+  prep:["색 막대(키트 브릭)","테이블 자리를 표시할 테이프"],
+  flow:[[5,"화면 주문 이야기를 나누고 슈도코드와 이벤트를 알아봐요."],[25,"로봇 웨이터를 조립하고(7분) 버그를 고친 뒤, 둘씩 나누어 테이블과 이벤트를 늘려요."],[5,"“~일 때 ~한다”로 우리 로봇을 설명해요."],[5,"퀴즈를 풀고 이벤트를 어떻게 썼는지 적어요."]],
+  roles:["탐구 질문을 정하고 예측을 모아요","로봇, 컬러 스캐너, 테이블을 조립해요","색마다 이벤트를 만들고 고쳐요","스캔한 색과 로봇의 반응을 적어요"],
   safe:["로봇은 책상 끝에서 떨어진 곳에서 움직여요"],
-  ask:["명령 순서를 바꾸면 배달 결과가 어떻게 달라질까?","모터 속도를 높이면 쟁반 위 물건은 어떻게 될까?"]},
- {can:["반복이 필요한 부분을 찾아 루프로 만들 수 있다.","반복 횟수를 바꾸고 달라진 점을 말할 수 있다.","한 번에 한 가지만 바꾸며 디버깅할 수 있다."],
-  prep:["초시계","줄자","도망갈 구역 표시 테이프"],
-  flow:[[5,"알람이 한 번만 울리면 어떤 일이 생길지 이야기하고 예측해요."],[23,"모닝콜 로봇을 조립하고, 루프 횟수를 바꾸며 움직임을 시험해요."],[7,"반복 횟수와 움직인 거리의 관계를 기록으로 설명해요."],[5,"퀴즈를 풀고 생활 속 반복을 하나 찾아 적어요."]],
-  roles:["반복 횟수를 바꾸는 질문을 만들어요","알람 몸통과 바퀴를 조립해요","루프를 넣고 횟수를 바꿔요","횟수별 시간과 거리를 적어요"],
-  safe:["로봇이 다닐 길에 가방과 발을 두지 않아요"],
-  ask:["반복 횟수를 2배로 늘리면 도망간 거리도 2배가 될까?","움직임과 소리의 순서를 바꾸면 알람을 잡기가 더 어려울까?"]},
- {can:["‘만약 ~라면’ 문장으로 조건을 말할 수 있다.","참과 거짓일 때 다른 동작을 하도록 코딩할 수 있다.","센서 값을 확인하며 조건을 고칠 수 있다."],
-  prep:["센서에 보여 줄 물건 2~3개","자","게임 규칙을 적을 종이"],
-  flow:[[6,"‘만약 ~라면’ 놀이로 조건을 익히고 로봇의 반응을 예측해요."],[22,"레일 게임 로봇을 조립하고, 센서 조건을 넣어 게임을 만들어요."],[7,"조건이 참일 때와 거짓일 때의 움직임을 비교해 설명해요."],[5,"퀴즈를 풀고 다른 모둠 게임에서 배울 점을 적어요."]],
-  roles:["게임 규칙을 ‘만약 ~라면’으로 말해요","레일과 센서를 튼튼하게 이어요","참·거짓일 때 동작을 코딩해요","센서 값과 로봇 반응을 적어요"],
-  safe:["레일 위에서 움직이는 로봇을 억지로 잡거나 밀지 않아요"],
-  ask:["센서와 물건 사이 거리를 바꾸면 반응이 어떻게 달라질까?","조건을 하나 더 넣으면 게임은 어떻게 달라질까?"]},
- {can:["AI가 데이터에서 특징을 찾아 분류한다는 것을 말할 수 있다.","서로 잘 구별되는 포즈 데이터를 모을 수 있다.","AI가 틀린 까닭을 데이터에서 찾을 수 있다."],
+  ask:["이벤트의 색을 바꾸면 로봇의 반응은 어떻게 달라질까?","테이블이 멀어지면 이동 거리와 회전을 어떻게 바꿔야 할까?"]},
+ {can:["‘~까지 반복하기’ 루프가 언제 멈추는지 설명할 수 있다.","루프로 알람 프로그램을 만들 수 있다.","주석으로 코드가 하는 일을 설명할 수 있다."],
+  prep:["초시계","알람을 꾸밀 브릭"],
+  flow:[[5,"경보와 알람 이야기를 나누고 ‘~까지 반복하기’를 알아봐요."],[25,"알람 시계와 제어 버튼을 조립하고(7분) 멈춤 기능을 코딩한 뒤, 스누즈를 더해요."],[5,"루프가 언제 멈추는지, 주석이 어떻게 도움이 됐는지 설명해요."],[5,"퀴즈를 풀고 생활 속 ‘~까지 반복’을 하나 적어요."]],
+  roles:["알람을 멈추는 조건을 질문해요","알람 시계와 제어 버튼을 조립해요","루프와 주석을 넣어요","조건마다 알람이 멈춘 때를 적어요"],
+  safe:["움직이는 시계가 책상에서 떨어지지 않게 자리를 넓게 써요"],
+  ask:["멈추는 조건을 바꾸면 알람을 끄기가 얼마나 어려워질까?","움직임과 소리를 함께 쓰면 소리만 쓸 때보다 더 잘 깰까?"]},
+ {can:["‘만약 ~라면’ 조건문을 찾아 말할 수 있다.","조건문으로 게임 규칙을 만들 수 있다.","조건이 참일 때와 거짓일 때를 구별할 수 있다."],
+  prep:["초시계","게임 규칙을 적을 종이"],
+  flow:[[5,"좋아하는 게임의 규칙을 ‘만약 ~라면’으로 말해 봐요."],[25,"레일 게임을 조립하고(7분) 색 감지 조건을 넣은 뒤, 배경과 새 규칙을 더해요."],[5,"“만약 ~라면 ~한다”로 게임 방법을 설명해요."],[5,"퀴즈를 풀고 다른 모둠 게임에서 배울 점을 적어요."]],
+  roles:["게임 규칙을 ‘만약 ~라면’으로 말해요","레일과 센서를 튼튼하게 이어요","조건문으로 규칙을 코딩해요","플레이 결과를 적어요"],
+  safe:["레일 위에서 움직이는 카트를 억지로 잡거나 밀지 않아요"],
+  ask:["카트가 센서 앞을 빨리 지나가면 색을 놓칠 때가 있을까?","조건을 하나 더 넣으면 게임은 얼마나 어려워질까?"]},
+ {can:["AI 이벤트로 로봇을 움직일 수 있다.","분류기가 자료를 보고 예측한다는 것을 설명할 수 있다.","AI가 잘 알아본 때와 틀린 때를 비교할 수 있다."],
   prep:["카메라를 쓸 수 있는 기기","기기 받침대","포즈를 취할 넓은 자리"],
-  flow:[[6,"친구 포즈 맞히기 놀이를 하고, 헷갈리는 포즈를 예측해요."],[22,"포즈 데이터를 모아 AI를 시험하고, 로봇 춤과 연결해요."],[7,"잘 알아본 포즈와 틀린 포즈를 비교해 까닭을 설명해요."],[5,"퀴즈를 풀고 좋은 데이터의 조건을 한 문장으로 적어요."]],
-  roles:["AI가 헷갈릴 만한 포즈를 질문해요","로봇 팔과 몸통을 조립해요","포즈와 로봇 동작을 연결해요","맞힌 횟수와 틀린 횟수를 세요"],
+  flow:[[5,"생활 속 AI를 찾고 미리 훈련된 분류기를 알아봐요."],[25,"로봇 댄서를 조립하고(7분) 포즈를 시험한 뒤, 무대와 새 동작을 더해요."],[5,"AI가 어떻게 포즈를 예측했는지 설명해요."],[5,"퀴즈를 풀고 분류기에 대해 배운 점을 적어요."]],
+  roles:["AI가 헷갈릴 만한 포즈를 질문해요","로봇 댄서와 무대를 조립해요","포즈와 로봇 동작을 연결해요","AI가 알아본 횟수와 확신한 정도를 적어요"],
   safe:["팔을 뻗어도 부딪히지 않게 간격을 두어요","친구의 허락 없이 얼굴이나 몸을 찍지 않아요"],
-  ask:["비슷한 두 포즈를 보여 주면 AI는 얼마나 자주 헷갈릴까?","카메라와의 거리를 바꾸면 AI가 알아보는 정도가 달라질까?"]},
+  ask:["팔을 어느 높이까지 올려야 AI가 ‘팔 올리기’로 알아볼까?","카메라와의 거리를 바꾸면 AI가 확신하는 정도가 달라질까?"]},
  {can:["우리 모둠의 질문과 해결 과정을 차례대로 말할 수 있다.","시험 결과를 근거로 들어 설명할 수 있다.","다른 모둠에게 도움이 되는 피드백을 할 수 있다."],
   prep:["1~4차시 탐구노트","발표할 작품","피드백 붙임쪽지"],
   flow:[[5,"발표 순서와 약속을 정하고, 보여 줄 근거를 골라요."],[13,"작품을 마지막으로 점검하고 시연과 발표를 연습해요."],[16,"모둠별로 질문, 과정, 결과를 발표하고 질문을 주고받아요."],[6,"받은 피드백을 읽고 5차시 동안 자란 점을 적어요."]],
@@ -208,28 +214,28 @@ const DETAIL5=[
   ask:["처음 예측과 가장 달랐던 결과는 무엇이고, 왜 그랬을까?","우리 작품에서 한 가지를 바꾼다면 무엇이 더 좋아질까?"]},
 ];
 const DETAIL6=[
- {can:["중첩 루프를 ‘반복 안의 반복’으로 설명할 수 있다.","바깥 반복과 안쪽 반복이 맡은 일을 나눌 수 있다.","반복 횟수와 속도를 바꾸며 설계를 고칠 수 있다."],
-  prep:["초시계","반복 구조를 그릴 종이","움직임을 셀 표시 스티커"],
-  flow:[[6,"놀이기구의 움직임을 관찰해 반복되는 부분을 찾고 예측해요."],[22,"회전축을 조립하고, 안쪽과 바깥 루프를 차례로 넣어 시험해요."],[7,"전체 회전 수를 계산하고 실제 결과와 비교해 설명해요."],[5,"퀴즈를 풀고 중첩 루프를 그림이나 문장으로 정리해요."]],
-  roles:["안쪽과 바깥 반복을 구별하는 질문을 해요","회전축과 떨어지는 부분을 조립해요","루프 안에 루프를 넣어요","반복 횟수와 회전 수를 표로 적어요"],
+ {can:["루프가 어떻게 움직임을 되풀이하는지 설명할 수 있다.","루프를 써서 드롭 타워를 움직일 수 있다.","조금씩 바꾸고 시험하며 프로그램을 고칠 수 있다."],
+  prep:["초시계","주제를 꾸밀 브릭"],
+  flow:[[5,"놀이기구에서 되풀이되는 움직임을 찾고 슈도코드로 적어요."],[25,"드롭 타워를 조립하고(7분) 루프로 움직인 뒤, 주제와 중첩 루프를 더해요."],[5,"루프를 쓴 까닭과 바꾼 점을 설명해요."],[5,"퀴즈를 풀고 시험하며 고친 과정을 적어요."]],
+  roles:["되풀이되는 움직임을 찾아 질문해요","기둥과 탑승차를 조립해요","루프를 만들고 횟수를 바꿔요","바꾼 것 한 가지와 결과를 적어요"],
   safe:["느린 속도부터 시험하고 얼굴을 가까이 대지 않아요"],
-  ask:["안쪽 반복만 늘릴 때와 바깥 반복만 늘릴 때 움직임은 어떻게 다를까?","회전 속도를 높이면 떨어지는 움직임은 얼마나 안정적일까?"]},
- {can:["변수가 값을 저장하고 바꾼다는 것을 설명할 수 있다.","조건에 따라 점수가 바뀌게 코딩할 수 있다.","경기 기록을 근거로 게임 규칙을 고칠 수 있다."],
-  prep:["가벼운 공","골대 구역 표시 테이프","경기 기록표"],
-  flow:[[5,"점수를 기억하는 방법을 이야기하고 변수의 변화를 예측해요."],[23,"막는 팔을 조립하고, 조건과 점수 변수를 넣어 경기를 해요."],[7,"경기 기록으로 조건과 변수가 바르게 작동했는지 설명해요."],[5,"퀴즈를 풀고 변수를 쓸 수 있는 다른 예를 적어요."]],
-  roles:["공정한 게임 규칙인지 질문해요","골대와 막는 팔을 조립해요","조건과 점수 변수를 코딩해요","실제 점수와 변수 값을 비교해요"],
-  safe:["공은 바닥이나 책상 위에서 살살 굴려요"],
-  ask:["센서가 반응하는 기준을 바꾸면 막는 횟수가 어떻게 달라질까?","점수가 오를수록 팔을 빠르게 하면 게임은 어떻게 달라질까?"]},
- {can:["함수가 필요한 까닭을 재사용으로 설명할 수 있다.","반복해서 쓰는 동작을 함수로 묶고 이름을 붙일 수 있다.","함수를 순서대로 불러 음악을 만들 수 있다."],
-  prep:["리듬을 적을 종이","색연필","함수 이름 카드"],
-  flow:[[5,"짧은 리듬에서 되풀이되는 부분을 찾아 이름을 붙여요."],[23,"음악 기계를 조립하고, 리듬을 함수로 묶어 불러 봐요."],[7,"함수를 쓰기 전과 쓴 뒤의 코드를 비교해 설명해요."],[5,"퀴즈를 풀고 가장 쓸모 있던 함수를 소개해요."]],
-  roles:["되풀이되는 동작이 무엇인지 질문해요","음악 기계의 회전 부분을 조립해요","함수를 만들고 차례로 불러요","함수 이름과 하는 일을 정리해요"],
+  ask:["한 번에 조금 오르고 여러 번 반복할 때와 많이 오르고 적게 반복할 때, 움직임은 어떻게 다를까?","멈추는 시간을 바꾸면 타는 느낌은 어떻게 달라질까?"]},
+ {can:["변수가 값을 담고 바꿀 수 있다는 것을 설명할 수 있다.","위치 변수를 수정해 골키퍼를 움직일 수 있다.","변수를 활용해 골 넣기 게임을 만들 수 있다."],
+  prep:["경기 기록표","공이 굴러가지 않게 막을 상자"],
+  flow:[[5,"골키퍼가 막을 곳을 정하는 방법을 이야기하고 변수를 알아봐요."],[25,"골키퍼와 키커를 조립하고(7분) 위치 값을 바꿔 본 뒤, 비밀 작전 대결을 해요."],[5,"위치 값에 따라 골키퍼가 어떻게 달라졌는지 설명해요."],[5,"퀴즈를 풀고 변수를 어떻게 수정했는지 적어요."]],
+  roles:["어느 위치가 유리할지 질문해요","골대, 골키퍼, 키커를 조립해요","색마다 위치 값을 정해요","위치 값과 경기 결과를 적어요"],
+  safe:["공은 바닥이나 책상 위에서 살살 다뤄요"],
+  ask:["위치 값을 −1에서 1까지 바꾸면 골키퍼는 어디로 움직일까?","어느 위치에 있을 때 가장 많이 막을까?"]},
+ {can:["함수를 만들고 부를 수 있다.","함수를 언제 부르는지 설명할 수 있다.","다른 모둠의 아이디어를 쓰고 출처를 밝힐 수 있다."],
+  prep:["함수 이름을 적을 종이","색연필"],
+  flow:[[5,"DJ가 소리를 불러내는 방법을 이야기하고 함수를 알아봐요."],[25,"DJ 콘솔을 조립하고(7분) 함수를 부른 뒤, 새 함수와 부품을 더해요."],[5,"어떤 함수를 언제 불렀는지 소개해요."],[5,"퀴즈를 풀고 영감을 준 모둠을 적어요."]],
+  roles:["언제 어떤 소리를 부를지 질문해요","DJ 콘솔의 부품을 조립해요","함수를 만들고 불러요","함수 이름, 하는 일, 출처를 정리해요"],
   safe:["소리는 옆 모둠에 방해되지 않게 줄여요"],
-  ask:["함수 하나의 내용을 바꾸면 전체 음악은 어떻게 달라질까?","함수를 부르는 순서를 바꾸면 어떤 음악이 될까?"]},
- {can:["학습 데이터가 정확도에 주는 영향을 설명할 수 있다.","예시를 골고루 모아 AI를 다시 학습시킬 수 있다.","데이터가 치우치면 생기는 문제를 말할 수 있다."],
+  ask:["함수 하나의 내용을 바꾸면 전체 음악은 어떻게 달라질까?","함수를 부르는 순간을 바꾸면 공연의 느낌은 어떻게 달라질까?"]},
+ {can:["클래스를 만들어 AI를 훈련시킬 수 있다.","훈련 데이터가 정확도에 주는 영향을 설명할 수 있다.","예시를 골고루 모아 편향을 줄일 수 있다."],
   prep:["카메라를 쓸 수 있는 기기","기기 받침대","정확도 기록표"],
-  flow:[[6,"한 사람의 포즈만 배운 AI가 다른 사람도 알아볼지 예측해요."],[22,"포즈를 학습시켜 시험하고, 예시를 보충해 다시 시험해요."],[7,"보충하기 전과 후의 정확도를 비교하고 까닭을 설명해요."],[5,"퀴즈를 풀고 공정한 AI를 위한 약속을 적어요."]],
-  roles:["빠진 예시나 치우친 예시가 없는지 질문해요","로봇을 조립하고 카메라 각도를 맞춰요","AI를 학습시키고 로봇 동작과 연결해요","10번 중 맞힌 횟수를 적어요"],
+  flow:[[5,"춤을 동작으로 나누어 이름을 붙이고 클래스를 알아봐요."],[25,"로봇 댄서를 조립하고(7분) 클래스 두 개를 훈련시킨 뒤, 예시를 보충해 개선해요."],[5,"정확도가 어떻게 달라졌는지 까닭을 설명해요."],[5,"퀴즈를 풀고 더 모으고 싶은 예시를 적어요."]],
+  roles:["빠지거나 치우친 예시가 없는지 질문해요","로봇을 조립하고 모터를 0에 맞춰요","AI를 훈련시키고 로봇 동작과 연결해요","10번 중 맞힌 횟수를 적어요"],
   safe:["팔을 뻗어도 부딪히지 않게 간격을 두어요","친구의 허락 없이 얼굴이나 몸을 찍지 않아요"],
   ask:["한 사람의 예시만 배운 AI는 다른 친구의 포즈도 잘 알아볼까?","예시 수를 늘리면 정확도는 계속 높아질까?"]},
  {can:["배운 개념을 두 가지 이상 골라 작품에 쓸 수 있다.","그렇게 설계한 까닭을 시험 결과로 설명할 수 있다.","피드백을 받아 고칠 점을 정할 수 있다."],
@@ -263,7 +269,7 @@ let db=JSON.parse(localStorage.getItem("lego-db")||'{"notes":[],"stamps":{},"rev
 const save=()=>localStorage.setItem("lego-db",JSON.stringify(db));
 function confetti(){for(let i=0;i<50;i++){const d=document.createElement("div");d.textContent=["🎉","⭐","💙","✨"][i%4];d.style.cssText=`position:fixed;top:-30px;left:${Math.random()*100}vw;font-size:${16+Math.random()*16}px;z-index:20;pointer-events:none;transition:all ${1.4+Math.random()}s ease-in`;document.body.appendChild(d);requestAnimationFrame(()=>{d.style.top="105vh";d.style.transform=`rotate(${Math.random()*540-270}deg)`});setTimeout(()=>d.remove(),2600)}}
 function toast(t){const e=$("toast");e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,2200)}
-const NAV=[["home","🏠 홈"],["learn","🔍 배워요"],["build","🧩 조립 설명서"],["slides","📽️ 수업 자료"],["note","🛠️ 탐구노트"],["stamp","🎯 미션 스탬프"],["review","⭐ 돌아보기"],["gallery","🖼️ 갤러리"],["admin","⚙️"]];
+const NAV=[["home","🏠 홈"],["learn","🔍 배워요"],["build","🧩 조립 설명서"],["slides","📽️ 수업 자료"],["note","🛠️ 탐구노트"],["review","⭐ 돌아보기"],["gallery","🖼️ 갤러리"],["stamp","🎯 미션 스탬프"],["admin","⚙️"]];
 function renderNav(){const nav=$("nav");const old=nav.querySelector("button.on");const oldL=old?old.offsetLeft:6,oldW=old?old.offsetWidth:60;
 nav.innerHTML='<span id="navPill"></span>'+NAV.map(([k,t])=>`<button class="${view===k?"on":""}" onclick="go('${k}')">${t}</button>`).join("");
 const pill=$("navPill"),cur=nav.querySelector("button.on");pill.style.left=oldL+"px";pill.style.width=oldW+"px";
@@ -301,15 +307,15 @@ function bindEntry(){if($("who")){if($("gradeSel"))$("gradeSel").value=gradeView
 function lessonPicker(){return `<div class="steps">${LESSONS().map(l=>`<button class="sub" style="${lesson===l.n?"outline:3px solid #3B63F6":""}" onclick="lesson=${l.n};render()">${l.n}차시 ${l.title}</button>`).join("")}</div>`}
 const guideCounts={"5-1":2,"5-2":2,"5-3":2,"5-4":2,"6-1":3,"6-2":2,"6-3":2,"6-4":2};
 const coding={
- "5-1":"앞으로 가기 → 멈춰서 배달 알리기 → 돌아오기",
- "5-2":"알람 소리와 움직임 반복하기 → 방향 바꾸고 멈추기",
- "5-3":"센서 값을 계속 확인하기 → 물체를 찾으면 멈추고 아니면 앞으로 움직이기",
- "5-4":"카메라로 포즈 인식하기 → 포즈에 맞는 춤 동작 반복하기",
+ "5-1":"색이 감지됐을 때 테이블로 가기 → 색 막대마다 이벤트 더하기",
+ "5-2":"버튼을 누를 때까지 소리와 움직임 반복하기 → 스누즈와 주석 더하기",
+ "5-3":"만약 미니피겨의 색이 감지되면 소리 내기 → 새 게임 규칙 더하기",
+ "5-4":"포즈가 감지됐을 때 로봇 팔 움직이기 → 다른 포즈에도 동작 더하기",
  "5-5":"시연 동작을 순서대로 연결하기 → 조건과 반복 확인하기",
- "6-1":"안쪽 반복으로 회전하기 → 바깥 반복으로 회전과 급강하 반복하기",
- "6-2":"점수를 0으로 정하기 → 공이 가까우면 막고 점수 1 올리기",
- "6-3":"리듬을 함수로 만들기 → 원하는 순서로 함수 호출하기",
- "6-4":"포즈별 예시 모으기 → AI 학습시키기 → 새 포즈로 동작 시험하기",
+ "6-1":"조금 올라가고 멈추기를 반복하기 → 급강하하기 → 중첩 루프로 여러 번 운행하기",
+ "6-2":"색이 감지됐을 때 위치 변수 정하기 → 위치만큼 골키퍼 움직이기",
+ "6-3":"멜로디와 비트를 함수로 만들기 → 색이 감지되면 함수 부르기",
+ "6-4":"클래스마다 예시 5개 이상 모으기 → 모델 훈련하기 → 시험하고 예시 보충하기",
  "6-5":"맞힌 암호 포즈 세기 → 모두 맞히면 잠금 열기"
 };
 async function selectGuide(page){
@@ -394,6 +400,7 @@ function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locke
  else if(view==="learn"){const list=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join("")}</ul>`;
  $("app").innerHTML=`<div class="card learn">${lessonPicker()}<span class="tag">${gradeView}학년 ${L.n}차시 · ${L.unit} · 40분</span><h2>${L.title}</h2><p style="margin:10px 0" class="muted">${L.goal}</p>
  <div class="steps" aria-label="오늘의 단어">${L.words.map(w=>`<span>${w}</span>`).join("")}</div>
+ ${lesson===1?`<section class="canBox pseudoBox"><h3>📝 처음 만나요, 슈도코드</h3>${sPseudoIntro()}</section>`:""}
  <section class="canBox"><h3>🎯 나는 할 수 있다</h3>${list(L.can)}</section>
  <h3>⏱️ 40분 흐름</h3>
  <div class="flowBar" aria-hidden="true">${L.flow.map(([m],i)=>`<i style="flex:${m} 1 0;background:${FLOW_STEPS[i][2]}">${m}분</i>`).join("")}</div>
