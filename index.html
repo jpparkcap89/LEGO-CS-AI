@@ -80,6 +80,10 @@ footer{text-align:center;color:#8a97b5;padding:10px 0 30px;font-size:13px}
 .askBox{margin-top:12px;padding-top:12px;border-top:1px solid #f0d9a8}
 @media print{nav,header p,.rule,button{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
 .bInfo{display:grid;gap:8px;margin:12px 0 16px}.bInfo p{border-radius:14px;padding:9px 14px;font-size:14px;line-height:1.6;color:#44547a}.bInfo b{color:#1e2a4a;margin-right:6px}.bInfo span{display:inline-block;margin-right:10px}
+.qLabel{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0 8px}.qLabel label{margin:0}.qHelp{min-height:44px;padding:8px 18px;border:2px solid #f0c078;border-radius:999px;background:#fff8e6;color:#8a4a08;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.qHelp:hover{background:#ffedc9}
+.qDialog{margin:auto;padding:0;border:0;border-radius:24px;width:min(860px,94vw);max-height:90vh;background:#fff;color:inherit;box-shadow:0 24px 70px rgba(30,42,74,.35)}.qDialog[open]{display:flex;flex-direction:column}.qDialog::backdrop{background:rgba(30,42,74,.5)}
+.qHead{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid #e4eaf6}.qHead h2{margin:0}.qClose{width:44px;height:44px;border:0;border-radius:50%;background:#eef3ff;color:#1e2a4a;font-size:18px;font-weight:800;cursor:pointer}.qBody{overflow:auto;word-break:keep-all;padding:18px 24px;line-height:1.6;font-size:16px}.qBody h3{margin:20px 0 8px}.qBody ul{margin:4px 0;padding-left:22px}
+.qSteps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:10px}.qSteps li{padding:12px 16px;border-radius:16px;background:#eef3ff}.qSteps p{margin:4px 0 0}.qSwap{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:0}.qSwap span{padding:10px 16px;border-radius:14px;background:#f1f3f8}.qSwap span:last-child{background:#e3f6f0;font-weight:700}.qKinds{display:flex;flex-wrap:wrap;gap:8px}.qKinds span{padding:8px 14px;border-radius:999px;background:#fff3e0}.qBody .qCheck{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:4px 16px}.qCheck li::before{content:"✅ "}.qFoot{margin:0;padding:12px 24px;border-top:1px solid #e4eaf6;text-align:right}
 .lessonCode{display:flex;flex-wrap:wrap;align-items:center;gap:8px 18px;margin:12px 0;padding:10px 20px;border-radius:18px;background:#fff8e6;border:2px solid #f0c078}.lessonCode p{display:flex;align-items:center;gap:14px;margin:0;font-size:20px;font-weight:800}.lessonCode b{font-size:36px;line-height:1.1;letter-spacing:.14em;color:#b45309}.lessonCode a{display:inline-flex;align-items:center;min-height:46px;padding:8px 22px;border-radius:999px;background:linear-gradient(120deg,#2F55E8,#3B7BEA);color:#fff;font-size:17px;font-weight:800;text-decoration:none}.lessonCode a:focus-visible{outline:3px solid #1e2a4a;outline-offset:2px}.lessonCode small{font-size:15px;color:#5b6b8c}
 .officialGuide{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:16px 0;padding:14px 18px;border-radius:18px;background:#fff8e6;border:2px solid #f0c078}
 .officialGuide a{display:inline-flex;align-items:center;gap:6px;min-height:50px;padding:10px 24px;border-radius:999px;background:linear-gradient(120deg,#2F55E8,#3B7BEA);color:#fff;font-size:18px;font-weight:800;text-decoration:none}.officialGuide a:focus-visible{outline:3px solid #1e2a4a;outline-offset:2px}.officialGuide small{font-size:14px;font-weight:600}.officialGuide .guideBook{margin:0;font-size:22px;font-weight:800}.officialGuide .guideBook b{font-size:28px;color:#b45309}
@@ -165,7 +169,7 @@ footer{padding:6px 0 16px;font-size:15px}
 <main id="app"></main>
 <footer>질문하고 탐구하는 율포초 어린이 © lego.yulpo.es.kr</footer>
 <div id="toast"></div>
-<script src="slides.js?v=3"></script>
+<script src="slides.js?v=4"></script>
 <script>
 "use strict";
 const LESSONS5=[
@@ -314,6 +318,18 @@ const guideCounts={"5-1":2,"5-2":2,"5-3":2,"5-4":2,"6-1":3,"6-2":2,"6-3":2,"6-4"
 /* 차시별 레고 수업 정보: [주소 이름, 수업 ID, 책자 쪽, Coding Canvas PIN]. 공식 설명서는 교사 로그인이 필요해 관리자 화면에만 둔다 */
 const officialGuides={"5-1":["robot-food-service","C102",16,1302],"5-2":["wake-up-call","C108",68,1308],"5-3":["game-on","C111",80,1311],"5-4":["dance-partner","C126",194,1326],"6-1":["drop-from-the-top","C106",42,1306],"6-2":["save-or-score","C116",118,1316],"6-3":["funky-functions","C122",160,1322],"6-4":["dance-trainer","C127",204,1327]};
 function officialGuide(key){const [,id,page,pin]=officialGuides[key];return `<div class="officialGuide"><p class="guideBook">📖 키트 책자(C1) <b>${page}쪽</b>을 펴세요 <small>${id}</small></p><a href="https://code.legoeducation.com/ko-kr/word/${pin}/connect/" target="_blank" rel="noopener">💻 Coding Canvas 열기 <small>(PIN ${pin})</small></a></div>`}
+/* 질문 만드는 방법 모달: 탐구노트와 수업 자료에서 함께 씀. 가이드 질문과 예시는 배워요의 차시 자료(L.guide, L.ask)를 그대로 가져온다 */
+function openQuestionHelp(){const L=LESSONS()[lesson-1],d=$("qModal");
+ const steps=[["👀","관찰에서 출발해요","본 것, 이상한 것, 궁금한 것을 적어요."],["🔧","바꿀 것을 정해요","속도, 순서, 조건처럼 바꿀 수 있는 것을 하나 골라요."],["❓","결과를 물어요","‘~하면 어떻게 달라질까?’로 만들어요."],["🔍","근거를 생각해요","무엇을 재거나 세면 답을 알 수 있을지 정해요."],["✨","다듬어요","너무 넓으면 좁히고, 답이 정해진 질문은 바꿔요."]];
+ const kinds=[["사실","무엇인가요?"],["비교","어느 쪽이 더 ~할까?"],["원인","왜 그럴까?"],["예측","~하면 어떻게 될까?"],["설계","어떻게 만들면 좋을까?"]];
+ d.innerHTML=`<div class="qHead"><h2 id="qModalTitle">💡 질문 만드는 방법</h2><button type="button" class="qClose" aria-label="닫기" onclick="$('qModal').close()">✕</button></div>
+ <div class="qBody"><div class="q">❓ ${gradeView}학년 ${L.n}차시 가이드 질문<br><b>${L.guide}</b><div class="askBox"><b>탐구 질문 예시</b><ul>${L.ask.map(t=>`<li>${t}</li>`).join("")}</ul><span class="muted">그대로 베끼지 말고 우리 모둠이 궁금한 것으로 바꿔 보세요.</span></div></div>
+ <h3>다섯 걸음으로 만들어요</h3><ol class="qSteps">${steps.map(([e,t,x],i)=>`<li><b>${e} ${i+1}. ${t}</b><p>${x}</p></li>`).join("")}</ol>
+ <h3>이렇게 바꿔 봐요</h3><p class="qSwap"><span>로봇이 왜 멈췄지?</span><b aria-label="바꾸면">→</b><span>센서 거리를 바꾸면 로봇이 멈추는 위치가 어떻게 달라질까?</span></p>
+ <h3>질문의 종류</h3><div class="qKinds">${kinds.map(([k,x])=>`<span><b>${k}</b> ${x}</span>`).join("")}</div>
+ <h3>좋은 질문인지 확인해요</h3><ul class="qCheck"><li>직접 시험할 수 있나요?</li><li>바꿀 것이 분명한가요?</li><li>결과가 눈에 보이나요?</li><li>모둠이 함께 답을 찾을 수 있나요?</li></ul></div>
+ <p class="qFoot"><button type="button" class="act" onclick="$('qModal').close();$('q')&&$('q').focus()">${view==="note"?"질문 쓰러 가기":"닫기"}</button></p>`;
+ d.showModal();d.querySelector(".qBody").scrollTop=0}
 /* 수업 자료의 수업 코드 안내(전체 화면에서도 보임). 5차시는 정해진 코드가 없어 1~4차시 코드를 모아 보여 준다 */
 function lessonCode(key){const g=key[0],own=officialGuides[key],url=pin=>`https://code.legoeducation.com/ko-kr/word/${pin}/connect/`;
  if(own)return `<div class="lessonCode"><p><span>🔑 수업 코드</span><b>${own[3]}</b></p><a href="${url(own[3])}" target="_blank" rel="noopener">💻 Coding Canvas 열기</a><small>code.legoeducation.com에서 코드 4자리를 입력해도 돼요</small></div>`;
@@ -434,7 +450,7 @@ function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locke
  <h3>✅ 확인 퀴즈</h3><p>${L.quiz[0]}</p>${L.quiz[1].map((o,i)=>`<p style="margin-top:8px"><button class="sub" onclick="toast(${i===L.quiz[2]}?'정답이에요! 🎉':'다시 생각해 봐요')">${o}</button></p>`).join("")}</div>`}
  else if(view==="note"){if(needMe())return;
   $("app").innerHTML=`<div class="card">${lessonPicker()}<h2>🛠️ 탐구노트 · ${L.n}차시 ${L.title}</h2><p class="muted" style="margin-top:6px">${me.team}모둠 공동 작성 · 가이드 질문: ${L.guide}</p>
-  <label>1. 우리 모둠의 탐구 질문</label><textarea id="q" placeholder="스스로 만든 질문을 적어요"></textarea>
+  <div class="qLabel"><label for="q">1. 우리 모둠의 탐구 질문</label><button type="button" class="qHelp" onclick="openQuestionHelp()">💡 질문 만드는 방법 보기</button></div><textarea id="q" placeholder="스스로 만든 질문을 적어요"></textarea>
   <label>2. 예측 (이렇게 될 것 같아요, 왜냐하면…)</label><textarea id="pred"></textarea>
   <label>3. 탐구 과정과 결과 (조립·코딩·디버깅에서 있었던 일)</label><textarea id="res"></textarea>
   <label>4. 설명 (예측과 결과를 비교하면… 실패했다면 원인)</label><textarea id="exp"></textarea>
@@ -505,5 +521,5 @@ function stamp(n,kind){const k=me.grade+"-"+me.cls+"-"+me.no,id=n+"-"+kind;db.st
 async function adminLogin(){try{const d=await apiPost({action:"admin",password:$("pw").value});if(d&&d.ok){window.adminData=d;sessionStorage.setItem("lego-admin","1");render()}else toast("비밀번호를 확인해 주세요")}catch(e){toast("서버 연결을 확인해 주세요")}}
 render();
 </script>
-<div id="qModal" style="display:none;position:fixed;inset:0;background:rgba(30,42,74,.45);z-index:50;padding:24px;overflow:auto" onclick="if(event.target===this)this.style.display='none'"><div class="card" style="max-width:760px;margin:40px auto;text-align:left"><h3>❓ 질문 만드는 법</h3><p class="muted" style="margin:8px 0">질문 기반 수업에서 좋은 질문을 만드는 방법이에요. 궁금한 학생만 참고해요.</p><p><b>1. 관찰에서 출발해요</b> — 본 것·이상한 것·궁금한 것을 적어요.</p><p><b>2. 바꿀 것을 정해요</b> — 속도, 순서, 조건처럼 바꿀 수 있는 것을 골라요.</p><p><b>3. 결과를 묻어요</b> — \u2018~하면 어떻게 달라질까?\u2019로 만들어요.</p><p><b>4. 근거를 찾아요</b> — 왜 그런지 시험 결과로 설명해요.</p><p><b>5. 다듬어요</b> — 너무 넓으면 좁히고, 답이 정해진 질문은 탐구 질문으로 바꿔요.</p><p><b>질문 종류</b> — 사실 질문(무엇인가요?)에서 시작해, 비교 질문(어느 쪽이 더?), 원인 질문(왜?), 예측 질문(~하면 어떻게 될까?), 설계 질문(어떻게 만들면 좋을까?)으로 깊어져요.</p><p><b>좋은 질문 체크</b> — 직접 시험할 수 있나요? 바꿀 것이 분명한가요? 결과가 눈에 보이나요? 모둠이 함께 답을 찾을 수 있나요?</p><p><b>예시 바꾸기</b> — \u2018로봇이 왜 멈췄지?\u2019 → \u2018센서 거리를 바꾸면 로봇이 멈추는 위치가 어떻게 달라질까?\u2019</p><p style="margin-top:16px"><button class="act" onclick="document.getElementById('qModal').style.display='none'">닫기</button></p></div></div></body>
+<dialog id="qModal" class="qDialog" aria-labelledby="qModalTitle" onclick="if(event.target===this)this.close()"></dialog></body>
 </html>
