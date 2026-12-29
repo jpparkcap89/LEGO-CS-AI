@@ -141,6 +141,25 @@ const TEACHER = {
   ]
 };
 
+/* 활동 안내 장(slides.js)의 노트를 같은 자리에 끼우고, 그 시간은 앞뒤 장에서 덜어 40분을 지킴 */
+{
+  const N1 = "모둠마다 크롬북 한 대로 탐구노트를 열고 1번과 2번을 써요. 나머지 친구는 문장을 불러 줘요.", N2 = "이번에는 3번과 4번이에요. 다 쓰면 저장하기를 누르고 미션 스탬프도 찍어요.", R = "이제 혼자 쓰는 시간이에요. 돌아보기를 열고 세 칸을 쓴 뒤 저장해요.";
+  const take = (T, want, n) => { let i = T.length; while (n && i--) if (want(T[i][0])) { T[i][0]--; n--; i = T.length; } };
+  for (const k in TEACHER) {
+    const T = TEACHER[k], S = SLIDES[k], at = kind => S.findIndex(x => x[2].includes(`data-do="${kind}"`)) + 1, last = T.length - 1, fin = T[last][0], own = fin >= 10 ? 5 : fin - 2;
+    T[last][0] = fin - own; T[last][3] = "두세 모둠의 말을 듣고, 퀴즈는 손가락으로 답하게 해요.";
+    if (at("note1")) {
+      const q = at("note1") - 1, m = T[q][0] - 1; T[q][0] = 1;
+      T.splice(q + 1, 0, [m, N1, "예시는 참고만 해요. 우리 모둠이 바꿀 것과 볼 것이 들어 있으면 충분해요.", "아직 저장하지 않아도 돼요. 다른 메뉴에 다녀와도 쓰던 글이 남아 있어요."]);
+      const j = T.length - 2, from = T[j][0] > 1 ? j : T.findLastIndex((x, i) => i < j && i > q + 1 && x[0] > 1 && x[0] !== 5), n = T[from][0] > 2 ? Math.min(2, T[from][0] - 1) : 1;
+      T[from][0] -= n; T.splice(T.length - 1, 0, [n, N2, "‘몇 번 중 몇 번’처럼 숫자가 있으면 좋은 기록이에요. 예측이 틀려도 괜찮아요.", "시간이 모자라면 3번만 쓰고, 4번은 설명하기를 들은 뒤에 써요."]);
+    } else {
+      const q = at("noteAll") - 1, from = T.reduce((b, x, i) => i <= q && x[0] > T[b][0] ? i : b, 1); T[from][0]--;
+      T.splice(q + 1, 0, [1, "발표할 내용을 네 칸에 짧게 적어요. 한 사람이 한 칸씩 맡아요.", "문장이 아니라 낱말로 적어도 돼요.", "앞 차시의 탐구노트는 갤러리에서 다시 볼 수 있어요."]);
+    }
+    T.push([own, R, "예시를 그대로 옮기지 말고 오늘 내가 본 것을 쓰게 해요.", "글쓰기가 어려운 학생은 1번 한 문장만 써도 돼요. 부품 정리 시간을 1분 남겨요."]);
+  }
+}
 let teach = false, teachStart = 0, notesWin = null, notesTick = null;
 const teachKey = () => gradeView + "-" + lesson;
 const teachMin = (key, n) => TEACHER[key].slice(0, n).reduce((a, x) => a + x[0], 0);
@@ -163,7 +182,7 @@ function syncTeach() {
   document.body.classList.toggle("teach", teach);
   if (!teach) { $("teachBar").innerHTML = ""; return; }
   const last = TEACHER[teachKey()].length - 1;
-  $("teachBar").innerHTML = `<button onclick="closeTeach()">✕ 마치기</button><span>${gradeView}학년 ${lesson}차시</span><button onclick="slide--;render()" ${slide ? "" : "disabled"}>← 이전</button><b>${slide + 1} / ${last + 1}</b><button class="next" onclick="slide++;render()" ${slide < last ? "" : "disabled"}>다음 →</button><button onclick="openNotes()">📝 선생님 노트</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">전체 화면</button>`;
+  $("teachBar").innerHTML = `<button onclick="closeTeach()">✕ 마치기</button><span>${gradeView}학년 ${lesson}차시</span>${officialGuides[teachKey()]?`<span class="code">🔑 <b>${officialGuides[teachKey()][3]}</b></span><button onclick="window.open('https://code.legoeducation.com/ko-kr/word/${officialGuides[teachKey()][3]}/connect/','_blank','noopener')">💻 Coding Canvas</button>`:""}<button onclick="slide--;render()" ${slide ? "" : "disabled"}>← 이전</button><b>${slide + 1} / ${last + 1}</b><button class="next" onclick="slide++;render()" ${slide < last ? "" : "disabled"}>다음 →</button><button onclick="openNotes()">📝 선생님 노트</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">전체 화면</button>`;
   drawNotes();
 }
 const noteHtml = ([min, say, ans, help]) => `<h3>🗣️ 이렇게 말해요 <small>${min}분</small></h3><p class="say">${say}</p>${ans ? `<h3>✅ 예상 답·정답</h3><p>${ans}</p>` : ""}${help ? `<h3>🛟 막힐 때·살필 점</h3><p>${help}</p>` : ""}`;
