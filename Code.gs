@@ -3,6 +3,7 @@
  * 시트 구성: 명단 / 탐구노트 / 돌아보기 / 스탬프
  * 배포: 웹 앱, 실행 계정=나, 액세스=모든 사용자(익명 포함)
  * 관리자 비밀번호: 프로젝트 설정 > 스크립트 속성 ADMIN_PW 에 저장 (코드에 쓰지 않음)
+ * 학생 비밀번호: 스크립트 속성 CLASS_CODE 에 저장 (코드에 쓰지 않음). 바꾸면 이전 입장은 모두 풀림
  */
 const SHEETS = {
   roster: '명단',
@@ -46,16 +47,70 @@ function rows_(name) {
   });
 }
 
+const GUIDE_FOLDER = '1fC5YxK16aAZi2ya8zPDIhUoy36iWMza8';
+
+/** 학생 비밀번호로 만든 입장 토큰. 비밀번호가 없으면 빈 문자열(모두 잠금) */
+function classToken_() {
+  const props = PropertiesService.getScriptProperties();
+  const code = String(props.getProperty('CLASS_CODE') || '').trim();
+  if (!code) return '';
+  let secret = props.getProperty('TOKEN_SECRET');
+  if (!secret) {
+    secret = Utilities.getUuid() + Utilities.getUuid();
+    props.setProperty('TOKEN_SECRET', secret);
+  }
+  return Utilities.base64EncodeWebSafe(Utilities.computeHmacSha256Signature(code, secret)).replace(/=+$/, '');
+}
+function allowed_(token) {
+  const t = classToken_();
+  return !!t && token === t;
+}
+
+/** 한 장짜리 설명서 그림(예: 5-2-full.png)이 있는 차시 목록. 5분 동안 기억 */
+function fullGuides_() {
+  const cache = CacheService.getScriptCache();
+  const hit = cache.get('fullGuides');
+  if (hit) return JSON.parse(hit);
+  const list = [];
+  try {
+    const files = DriveApp.getFolderById(GUIDE_FOLDER).getFiles();
+    while (files.hasNext()) {
+      const m = files.next().getName().match(/^([56]-[1-4])-full\.png$/);
+      if (m && list.indexOf(m[1]) < 0) list.push(m[1]);
+    }
+    cache.put('fullGuides', JSON.stringify(list), 300);
+  } catch (err) {}
+  return list;
+}
+
+/** 학생 비밀번호 확인. 마구 넣어 보는 것을 막으려고 틀린 횟수를 셈 */
+function login_(password) {
+  const token = classToken_();
+  if (!token) return { ok: false, error: 'notset' };
+  const cache = CacheService.getScriptCache();
+  const recent = Number(cache.get('loginFail10m') || 0), long = Number(cache.get('loginFail6h') || 0);
+  if (recent >= 60 || long >= 200) return { ok: false, error: 'wait' };
+  const code = String(PropertiesService.getScriptProperties().getProperty('CLASS_CODE')).trim();
+  if (String(password || '').trim() !== code) {
+    cache.put('loginFail10m', String(recent + 1), 600);
+    cache.put('loginFail6h', String(long + 1), 21600);
+    return { ok: false, error: 'wrong' };
+  }
+  return { ok: true, token: token, full: fullGuides_() };
+}
+
 function doGet(e) {
   CB_=(e.parameter.callback||'').replace(/[^A-Za-z0-9_]/g,'');
   const action = (e.parameter.action || '');
   try {
+    if (action === 'gate') return json_({ ok: true });
+    if (!allowed_(e.parameter.t)) return json_({ ok: false, error: 'login' });
     if (action === 'img') {
       const f = e.parameter.f || '';
-      if (!/^[56]-[1-4]-page-[1-3]\.png$/.test(f)) {
+      if (!/^[56]-[1-4]-(page-[1-3]|full)\.png$/.test(f)) {
         return json_({ ok: false, error: 'invalid filename' });
       }
-      const folder = DriveApp.getFolderById('1fC5YxK16aAZi2ya8zPDIhUoy36iWMza8');
+      const folder = DriveApp.getFolderById(GUIDE_FOLDER);
       const files = folder.getFilesByName(f);
       if (!files.hasNext()) return json_({ ok: false, error: 'image not found' });
       const bytes = files.next().getBlob().getBytes();
@@ -83,6 +138,14 @@ function doGet(e) {
 }
 
 function doPost(e) {
+  // 비밀번호 확인은 잠금 없이 처리(한 반이 동시에 입장해도 기다리지 않게)
+  try {
+    const first = JSON.parse(e.postData.contents || '{}');
+    if (first.action === 'login') return json_(login_(first.password));
+    if (first.action !== 'admin' && !allowed_(first.t)) return json_({ ok: false, error: 'login' });
+  } catch (err) {
+    return json_({ ok: false, error: String(err) });
+  }
   const lock = LockService.getScriptLock();
   lock.waitLock(20000);
   try {
@@ -175,5 +238,5 @@ function formatSheets() {
 }
 
 function authorizeDrive() {
-  DriveApp.getFolderById('1fC5YxK16aAZi2ya8zPDIhUoy36iWMza8').getName();
+  DriveApp.getFolderById(GUIDE_FOLDER).getName();
 }

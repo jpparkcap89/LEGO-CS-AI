@@ -80,6 +80,12 @@ footer{text-align:center;color:#8a97b5;padding:10px 0 30px;font-size:13px}
 .askBox{margin-top:12px;padding-top:12px;border-top:1px solid #f0d9a8}
 @media print{nav,header p,.rule,button{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
 .bInfo{display:grid;gap:8px;margin:12px 0 16px}.bInfo p{border-radius:14px;padding:9px 14px;font-size:14px;line-height:1.6;color:#44547a}.bInfo b{color:#1e2a4a;margin-right:6px}.bInfo span{display:inline-block;margin-right:10px}
+.gate{display:none}.gated>header,.gated>nav,.gated>main,.gated>footer{display:none!important}.gated>.gate{display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}
+.gateCard{width:min(420px,100%);box-sizing:border-box;padding:40px 32px 36px;border-radius:32px;background:rgba(255,255,255,.86);box-shadow:0 30px 70px rgba(30,42,74,.14);text-align:center}.gateCard h1{margin:0;font-size:32px;line-height:1.3;word-break:keep-all}.gateCard h1 .logo{display:flex;justify-content:center;margin:0 0 10px}.gateCard h1 .logo svg{width:84px;height:84px}.gateInfo{margin:12px 0 22px;font-size:16px;line-height:1.6;color:#56657f}.gateInfo b{color:#1e2a4a}.gateCard label{display:block;margin:0 0 8px;text-align:left;font-size:16px;font-weight:700}
+.gateCard input{width:100%;box-sizing:border-box;min-height:52px;padding:10px 16px;border:1.5px solid #c9d5ea;border-radius:16px;background:#fff;font:inherit;font-size:20px;letter-spacing:.12em}.gateCard input:focus{outline:3px solid rgba(59,99,246,.35);border-color:#3B63F6}.gateMsg{min-height:24px;margin:8px 0;text-align:left;font-size:15px;font-weight:700;color:#c2344d}
+.gateBtn{position:relative;overflow:hidden;width:100%;min-height:56px;border:0;border-radius:999px;background:#3B63F6;color:#fff;font:inherit;font-size:18px;font-weight:800;cursor:pointer;box-shadow:0 12px 26px rgba(59,99,246,.3)}.gateBtn span{position:relative;z-index:1}.gateBtn::before{content:"";position:absolute;inset:0;background:#12806f;transform:scaleX(0);transform-origin:left}.gateBtn:focus-visible{outline:3px solid #1e2a4a;outline-offset:3px}.gateBtn:disabled{cursor:progress}
+.gateBtn.loading::before{transform:scaleX(.85);transition:transform 2.4s cubic-bezier(.2,.7,.3,1)}.gateBtn.done::before{transform:scaleX(1);transition:transform .45s ease-out}
+.gateCard.shake{animation:gateShake .35s}@keyframes gateShake{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}@media (prefers-reduced-motion:reduce){.gateCard.shake{animation:none}}
 .qLabel{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:14px 0 8px}.qLabel label{margin:0}.qHelp{min-height:44px;padding:8px 18px;border:2px solid #f0c078;border-radius:999px;background:#fff8e6;color:#8a4a08;font:inherit;font-size:16px;font-weight:800;cursor:pointer}.qHelp:hover{background:#ffedc9}
 .qDialog{margin:auto;padding:0;border:0;border-radius:24px;width:min(860px,94vw);max-height:90vh;background:#fff;color:inherit;box-shadow:0 24px 70px rgba(30,42,74,.35)}.qDialog[open]{display:flex;flex-direction:column}.qDialog::backdrop{background:rgba(30,42,74,.5)}
 .qHead{display:flex;align-items:center;justify-content:space-between;padding:14px 24px;border-bottom:1px solid #e4eaf6}.qHead h2{margin:0}.qClose{width:44px;height:44px;border:0;border-radius:50%;background:#eef3ff;color:#1e2a4a;font-size:18px;font-weight:800;cursor:pointer}.qBody{overflow:auto;word-break:keep-all;padding:18px 24px;line-height:1.6;font-size:16px}.qBody h3{margin:20px 0 8px}.qBody ul{margin:4px 0;padding-left:22px}
@@ -159,7 +165,13 @@ footer{padding:6px 0 16px;font-size:15px}
 :fullscreen header,:fullscreen nav,:fullscreen footer,:fullscreen .noPresent{display:none}:fullscreen .slideStage{min-height:72vh}
 </style>
 </head>
-<body>
+<body class="gated">
+<div id="gate" class="gate"><form class="gateCard" id="gateForm" novalidate>
+<h1><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g stroke="#a86400" stroke-width="1.1" stroke-linejoin="miter"><polygon points="5.2,23.9 37.4,42.5 37.4,57.5 5.2,38.9" fill="#f5b400"/><polygon points="37.4,42.5 58.8,30.1 58.8,45.1 37.4,57.5" fill="#d99000"/><polygon points="26.6,11.5 58.8,30.1 37.4,42.5 5.2,23.9" fill="#ffd429"/><path d="M22.1 13.7V17.7A4.5 2.6 0 0 0 31.1 17.7V13.7Z" fill="#f0ac00"/><ellipse cx="26.6" cy="13.7" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M11.4 19.9V23.9A4.5 2.6 0 0 0 20.4 23.9V19.9Z" fill="#f0ac00"/><ellipse cx="15.9" cy="19.9" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M32.9 19.9V23.9A4.5 2.6 0 0 0 41.9 23.9V19.9Z" fill="#f0ac00"/><ellipse cx="37.4" cy="19.9" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M22.1 26.1V30.1A4.5 2.6 0 0 0 31.1 30.1V26.1Z" fill="#f0ac00"/><ellipse cx="26.6" cy="26.1" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M43.6 26.1V30.1A4.5 2.6 0 0 0 52.6 30.1V26.1Z" fill="#f0ac00"/><ellipse cx="48.1" cy="26.1" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M32.9 32.3V36.3A4.5 2.6 0 0 0 41.9 36.3V32.3Z" fill="#f0ac00"/><ellipse cx="37.4" cy="32.3" rx="4.5" ry="2.6" fill="#ffe25c"/></g></svg></span> <span style="color:#3B63F6">레고</span> <span style="color:#E7A01C">CS·AI</span> <span style="color:#159a8c">탐구실</span></h1>
+<p class="gateInfo">율포초 <b>5학년</b>과 <b>6학년</b>만 입장할 수 있어요.<br>선생님이 알려 준 비밀번호를 넣어 주세요.</p>
+<label for="gatePw">율포초 학생 비밀번호</label><input id="gatePw" type="password" autocomplete="off" aria-describedby="gateMsg" autofocus>
+<p id="gateMsg" class="gateMsg" role="alert"></p>
+<button type="submit" id="gateBtn" class="gateBtn"><span>입장하기</span></button></form></div>
 <header>
 <h1><span class="logo" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g stroke="#a86400" stroke-width="1.1" stroke-linejoin="miter"><polygon points="5.2,23.9 37.4,42.5 37.4,57.5 5.2,38.9" fill="#f5b400"/><polygon points="37.4,42.5 58.8,30.1 58.8,45.1 37.4,57.5" fill="#d99000"/><polygon points="26.6,11.5 58.8,30.1 37.4,42.5 5.2,23.9" fill="#ffd429"/><path d="M22.1 13.7V17.7A4.5 2.6 0 0 0 31.1 17.7V13.7Z" fill="#f0ac00"/><ellipse cx="26.6" cy="13.7" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M11.4 19.9V23.9A4.5 2.6 0 0 0 20.4 23.9V19.9Z" fill="#f0ac00"/><ellipse cx="15.9" cy="19.9" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M32.9 19.9V23.9A4.5 2.6 0 0 0 41.9 23.9V19.9Z" fill="#f0ac00"/><ellipse cx="37.4" cy="19.9" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M22.1 26.1V30.1A4.5 2.6 0 0 0 31.1 30.1V26.1Z" fill="#f0ac00"/><ellipse cx="26.6" cy="26.1" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M43.6 26.1V30.1A4.5 2.6 0 0 0 52.6 30.1V26.1Z" fill="#f0ac00"/><ellipse cx="48.1" cy="26.1" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M32.9 32.3V36.3A4.5 2.6 0 0 0 41.9 36.3V32.3Z" fill="#f0ac00"/><ellipse cx="37.4" cy="32.3" rx="4.5" ry="2.6" fill="#ffe25c"/></g></svg></span> <span style="color:#3B63F6">레고</span> <span style="color:#E7A01C">CS·AI</span> <span style="color:#159a8c">탐구실</span></h1>
 <p>율포초등학교 · 5·6학년 · 질문하고, 예측하고, 탐구하고, 설명해요</p>
@@ -265,8 +277,11 @@ function apiJsonp(q){return new Promise((res,rej)=>{const cb="cb"+Date.now()+Mat
  window[cb]=d=>finish(res,d);sc.onerror=()=>finish(rej,new Error("script error"));sc.onload=()=>finish(rej,new Error("no callback"));
  sc.src=API_URL+"?"+q+"&callback="+cb;document.head.appendChild(sc)})}
 async function apiFetch(q){const ac=new AbortController(),timer=setTimeout(()=>ac.abort(),15000);try{const r=await fetch(API_URL+"?"+q,{signal:ac.signal});return await r.json()}finally{clearTimeout(timer)}}
-function apiGet(q){return apiJsonp(q).catch(()=>apiFetch(q))}
-async function apiPost(body){const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify(body)});return r.json()}
+/* 학생 입장: 비밀번호는 서버(스크립트 속성 CLASS_CODE)가 확인하고, 통과하면 받은 토큰을 모든 요청에 붙임. 토큰은 이 탭을 닫으면 사라짐 */
+let gate=JSON.parse(sessionStorage.getItem("lego-gate")||"null");
+function needGate(d){if(d&&d.error==="login"){sessionStorage.removeItem("lego-gate");gate=null;showGate("비밀번호를 다시 넣어 주세요");}return d}
+function apiGet(q){const u=q+"&t="+encodeURIComponent(gate&&gate.token||"");return apiJsonp(u).catch(()=>apiFetch(u)).then(needGate)}
+async function apiPost(body){const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({...body,t:gate&&gate.token||""})});return needGate(await r.json())}
 const ROLES=["질문장","빌더","코더","기록관"];
 /* 미션 스탬프 종류: [kind(시트 '종류' 값), 화면 이름, 아이콘, 글자·테두리색, 배경색]. db.stamps에는 "차시-kind"로 저장 */
 const STAMPS=[["질문","질문","❓","#c2344d","#ffe3e8"],["탐구노트","탐구노트 쓰기","📒","#8a5a00","#ffedbf"],["돌아보기","돌아보기","⭐","#2a4fd0","#dfe8ff"]];
@@ -368,6 +383,7 @@ const coding={
  "6-4":"클래스마다 예시 5개 이상 모으기 → 모델 훈련하기 → 시험하고 예시 보충하기",
  "6-5":"맞힌 암호 포즈 세기 → 모두 맞히면 잠금 열기"
 };
+const fullGuides=new Set(); /* 한 장짜리 그림(예: 5-2-full.png)이 드라이브에 있는 차시. 서버가 입장할 때 알려 줌 */
 const guideCache={}; /* 한 번 받은 그림은 다시 받지 않음 */
 async function selectGuide(page){
  const viewer=$("guideViewer"),key=viewer.dataset.key,count=guideCounts[key];
@@ -384,7 +400,7 @@ async function selectGuide(page){
  slots.forEach(slot=>slot.textContent="설명서 그림을 불러오는 중이에요…");
  const current=()=>viewer.isConnected&&viewer.dataset.requested===String(page);
  try{
-  const file=key+"-page-"+page+".png",result=guideCache[file]||await apiGet("action=img&f="+encodeURIComponent(file));
+  const file=key+(fullGuides.has(key)?"-full":"-page-"+page)+".png",result=guideCache[file]||await apiGet("action=img&f="+encodeURIComponent(file));
   if(!current())return;
   if(!result.ok||!result.data.startsWith("data:image/png;base64,"))throw new Error("image unavailable");
   const img=new Image();
@@ -430,7 +446,7 @@ function guideViewerHtml(key){
  const count=guideCounts[key];
  return `<div class="guideViewer" id="guideViewer" data-key="${key}" data-page="1">
  <div class="guidePages">
- ${Array.from({length:count},(_,i)=>`<button data-page="${i+1}" aria-current="${i===0?"page":"false"}" onclick="selectGuide(${i+1})">${i+1}쪽</button>`).join("")}
+ ${count<2?"":Array.from({length:count},(_,i)=>`<button data-page="${i+1}" aria-current="${i===0?"page":"false"}" onclick="selectGuide(${i+1})">${i+1}쪽</button>`).join("")}
  <button class="guideOpen" onclick="openGuideFull()">전체 화면</button></div>
  <div class="guideShot" role="button" tabindex="0" onclick="openGuideFull()" onkeydown="if(event.target===this&&(event.key==='Enter'||event.key===' ')){event.preventDefault();openGuideFull()}" aria-label="조립 설명서를 전체 화면으로 보기"><span class="guideImage" role="status"></span><span class="guideHint">🔍 눌러서 전체 화면으로 보기</span></div>
  <dialog class="guideDialog" id="guideDialog" aria-label="조립 설명서 확대" onclose="$('guideZoom').classList.remove('expanded');updateGuideScreen()">
@@ -540,7 +556,19 @@ function saveReview(){const payload={action:"saveReview",key:Date.now()+"-"+Math
 function stamp(n,kind){const k=me.grade+"-"+me.cls+"-"+me.no,id=n+"-"+kind;db.stamps[k]=db.stamps[k]||[];if(db.stamps[k].includes(id)){toast("이미 찍은 스탬프예요");return}
  db.stamps[k].push(id);if(API_URL)apiPost({action:"stamp",grade:me.grade,cls:me.cls,no:me.no,name:me.name,lesson:n,kind}).catch(()=>{});save();confetti();toast(`${n}차시 ${kind} 스탬프 획득! 🏅`);render()}
 async function adminLogin(){try{const d=await apiPost({action:"admin",password:$("pw").value});if(d&&d.ok){window.adminData=d;sessionStorage.setItem("lego-admin","1");render()}else toast("비밀번호를 확인해 주세요")}catch(e){toast("서버 연결을 확인해 주세요")}}
-render();
+function showGate(msg){document.body.classList.add("gated");const b=$("gateBtn");b.disabled=false;b.className="gateBtn";$("gateMsg").textContent=msg||"";$("gatePw").value="";$("gatePw").focus()}
+function openApp(){(gate&&gate.full||[]).forEach(k=>{fullGuides.add(k);guideCounts[k]=1});document.body.classList.remove("gated");render()}
+const pause=ms=>new Promise(r=>setTimeout(r,ms));
+$("gateForm").onsubmit=async e=>{e.preventDefault();const b=$("gateBtn"),pw=$("gatePw").value.trim();if(b.disabled)return;
+ const fail=t=>{showGate(t);const c=$("gateForm");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake")};
+ if(!pw){fail("비밀번호를 넣어 주세요");return}
+ $("gateMsg").textContent="";b.disabled=true;b.classList.add("loading");
+ let d;try{d=await apiPost({action:"login",password:pw})}catch{fail("서버에 연결하지 못했어요. 다시 눌러 주세요");return}
+ if(!d.ok&&d.error!=="unknown action"){fail({wrong:"비밀번호가 맞지 않아요",wait:"여러 번 틀려서 잠시 쉬고 있어요. 선생님께 말해 주세요",notset:"아직 비밀번호가 정해지지 않았어요. 선생님께 말해 주세요"}[d.error]||"입장하지 못했어요. 다시 눌러 주세요");return}
+ if(d.ok){gate={token:d.token,full:d.full||[]};sessionStorage.setItem("lego-gate",JSON.stringify(gate))}
+ b.className="gateBtn done";await pause(500);openApp()};
+/* 서버가 아직 예전 버전이면(입장 확인 기능 없음) 수업이 막히지 않게 문을 열어 둠. 서버를 새로 배포하면 저절로 잠김 */
+if(gate)openApp();else{$("gatePw").focus();apiJsonp("action=gate").then(d=>{if(d&&d.error==="unknown action")openApp()}).catch(()=>{})}
 </script>
 <dialog id="qModal" class="qDialog" aria-labelledby="qModalTitle" onclick="if(event.target===this)this.close()"></dialog></body>
 </html>
