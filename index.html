@@ -273,7 +273,7 @@ let db=JSON.parse(localStorage.getItem("lego-db")||'{"notes":[],"stamps":{},"rev
 const save=()=>localStorage.setItem("lego-db",JSON.stringify(db));
 function confetti(){for(let i=0;i<50;i++){const d=document.createElement("div");d.textContent=["🎉","⭐","💙","✨"][i%4];d.style.cssText=`position:fixed;top:-30px;left:${Math.random()*100}vw;font-size:${16+Math.random()*16}px;z-index:20;pointer-events:none;transition:all ${1.4+Math.random()}s ease-in`;document.body.appendChild(d);requestAnimationFrame(()=>{d.style.top="105vh";d.style.transform=`rotate(${Math.random()*540-270}deg)`});setTimeout(()=>d.remove(),2600)}}
 function toast(t){const e=$("toast");e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,2200)}
-const NAV=[["home","🏠 홈"],["learn","🔍 배워요"],["build","🧩 조립 설명서"],["slides","📽️ 수업 자료"],["note","🛠️ 탐구노트"],["review","⭐ 돌아보기"],["gallery","🖼️ 갤러리"],["stamp","🎯 미션 스탬프"],["admin","⚙️"]];
+const NAV=[["home","🏠 홈"],["learn","🔍 배워요"],["slides","📽️ 수업 자료"],["note","🛠️ 탐구노트"],["review","⭐ 돌아보기"],["gallery","🖼️ 갤러리"],["stamp","🎯 미션 스탬프"],["build","🧩 조립 설명서"],["admin","⚙️"]];
 function renderNav(){const nav=$("nav");const old=nav.querySelector("button.on");const oldL=old?old.offsetLeft:6,oldW=old?old.offsetWidth:60;
 nav.innerHTML='<span id="navPill"></span>'+NAV.map(([k,t])=>`<button class="${view===k?"on":""}" onclick="go('${k}')">${t}</button>`).join("");
 const pill=$("navPill"),cur=nav.querySelector("button.on");pill.style.left=oldL+"px";pill.style.width=oldW+"px";
