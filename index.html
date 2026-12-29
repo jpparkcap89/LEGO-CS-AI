@@ -80,6 +80,9 @@ footer{text-align:center;color:#8a97b5;padding:10px 0 30px;font-size:13px}
 .askBox{margin-top:12px;padding-top:12px;border-top:1px solid #f0d9a8}
 @media print{nav,header p,.rule,button{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
 .bInfo{display:grid;gap:8px;margin:12px 0 16px}.bInfo p{border-radius:14px;padding:9px 14px;font-size:14px;line-height:1.6;color:#44547a}.bInfo b{color:#1e2a4a;margin-right:6px}.bInfo span{display:inline-block;margin-right:10px}
+.deckGrade{margin:12px 0 6px}.deckGrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}@media(max-width:900px){.deckGrid{grid-template-columns:repeat(2,1fr)}}.deck{display:flex;flex-direction:column;gap:4px;align-items:flex-start;text-align:left;padding:14px 16px;border:1.5px solid #dbe4f5;border-radius:18px;background:var(--c);font:inherit;color:#1e2a4a;cursor:pointer;word-break:keep-all}.deck:hover,.deck:focus-visible{border-color:#2F55E8}.deck small{font-size:13px;color:#56657f}.deck b{font-size:17px;flex:1}.deck span{font-size:14px;font-weight:800;color:#2F55E8}
+.teachBar{display:none}.teach>header,.teach>nav,.teach>footer,.teach .noPresent,.teach .slideDots,.teach .slideNav{display:none!important}.teach:not(.gated)>.teachBar{position:fixed;left:0;right:0;bottom:0;z-index:15;display:flex;justify-content:center;align-items:center;gap:10px;padding:8px 16px;background:rgba(255,255,255,.95);border-top:1px solid #dbe4f5}.teachBar button{min-height:44px;padding:8px 18px;border:0;border-radius:99px;background:#eef3ff;color:#1e2a4a;font:inherit;font-size:16px;font-weight:700;cursor:pointer}.teachBar button.next{background:#2F55E8;color:#fff}.teachBar button:disabled{opacity:.4;cursor:default}
+html:has(body.teach){zoom:1;overflow-x:hidden}body.teach{padding:0;margin:0;min-height:0}.teach main{width:auto!important;max-width:none!important;margin:0!important;padding:12px 16px 72px!important;box-sizing:border-box}.teach .slideCard{margin:0;padding:12px 18px}.teach .slideCard .lessonCode{margin:0 0 10px;padding:6px 18px}.teach .lessonCode small{display:none}.teach .slideStage{min-height:calc(100vh - 182px);box-sizing:border-box}.teach .slideStage h2{font-size:clamp(34px,3.4vw,60px)}.teach .slideStage.cover h2{font-size:clamp(52px,5.4vw,96px)}.teach .slideBody{max-width:1500px}.teach .sText{font-size:clamp(23px,2vw,36px)}.teach .sTip{font-size:clamp(20px,1.7vw,30px)}.teach .sBig{font-size:clamp(28px,2.4vw,42px)}.teach .sCards b{font-size:clamp(20px,1.6vw,30px)}.teach .sCards p{font-size:clamp(18px,1.4vw,26px)}.teach .sTable{font-size:clamp(18px,1.4vw,26px)}
 .gate{display:none}.gated>header,.gated>nav,.gated>main,.gated>footer{display:none!important}.gated>.gate{display:grid;place-items:center;min-height:100vh;padding:24px;box-sizing:border-box}
 .gateCard{width:min(420px,100%);box-sizing:border-box;padding:40px 32px 36px;border-radius:32px;background:rgba(255,255,255,.86);box-shadow:0 30px 70px rgba(30,42,74,.14);text-align:center}.gateCard h1{margin:0;font-size:32px;line-height:1.3;word-break:keep-all}.gateCard h1 .logo{display:flex;justify-content:center;margin:0 0 10px}.gateCard h1 .logo svg{width:84px;height:84px}.gateInfo{margin:12px 0 22px;font-size:16px;line-height:1.6;color:#56657f}.gateInfo b{color:#1e2a4a}.gateCard label{display:block;margin:0 0 8px;text-align:left;font-size:16px;font-weight:700}
 .gateCard input{width:100%;box-sizing:border-box;min-height:52px;padding:10px 16px;border:1.5px solid #c9d5ea;border-radius:16px;background:#fff;font:inherit;font-size:20px;letter-spacing:.12em}.gateCard input:focus{outline:3px solid rgba(59,99,246,.35);border-color:#3B63F6}.gateMsg{min-height:24px;margin:8px 0;text-align:left;font-size:15px;font-weight:700;color:#c2344d}
@@ -178,10 +181,12 @@ footer{padding:6px 0 16px;font-size:15px}
 <div class="rule"></div>
 </header>
 <nav id="nav"></nav>
+<div id="teachBar" class="teachBar"></div>
 <main id="app"></main>
 <footer>질문하고 탐구하는 율포초 어린이 © lego.yulpo.es.kr</footer>
 <div id="toast"></div>
 <script src="slides.js?v=5"></script>
+<script src="teacher.js?v=1"></script>
 <script>
 "use strict";
 const LESSONS5=[
@@ -467,7 +472,8 @@ const GUIDE_ROLES=`<h3>모둠 역할</h3>
  <p><b>합치기</b>　각자 조립한 부분을 하나로 합치고 잘 움직이는지 확인해요.</p>
  <p><b>다듬기</b>　둘씩 짝을 지어 한 명은 조립, 한 명은 코딩을 맡아요. 5분마다 서로 역할을 바꿔요.</p>
  </div>`;
-function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locked",!!me);if(!me&&view!=="home"&&view!=="admin"){view="home";toast("먼저 연구원으로 입장해 주세요")} 
+function render(){draw();syncTeach()}
+function draw(){if(me&&!teach)gradeView=me.grade;document.body.classList.toggle("locked",!!me);if(!me&&!teach&&view!=="home"&&view!=="admin"){view="home";toast("먼저 연구원으로 입장해 주세요")} 
  renderNav();if(me)gradeView=me.grade;const L=LESSONS()[lesson-1];
  if(view==="home"){$("app").innerHTML=`<div class="homeTop"><div class="card hero"><span class="tag">LEGO CS · AI · EXPLORE &amp; DESIGN</span><h2>질문으로 시작하는 <br>레고 탐구 여행</h2><p class="muted">스스로 질문하고, 예측하고, 만들어 시험하고, 근거로 설명해요.</p><div class="steps gradeToggle" style="justify-content:center;margin-top:16px"><button class="sub${gradeView===5?" on":""}" aria-pressed="${gradeView===5}" onclick="gradeView=5;render()">5학년</button><button class="sub${gradeView===6?" on":""}" aria-pressed="${gradeView===6}" onclick="gradeView=6;render()">6학년</button></div></div>`+entryCard()+`</div>${me?`<div class="card"><h3>오늘의 탐구 흐름</h3><div class="steps"><span>❓ 질문 만들기</span><span>🔮 예측하기</span><span><span class="logo sm" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><g stroke="#a86400" stroke-width="1.1" stroke-linejoin="miter"><polygon points="5.2,23.9 37.4,42.5 37.4,57.5 5.2,38.9" fill="#f5b400"/><polygon points="37.4,42.5 58.8,30.1 58.8,45.1 37.4,57.5" fill="#d99000"/><polygon points="26.6,11.5 58.8,30.1 37.4,42.5 5.2,23.9" fill="#ffd429"/><path d="M22.1 13.7V17.7A4.5 2.6 0 0 0 31.1 17.7V13.7Z" fill="#f0ac00"/><ellipse cx="26.6" cy="13.7" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M11.4 19.9V23.9A4.5 2.6 0 0 0 20.4 23.9V19.9Z" fill="#f0ac00"/><ellipse cx="15.9" cy="19.9" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M32.9 19.9V23.9A4.5 2.6 0 0 0 41.9 23.9V19.9Z" fill="#f0ac00"/><ellipse cx="37.4" cy="19.9" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M22.1 26.1V30.1A4.5 2.6 0 0 0 31.1 30.1V26.1Z" fill="#f0ac00"/><ellipse cx="26.6" cy="26.1" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M43.6 26.1V30.1A4.5 2.6 0 0 0 52.6 30.1V26.1Z" fill="#f0ac00"/><ellipse cx="48.1" cy="26.1" rx="4.5" ry="2.6" fill="#ffe25c"/><path d="M32.9 32.3V36.3A4.5 2.6 0 0 0 41.9 36.3V32.3Z" fill="#f0ac00"/><ellipse cx="37.4" cy="32.3" rx="4.5" ry="2.6" fill="#ffe25c"/></g></svg></span> 탐구하기</span><span>💬 설명하기</span><span>⭐ 돌아보기</span></div><p class="muted">스스로 질문하고, 그 질문을 해결하기 위해 노력하는 과정을 기록해요.</p></div><div class="grid g3">${lessonCards()}</div>`:""}`;bindEntry()}
  else if(view==="learn"){const list=a=>`<ul>${a.map(t=>`<li>${t}</li>`).join("")}</ul>`;
@@ -541,9 +547,10 @@ function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locke
    $("app").innerHTML=`<div class="card"><h2>⚙️ 로그인</h2><p class="muted" style="margin:8px 0">비밀번호를 입력해 주세요.</p><label>비밀번호</label><input id="pw" type="password" onkeydown="if(event.key==='Enter')adminLogin()"><p style="margin-top:16px"><button class="act" onclick="adminLogin()">로그인</button></p></div>`;return}
   const rows=db.notes.map(n=>`<tr><td>${n.grade}-${n.cls}</td><td>${n.lesson}차시</td><td>${n.team}모둠</td><td>${n.q||"-"}</td><td>${n.exp||"-"}</td></tr>`).join("");
   $("app").innerHTML=`<div class="card"><h2>⚙️ 활동 현황</h2><p class="muted" style="margin:8px 0 14px">탐구노트 ${db.notes.length}건 · 돌아보기 ${db.reviews.length}건 · 학급별/차시별 PDF는 인쇄에서 저장해요.</p>
-  <h3 style="margin:16px 0 8px">📽️ 연결된 페이지</h3>
-  <div class="steps"><button class="sub" onclick="go('slides')">수업 프레젠테이션 자료</button><button class="sub" onclick="go('gallery')">우리 반 갤러리</button><button class="sub" onclick="go('learn')">배워요</button></div>
-  <div class="steps">${[5,6].map(g=>LESSONS5.map((l,i)=>`<button class="sub" onclick="gradeView=${g};lesson=${i+1};slide=0;go('slides')">${g}학년 ${i+1}차시 자료</button>`).join("")).join("")}</div>
+  <h3 style="margin:16px 0 4px">🎬 수업 슬라이드 (선생님용)</h3><p class="muted">차시를 누르면 TV용 큰 화면으로 열려요. ‘📝 선생님 노트’는 따로 뜨는 창에만 보여요.</p>
+  ${teachDecks()}
+  <h3 style="margin:22px 0 8px">📽️ 학생 화면 바로 가기</h3>
+  <div class="steps"><button class="sub" onclick="go('slides')">수업 자료</button><button class="sub" onclick="go('gallery')">우리 반 갤러리</button><button class="sub" onclick="go('learn')">배워요</button></div>
   <h3 style="margin:16px 0 8px">📖 레고 공식 조립 설명서 (선생님용 · 레고 로그인 필요)</h3>
   ${teacherGuides()}
   <p class="muted" style="margin-bottom:12px">공식 자료: <a href="https://education.lego.com/ko-kr/products/lego-education-computer-science-and-ai/45522/" target="_blank" rel="noopener">레고 에듀케이션 컴퓨터 사이언스&amp;AI</a> · 교사 포털에서 수업 프레젠테이션과 진행자 노트를 확인해요.</p>
@@ -564,11 +571,10 @@ $("gateForm").onsubmit=async e=>{e.preventDefault();const b=$("gateBtn"),pw=$("g
  if(!pw){fail("비밀번호를 넣어 주세요");return}
  $("gateMsg").textContent="";b.disabled=true;b.classList.add("loading");
  let d;try{d=await apiPost({action:"login",password:pw})}catch{fail("서버에 연결하지 못했어요. 다시 눌러 주세요");return}
- if(!d.ok&&d.error!=="unknown action"){fail({wrong:"비밀번호가 맞지 않아요",wait:"여러 번 틀려서 잠시 쉬고 있어요. 선생님께 말해 주세요",notset:"아직 비밀번호가 정해지지 않았어요. 선생님께 말해 주세요"}[d.error]||"입장하지 못했어요. 다시 눌러 주세요");return}
- if(d.ok){gate={token:d.token,full:d.full||[]};sessionStorage.setItem("lego-gate",JSON.stringify(gate))}
+ if(!d.ok){fail({wrong:"비밀번호가 맞지 않아요",wait:"여러 번 틀려서 잠시 쉬고 있어요. 선생님께 말해 주세요",notset:"아직 비밀번호가 정해지지 않았어요. 선생님께 말해 주세요"}[d.error]||"입장하지 못했어요. 다시 눌러 주세요");return}
+ gate={token:d.token,full:d.full||[]};sessionStorage.setItem("lego-gate",JSON.stringify(gate));
  b.className="gateBtn done";await pause(500);openApp()};
-/* 서버가 아직 예전 버전이면(입장 확인 기능 없음) 수업이 막히지 않게 문을 열어 둠. 서버를 새로 배포하면 저절로 잠김 */
-if(gate)openApp();else{$("gatePw").focus();apiJsonp("action=gate").then(d=>{if(d&&d.error==="unknown action")openApp()}).catch(()=>{})}
+if(gate)openApp();else $("gatePw").focus();
 </script>
 <dialog id="qModal" class="qDialog" aria-labelledby="qModalTitle" onclick="if(event.target===this)this.close()"></dialog></body>
 </html>
