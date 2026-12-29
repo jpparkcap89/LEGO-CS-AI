@@ -55,7 +55,7 @@ main{width:min(85vw,1500px);margin:auto;padding:16px 0 28px;display:grid;gap:20p
 .lesson h3{margin-bottom:8px}.lesson p{color:#5b6b8c;line-height:1.55}
 .tag{display:inline-block;border-radius:999px;padding:4px 12px;font-size:13px;font-weight:700;background:#eef3ff;color:#3B63F6;margin-bottom:10px}
 button.act{background:linear-gradient(120deg,rgba(59,99,246,.92),rgba(82,185,215,.92));box-shadow:inset 0 1px 0 rgba(255,255,255,.5),0 10px 24px rgba(59,99,246,.25);transition:.2s}button.act:active{transform:scale(.97)}button.act{color:#fff;border:none;border-radius:999px;padding:13px 24px;font-weight:800;cursor:pointer;min-height:50px;font-size:16px}
-button.sub{background:#ffe8cc;color:#a85b12;border:none;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;min-height:48px}
+button.sub,a.sub{background:#ffe8cc;color:#a85b12;border:none;border-radius:999px;padding:12px 20px;font-weight:700;cursor:pointer;min-height:48px}
 select,input,textarea{width:100%;padding:13px 16px;border:2px solid #e6ecf5;border-radius:16px;font-size:16px;font-family:inherit;background:#fff}
 label{font-weight:700;display:block;margin:14px 0 7px}
 textarea{min-height:84px;resize:vertical;line-height:1.5}
@@ -81,7 +81,7 @@ footer{text-align:center;color:#8a97b5;padding:10px 0 30px;font-size:13px}
 @media print{nav,header p,.rule,button{display:none}body{background:#fff}.card{box-shadow:none;border:1px solid #ccc}}
 .bInfo{display:grid;gap:8px;margin:12px 0 16px}.bInfo p{border-radius:14px;padding:9px 14px;font-size:14px;line-height:1.6;color:#44547a}.bInfo b{color:#1e2a4a;margin-right:6px}.bInfo span{display:inline-block;margin-right:10px}
 .officialGuide{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin:16px 0;padding:14px 18px;border-radius:18px;background:#fff8e6;border:2px solid #f0c078}
-.officialGuide a{display:inline-flex;align-items:center;gap:6px;min-height:50px;padding:10px 24px;border-radius:999px;background:linear-gradient(120deg,#2F55E8,#3B7BEA);color:#fff;font-size:18px;font-weight:800;text-decoration:none}.officialGuide a:focus-visible{outline:3px solid #1e2a4a;outline-offset:2px}.officialGuide small{font-size:14px;font-weight:600}
+.officialGuide a{display:inline-flex;align-items:center;gap:6px;min-height:50px;padding:10px 24px;border-radius:999px;background:linear-gradient(120deg,#2F55E8,#3B7BEA);color:#fff;font-size:18px;font-weight:800;text-decoration:none}.officialGuide a:focus-visible{outline:3px solid #1e2a4a;outline-offset:2px}.officialGuide small{font-size:14px;font-weight:600}.officialGuide .guideBook{margin:0;font-size:22px;font-weight:800}.officialGuide .guideBook b{font-size:28px;color:#b45309}
 .guideViewer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px;margin:16px 0;background:#eef3ff;border-radius:16px;padding:10px}
 .guidePages{display:flex;flex-direction:column;gap:8px;position:sticky;top:12px;align-self:start}
 .guideViewer button{border:none;border-radius:12px;background:white;color:#294fcf;font:inherit;font-weight:700;cursor:pointer;padding:10px;min-height:44px}
@@ -310,9 +310,10 @@ function autoFill(){if(!$("who"))return;const no=$("who").value,stu=no?(ROSTER[$
 function bindEntry(){if($("who")){if($("gradeSel"))$("gradeSel").value=gradeView;document.onkeydown=e=>{if(e.key==="Enter"&&view==="home"&&!me)enter()};fillWho().then(autoFill);;$("c").onchange=()=>fillWho().then(autoFill);$("who").onchange=autoFill}}
 function lessonPicker(){return `<div class="steps">${LESSONS().map(l=>`<button class="sub" style="${lesson===l.n?"outline:3px solid #3B63F6":""}" onclick="lesson=${l.n};render()">${l.n}차시 ${l.title}</button>`).join("")}</div>`}
 const guideCounts={"5-1":2,"5-2":2,"5-3":2,"5-4":2,"6-1":3,"6-2":2,"6-3":2,"6-4":2};
-/* 레고 교사 포털의 공식 조립 설명서(로그인 없이 열림): [주소 이름, 수업 ID, 책자 쪽] */
-const officialGuides={"5-1":["robot-food-service","C102",16],"5-2":["wake-up-call","C108",68],"5-3":["game-on","C111",80],"5-4":["dance-partner","C126",194],"6-1":["drop-from-the-top","C106",42],"6-2":["save-or-score","C116",118],"6-3":["funky-functions","C122",160],"6-4":["dance-trainer","C127",204]};
-function officialGuide(key){const [slug,id,page]=officialGuides[key];return `<div class="officialGuide"><a href="https://teach.legoeducation.com/ko-kr/computer-science/lesson/${slug}/building-instructions" target="_blank" rel="noopener">📖 레고 공식 설명서 열기 <small>(새 탭)</small></a><p><b>${id}</b> · 전체 그림을 크게 볼 수 있어요. 키트 책자(C1)로는 <b>${page}쪽</b>이에요.</p></div>`}
+/* 차시별 레고 수업 정보: [주소 이름, 수업 ID, 책자 쪽, Coding Canvas PIN]. 공식 설명서는 교사 로그인이 필요해 관리자 화면에만 둔다 */
+const officialGuides={"5-1":["robot-food-service","C102",16,1302],"5-2":["wake-up-call","C108",68,1308],"5-3":["game-on","C111",80,1311],"5-4":["dance-partner","C126",194,1326],"6-1":["drop-from-the-top","C106",42,1306],"6-2":["save-or-score","C116",118,1316],"6-3":["funky-functions","C122",160,1322],"6-4":["dance-trainer","C127",204,1327]};
+function officialGuide(key){const [,id,page,pin]=officialGuides[key];return `<div class="officialGuide"><p class="guideBook">📖 키트 책자(C1) <b>${page}쪽</b>을 펴세요 <small>${id}</small></p><a href="https://code.legoeducation.com/ko-kr/word/${pin}/connect/" target="_blank" rel="noopener">💻 Coding Canvas 열기 <small>(PIN ${pin})</small></a></div>`}
+function teacherGuides(){return [5,6].map(g=>`<div class="steps">${Object.keys(officialGuides).filter(k=>k[0]===String(g)).map(k=>{const [slug,id]=officialGuides[k];return `<a class="sub" style="display:inline-flex;align-items:center;text-decoration:none" href="https://teach.legoeducation.com/ko-kr/computer-science/lesson/${slug}/building-instructions" target="_blank" rel="noopener">${g}학년 ${k[2]}차시 (${id})</a>`}).join("")}</div>`).join("")}
 const coding={
  "5-1":"색이 감지됐을 때 테이블로 가기 → 색 막대마다 이벤트 더하기",
  "5-2":"버튼을 누를 때까지 소리와 움직임 반복하기 → 스누즈와 주석 더하기",
@@ -484,6 +485,8 @@ function render(){if(me)gradeView=me.grade;document.body.classList.toggle("locke
   <h3 style="margin:16px 0 8px">📽️ 연결된 페이지</h3>
   <div class="steps"><button class="sub" onclick="go('slides')">수업 프레젠테이션 자료</button><button class="sub" onclick="go('gallery')">우리 반 갤러리</button><button class="sub" onclick="go('learn')">배워요</button></div>
   <div class="steps">${[5,6].map(g=>LESSONS5.map((l,i)=>`<button class="sub" onclick="gradeView=${g};lesson=${i+1};slide=0;go('slides')">${g}학년 ${i+1}차시 자료</button>`).join("")).join("")}</div>
+  <h3 style="margin:16px 0 8px">📖 레고 공식 조립 설명서 (선생님용 · 레고 로그인 필요)</h3>
+  ${teacherGuides()}
   <p class="muted" style="margin-bottom:12px">공식 자료: <a href="https://education.lego.com/ko-kr/products/lego-education-computer-science-and-ai/45522/" target="_blank" rel="noopener">레고 에듀케이션 컴퓨터 사이언스&amp;AI</a> · 교사 포털에서 수업 프레젠테이션과 진행자 노트를 확인해요.</p>
   <div class="steps"><span>학급 필터 (연동 예정)</span><span>차시 필터 (연동 예정)</span></div>
   <table><tr><th>학급</th><th>차시</th><th>모둠</th><th>탐구 질문</th><th>설명</th></tr>${rows||'<tr><td colspan="5" class="muted">기록이 없어요</td></tr>'}</table>
