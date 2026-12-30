@@ -297,31 +297,60 @@ const noteExamples = {
   "5-2": ["레버를 하나만 내려도 멈추게 하면 얼마나 빨리 끌까?", "더 빨리 끌 것 같아요. 왜냐하면 할 일이 하나 줄어드니까요.", "두 개일 때는 5초, 하나일 때는 2초 걸렸어요.", "예측이 맞았어요. 하지만 너무 쉽게 꺼져서 잠은 덜 깰 것 같아요."],
   "5-3": ["캐릭터가 빨리 지나가도 센서가 알아볼까?", "빠르면 놓칠 것 같아요. 왜냐하면 색을 볼 시간이 짧으니까요.", "천천히는 5번 중 5번, 빨리는 5번 중 2번 소리가 났어요.", "예측대로 빠르면 놓쳤어요. 그래서 센서 앞에서 천천히 지나는 규칙을 만들었어요."],
   "5-4": ["팔을 반만 올려도 AI가 알아볼까?", "못 알아볼 것 같아요. 왜냐하면 배운 포즈와 다르니까요.", "끝까지 올리면 5번 중 5번, 반만 올리면 5번 중 1번 알아봤어요.", "예측이 거의 맞았어요. AI는 배운 자료와 비슷할 때 더 잘 알아봐요."],
-  "5-5": ["네 번의 탐구 가운데 가장 궁금했던 질문", "그때 우리가 했던 예측", "시험한 횟수와 결과를 숫자로", "예측과 달랐던 점과 그 까닭"],
+  "5-5": ["3차시 게임: 캐릭터가 빨리 지나가도 센서가 알아볼까?", "처음에는 빨라도 알아볼 줄 알았어요. 지금은 색을 볼 시간이 필요하다고 생각해요.", "5번 중 2번만 소리가 나서, 천천히 지나는 규칙으로 고쳤더니 5번 모두 났어요.", "조건문과 계속 반복을 함께 썼어요. 센서가 볼 시간도 중요하다는 것을 알았어요."],
   "6-1": ["몇 번 나누어 올라가야 가장 떨릴까?", "5번이 가장 떨릴 것 같아요. 왜냐하면 오래 기다리게 되니까요.", "3번은 별점 3점, 5번은 5점, 6번은 4점이었어요.", "예측이 맞았어요. 너무 많이 나누면 오히려 지루해졌어요."],
   "6-2": ["어느 위치 값이 가장 많이 막을까?", "0이 가장 많이 막을 것 같아요. 왜냐하면 가운데로 많이 찰 것 같아서요.", "10번씩 해 보니 −1은 3번, 0은 5번, 1은 2번 막았어요.", "예측이 맞았어요. 하지만 상대가 바뀌면 결과도 달라질 수 있어요."],
   "6-3": ["함수 하나를 바꾸면 곡이 얼마나 달라질까?", "많이 달라질 것 같아요. 왜냐하면 비트 함수를 여러 번 부르니까요.", "비트 함수에서 소리 하나를 바꾸니 곡의 네 곳이 바뀌었어요.", "예측이 맞았어요. 함수는 한 곳만 고쳐도 부르는 곳이 모두 바뀌어요."],
   "6-4": ["친구의 예시를 더하면 친구도 잘 알아볼까?", "더 잘 알아볼 것 같아요. 왜냐하면 AI가 친구 모습도 배우니까요.", "더하기 전 10번 중 4번, 더한 뒤 10번 중 8번 맞혔어요.", "예측이 맞았어요. 여러 사람의 예시를 모으니 치우침이 줄었어요."],
-  "6-5": ["우리 보안 시스템으로 풀고 싶었던 질문", "누가 열 수 있고 누가 못 열지 한 예측", "여러 친구가 열어 본 횟수와 결과를 숫자로", "예측과 달랐던 점과 다음에 고칠 점"]
+  "6-5": ["포즈 암호 상자: 우리 모둠만 열 수 있게 하려면 어떻게 할까?", "처음에는 포즈 하나면 될 줄 알았어요. 지금은 세 개는 이어야 안전하다고 생각해요.", "포즈가 하나일 때는 친구 5명 중 3명이 열었는데, 세 개로 늘리니 아무도 못 열었어요.", "변수로 맞힌 수를 세고 함수로 잠금을 열었어요. 안전할수록 외우기 어렵다는 것도 알았어요."]
 };
 const doWho = (who, menu) => `<div class="doPath"><span>${who}</span><b>${menu}</b><i>→</i><b>${lesson}차시</b><i>→</i>`;
-const doPic = t => [["질문", "❓"], ["예측", "🔮"], ["결과", "📊"], ["설명", "💬"], ["문장", "🗣️"], ["조건", "🔄"], ["다음", "🌱"]].find(x => t.includes(x[0]))[1];
-const doCard = (n, t, how, ex) => `<div class="doCard"><h3><em>${n}</em>${t}<i>${doPic(t)}</i></h3><p>${how}</p><p class="doEx"><b>${view === "slides" && noteExamples[gradeView + "-" + lesson].includes(ex) && lesson === 5 ? "적을 것" : "예"}</b> ${ex}</p></div>`;
+/* 5차시는 새 탐구가 아니라 1~4차시를 엮어 발표하고 전체를 돌아보는 시간이라 칸이 다름.
+   [칸 id, 제목, 쓰는 방법, 관리자·갤러리용 짧은 이름]. 저장 칸(q, pred…)은 다른 차시와 같음 */
+const FINAL = {
+  note: [["q", "발표할 작품과 탐구 질문", "가장 자랑하고 싶은 작품 하나와 그때의 질문을 골라요.", "작품과 질문"],
+    ["pred", "처음 생각과 달라진 생각", "“처음에는 <u>이렇게</u> 생각했는데, 지금은 <u>이렇게</u> 생각해요.”", "달라진 생각"],
+    ["res", "해결한 과정과 근거", "어떤 문제를 어떻게 고쳤나요? 시험한 횟수와 결과를 숫자로 적어요.", "해결 과정과 근거"],
+    ["exp", "작품에 쓴 개념과 알게 된 것", "배운 개념을 두 가지 넘게 이어서 설명해요.", "개념과 알게 된 것"]],
+  review: [["one", "다섯 차시 동안 달라진 나", "“처음에는 <u>이랬는데</u>, 지금은 <u>이래요</u>.”", "달라진 나"],
+    ["whatif", "어려웠던 순간과 해결 방법", "“<u>무엇</u>이 어려웠어요. <u>이렇게</u> 해결했어요.”", "어려움과 해결"],
+    ["next", "더 탐구하고 싶은 질문", "우리 생활에서 새로 궁금해진 것을 질문으로 써요.", "더 탐구할 질문"]]
+};
+const plain = t => t.replace(/<[^>]*>/g, "");
+const finalFields = kind => FINAL[kind].map(([id, t, how], i) => `<label for="${id}">${i + 1}. ${t}</label><textarea id="${id}" placeholder="${plain(how)}"></textarea>`).join("");
+/* 5차시에 우리 모둠의 1~4차시 탐구노트를 다시 보여 줌 */
+async function loadPastNotes() {
+  const box = $("pastNotes"); if (!box) return;
+  let list = null;
+  try { const d = await apiGet(`action=gallery&grade=${me.grade}&cls=${me.cls}`); if (d && d.ok) list = d.notes; } catch (e) {}
+  if (!box.isConnected) return;
+  const failed = !list;
+  if (failed) list = db.notes.filter(n => +n.grade === +me.grade && +n.cls === +me.cls);
+  const mine = list.filter(n => String(n.team) === String(me.team) && +n.lesson < 5);
+  box.innerHTML = [1, 2, 3, 4].map(n => {
+    const rows = mine.filter(x => +x.lesson === n), L = LESSONS()[n - 1];
+    return `<details style="background:${L.color}"${rows.length ? "" : ' class="none"'}><summary><b>${n}차시</b> ${L.title}${rows.length ? "" : " · 기록 없음"}</summary>${rows.map(x => `<p><b>질문</b> ${esc(x.q) || "-"}<br><b>예측</b> ${esc(x.pred) || "-"}<br><b>결과</b> ${esc(x.res) || "-"}<br><b>설명</b> ${esc(x.exp) || "-"}</p>`).join("") || "<p>저장한 탐구노트가 없어요. 친구들과 기억을 떠올려 봐요.</p>"}</details>`;
+  }).join("") + (failed ? `<p class="muted">선생님 시트에서 불러오지 못해 이 기기에 남은 기록만 보여요.</p>` : "");
+}
+const pastNotesBox = () => `<section class="past"><h3>📚 ${me.team}모둠의 지난 탐구 다시 보기</h3><div id="pastNotes" class="pastGrid"><p class="muted" role="status">지난 탐구노트를 불러오고 있어요</p></div></section>`;
+const doPic = t => [["달라진 나", "🌱"], ["달라진 생각", "💭"], ["해결", "🧗"], ["개념", "🧠"], ["질문", "❓"], ["예측", "🔮"], ["결과", "📊"], ["설명", "💬"], ["문장", "🗣️"], ["조건", "🔄"], ["다음", "🌱"]].find(x => t.includes(x[0]))[1];
+const doCard = (n, t, how, ex) => `<div class="doCard"><h3><em>${n}</em>${t}<i>${doPic(t)}</i></h3><p>${how}</p><p class="doEx"><b>예</b> ${ex}</p></div>`;
 const DO = {
   note1: k => `${doWho("👥 모둠이 함께, 기록관이 입력", "🛠️ 탐구노트")}<b>1번과 2번 쓰기</b></div><div class="doGrid">${doCard(1, "우리 모둠의 탐구 질문", "“<u>무엇</u>을 바꾸면 <u>무엇</u>이 어떻게 달라질까?”", noteExamples[k][0])}${doCard(2, "예측", "“<u>이렇게</u> 될 것 같아요. 왜냐하면 <u>까닭</u>.”", noteExamples[k][1])}</div>`,
   note2: k => `${doWho("👥 모둠이 함께, 기록관이 입력", "🛠️ 탐구노트")}<b>3번과 4번 쓰고 저장</b></div><div class="doGrid">${doCard(3, "탐구 과정과 결과", "“<u>몇 번</u> 해 보니 <u>몇 번</u> 됐어요.” 숫자로 적어요.", noteExamples[k][2])}${doCard(4, "설명", "예측과 결과를 견주어요. “<u>까닭</u> 때문인 것 같아요.”", noteExamples[k][3])}</div>`,
-  noteAll: k => `${doWho("👥 모둠이 함께, 기록관이 입력", "🛠️ 탐구노트")}<b>네 칸 쓰고 저장</b></div><div class="doGrid">${doCard(1, "탐구 질문", "무엇이 궁금했나요?", noteExamples[k][0])}${doCard(2, "예측", "어떻게 될 줄 알았나요?", noteExamples[k][1])}${doCard(3, "과정과 결과", "실제로 어떻게 됐나요?", noteExamples[k][2])}${doCard(4, "설명", "왜 그렇게 됐을까요?", noteExamples[k][3])}</div>`,
+  noteAll: k => `${doWho("👥 모둠이 함께, 기록관이 입력", "🛠️ 탐구노트")}<b>네 칸 쓰고 저장</b></div><div class="doGrid">${FINAL.note.map(([, t, how], i) => doCard(i + 1, t, how, noteExamples[k][i])).join("")}</div>`,
+  reviewAll: k => `${doWho("🙋 혼자서, 내 생각으로", "⭐ 돌아보기")}<b>세 칸 쓰고 저장</b><i>→</i><b>🎯 개념 스탬프</b></div><div class="doGrid three">${FINAL.review.map(([, t, how], i) => doCard(i + 1, t, how, reviewExamples[k][i])).join("")}</div>`,
   review: k => `${doWho("🙋 혼자서, 내 생각으로", "⭐ 돌아보기")}<b>세 칸 쓰고 저장</b><i>→</i><b>🎯 개념 스탬프</b></div><div class="doGrid three">${doCard(1, "내 말로 한 문장", `“${LESSONS()[lesson - 1].words.slice(0, 2).join(", ")}” 같은 오늘의 단어를 넣어요.`, reviewExamples[k][0])}${doCard(2, "조건을 바꾸면?", "“만약 <u>무엇</u>을 바꾸면 <u>이렇게</u> 될 것 같아요. 왜냐하면…”", reviewExamples[k][1])}${doCard(3, "다음에 해 볼 것", "아쉬운 점이나 새로 궁금한 점에서 찾아요.", reviewExamples[k][2])}</div>`
 };
 const doSlide = (kind, tag, title) => [tag, title, `<div class="doBox" data-do="${kind}"></div>`];
 for (const k in SLIDES) {
   const S = SLIDES[k], q = S.findIndex(x => x[0] === "탐구 질문"), show = S.findIndex(x => x[0] === "근거 고르기" || x[0] === "개념 연결");
   if (q >= 0) { S.splice(q + 1, 0, doSlide("note1", "지금 할 일", "✍️ 탐구노트에 질문과 예측을 써요")); S.splice(S.length - 1, 0, doSlide("note2", "지금 할 일", "📊 탐구노트에 결과와 설명을 써요")); }
-  else S.splice(show + 1, 0, doSlide("noteAll", "지금 할 일", "✍️ 발표할 내용을 탐구노트에 정리해요"));
-  S.push(doSlide("review", "지금 할 일", "⭐ 오늘을 돌아봐요"));
+  else S.splice(show + 1, 0, doSlide("noteAll", "지금 할 일", "✍️ 우리 탐구를 발표로 엮어요"));
+  S.push(k.endsWith("-5") ? doSlide("reviewAll", "지금 할 일", "⭐ 다섯 번의 탐구를 돌아봐요") : doSlide("review", "지금 할 일", "⭐ 오늘을 돌아봐요"));
 }
 function startSims() {
-  document.querySelectorAll("[data-do]").forEach(b => { const kind = b.dataset.do; b.innerHTML = DO[kind](gradeView + "-" + lesson) + (teach ? "" : `<button class="act" onclick="go('${kind === "review" ? "review" : "note"}');scrollTo(0,0)">${kind === "review" ? "⭐ 돌아보기 쓰러 가기" : "🛠️ 탐구노트 쓰러 가기"} →</button>`); });
+  document.querySelectorAll("[data-do]").forEach(b => { const kind = b.dataset.do; b.innerHTML = DO[kind](gradeView + "-" + lesson) + (teach ? "" : `<button class="act" onclick="go('${kind.startsWith("review") ? "review" : "note"}');scrollTo(0,0)">${kind.startsWith("review") ? "⭐ 돌아보기 쓰러 가기" : "🛠️ 탐구노트 쓰러 가기"} →</button>`); });
   document.querySelectorAll("[data-guide]").forEach(b => { const key = gradeView + "-" + lesson; b.innerHTML = officialGuide(key) + guideViewerHtml(key); selectGuide(1); });
   document.querySelectorAll("[data-ask]").forEach(b => { b.innerHTML = askHtml(LESSONS()[lesson - 1], gradeView + "-" + lesson); });
   document.querySelectorAll("[data-sim]").forEach(b => SIM[b.dataset.sim](b)); }

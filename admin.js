@@ -49,9 +49,11 @@ function adminStatus() {
   const by = (a, b) => ["반", "차시", "모둠", "번호"].reduce((n, k) => n || Number(a[k] || 0) - Number(b[k] || 0), 0);
   const table = (cols, rows) => rows.length ? `<div class="adminTable"><table><thead><tr>${cols.map(c => `<th>${c[0]}</th>`).join("")}</tr></thead><tbody>${rows.map(r => `<tr>${cols.map(c => `<td class="${c[2] || ""}">${c[1](r)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="adminEmpty">이 조건에 맞는 기록이 아직 없어요.</p>`;
   const f = (h, k, c) => [h, r => esc(r[k]) || "-", c];
+  /* 5차시는 칸 뜻이 달라 머리글도 다름. 전체 차시를 볼 때는 5차시 칸 이름을 함께 적음 */
+  const h5 = (kind, i, name) => adminF.lesson === "5" ? FINAL[kind][i][3] : adminF.lesson ? name : `${name}<br><small>5차시: ${FINAL[kind][i][3]}</small>`;
   let t;
-  if (adminF.kind === "notes") t = table([f("반", "반", "s"), f("차시", "차시", "s"), f("모둠", "모둠", "s"), f("탐구 질문", "질문"), f("예측", "예측"), f("탐구 결과", "탐구결과"), f("설명", "설명")], all("notes").sort(by));
-  else if (adminF.kind === "reviews") t = table([f("반", "반", "s"), f("차시", "차시", "s"), f("번호", "번호", "s"), f("이름", "이름", "n"), f("내 말로 설명", "내말로설명"), f("조건을 바꾸면", "조건을바꾸면"), f("다음에 하고 싶은 것", "다음에하고싶은것")], all("reviews").sort(by));
+  if (adminF.kind === "notes") t = table([f("반", "반", "s"), f("차시", "차시", "s"), f("모둠", "모둠", "s"), f(h5("note", 0, "탐구 질문"), "질문"), f(h5("note", 1, "예측"), "예측"), f(h5("note", 2, "탐구 결과"), "탐구결과"), f(h5("note", 3, "설명"), "설명")], all("notes").sort(by));
+  else if (adminF.kind === "reviews") t = table([f("반", "반", "s"), f("차시", "차시", "s"), f("번호", "번호", "s"), f("이름", "이름", "n"), f(h5("review", 0, "내 말로 설명"), "내말로설명"), f(h5("review", 1, "조건을 바꾸면"), "조건을바꾸면"), f(h5("review", 2, "다음에 하고 싶은 것"), "다음에하고싶은것")], all("reviews").sort(by));
   else {
     const who = {}, id = r => r["반"] + "-" + r["번호"];
     keys.forEach(k => adminRec[k].roster.forEach(r => { who[id(r)] = { ...r, got: {} }; }));
