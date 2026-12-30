@@ -183,6 +183,12 @@ footer{padding:6px 0 16px;font-size:15px}
 .slideStage .sCode,.slideStage .simRule{background:#fff;color:#35304F;border:4px solid var(--m);border-radius:24px}.slideStage .sCode div{background:var(--b)}.slideStage .sCode div.on{background:var(--d);color:#fff}.slideStage .sCode figcaption{color:#5A5478;font-weight:700}.slideStage .sCode figcaption button{color:var(--d);border-color:var(--m);background:#fff}
 .slideStage .sTable{border-radius:20px}.slideStage .sTable th{background:var(--d)}.slideStage .sTable th,.slideStage .sTable td{border-color:var(--b)}.slideStage .sTable tr:nth-child(odd) td{background:#FFFCF4}
 .slideStage .sSim .sub{color:var(--d);border-color:var(--m)}.slideStage .sSim .sub.done{background:var(--d);color:#fff;border-color:var(--d)}.slideStage .sSim .act,.slideStage .doBox .act{background:var(--d);box-shadow:none}.slideStage .simBox{border-color:var(--m)}.slideStage .simBox b,.slideStage .simClock:not(.hot){color:var(--d)}.slideStage .simPose.on{border-color:var(--d);color:var(--d)}
+.dia{display:flex;align-items:flex-start;justify-content:center;gap:12px;width:100%}.dia figure{margin:0;flex:0 1 190px;min-width:0}.dia svg{width:150px;height:150px;max-width:100%;display:block;margin:0 auto}.dia figcaption{text-wrap:balance;margin-top:8px;font-size:20px;font-weight:600;line-height:1.35}.dia figcaption b{color:var(--d);font-weight:800}.diaQ{display:grid;place-items:center;width:138px;height:138px;margin:6px auto 14px;border-radius:50%;background:var(--d);color:#fff;font-size:92px;font-weight:900;line-height:1}
+.diaTo{flex:0 1 90px;min-width:26px;height:22px;margin-top:64px;position:relative}.diaTo::before{content:"";position:absolute;left:0;right:14px;top:7px;height:8px;background:radial-gradient(circle,var(--d) 0 3.6px,transparent 4px) 0 0/16px 8px repeat-x}.diaTo::after{content:"";position:absolute;right:0;top:0;border:11px solid transparent;border-left:15px solid var(--d);border-right:0}
+.diaPairs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;width:100%}.diaPairs .dia{padding:16px 12px;box-sizing:border-box;gap:6px;border:4px solid #fff;border-radius:24px;background:rgba(255,255,255,.62)}.diaPairs .dia svg{width:112px;height:112px}.diaPairs .diaTo{flex-basis:46px;margin-top:45px}.diaPairs figcaption{font-size:18px}
+.diaLoop{width:100%;position:relative;padding-bottom:64px}.diaLoop .sSeq{flex-wrap:nowrap}.diaLoop .sSeq li{max-width:none;flex:1 1 0;min-width:0}.diaBack{position:absolute;bottom:18px;height:34px;border:5px solid var(--d);border-top:0;border-radius:0 0 20px 20px}.diaBack::before{content:"";position:absolute;left:-13px;top:-10px;border:11px solid transparent;border-bottom:15px solid var(--d);border-top:0}.diaBack b{position:absolute;left:50%;bottom:-20px;transform:translateX(-50%);white-space:nowrap;padding:4px 18px;border-radius:99px;background:var(--d);color:#fff;font-size:18px}
+.diaSvg{width:100%;max-width:500px;height:auto;display:block;margin:0 auto}.diaSvg text{font:700 21px "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;text-anchor:middle;fill:#35304F}.diaSvg .say{fill:var(--d);font-weight:800;font-size:22px}.diaSvg .num{font-size:50px;font-weight:900}
+@media(max-width:800px){.diaPairs{grid-template-columns:1fr}.dia figcaption{font-size:16px}.diaQ{width:84px;height:84px;font-size:56px}.diaTo{margin-top:35px}.diaLoop{padding:0}.diaLoop .sSeq{flex-wrap:wrap}.diaBack{display:none}}
 .slideStage .doPath span{background:var(--d)}.slideStage .doPath b{background:#fff;border:2px solid var(--m);color:var(--d)}.slideStage .doCard .doEx{background:rgba(255,255,255,.8);color:#45405F}.slideStage .doEx b{color:var(--d)}.slideStage .guideOpen{background:var(--d)}
 .teach .slideCard{background:none;border:0;box-shadow:none;padding:0}
 .bigTimer{color:var(--d);background:linear-gradient(125deg,var(--a),var(--b))}.bigTimer .btBar{background:rgba(255,255,255,.8)}.bigTimer .btBar i{background:var(--m)}.btRow button{background:#fff;color:var(--d)}.btRow button:first-child{background:var(--d);color:#fff}.bigTimer.hot{color:#B3202C;background:linear-gradient(125deg,#FFC9CF,#FFE3C9)}.bigTimer.hot .btBar{background:#fff}.bigTimer.hot .btBar i{background:#F2606E}
@@ -211,7 +217,8 @@ footer{padding:6px 0 16px;font-size:15px}
 <footer>질문하고 탐구하는 율포초 어린이 © lego.yulpo.es.kr</footer>
 <div id="toast"></div>
 <dialog id="bigTimer" class="bigTimer" aria-label="큰 타이머"></dialog>
-<script src="slides.js?v=8"></script>
+<script src="diagrams.js?v=1"></script>
+<script src="slides.js?v=9"></script>
 <script src="teacher.js?v=5"></script>
 <script>
 "use strict";
