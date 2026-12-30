@@ -143,7 +143,7 @@ const TEACHER = {
 
 /* 활동 안내 장(slides.js)의 노트를 같은 자리에 끼우고, 그 시간은 앞뒤 장에서 덜어 40분을 지킴 */
 {
-  const N1 = "모둠마다 크롬북 한 대로 탐구노트를 열고 1번과 2번을 써요. 나머지 친구는 문장을 불러 줘요.", N2 = "이번에는 3번과 4번이에요. 다 쓰면 저장하기를 누르고 미션 스탬프도 찍어요.", R = "이제 혼자 쓰는 시간이에요. 돌아보기를 열고 세 칸을 쓴 뒤 저장해요.";
+  const N1 = "모둠마다 크롬북 한 대로 탐구노트를 열고 1번과 2번을 써요. 나머지 친구는 문장을 불러 줘요.", N2 = "이번에는 3번과 4번이에요. 다 쓰면 저장하기를 눌러요.", R = "이제 혼자 쓰는 시간이에요. 돌아보기를 열고 세 칸을 쓴 뒤 저장해요. 먼저 마친 친구는 개념 스탬프 문제를 풀어요.";
   const take = (T, want, n) => { let i = T.length; while (n && i--) if (want(T[i][0])) { T[i][0]--; n--; i = T.length; } };
   for (const k in TEACHER) {
     const T = TEACHER[k], S = SLIDES[k], at = kind => S.findIndex(x => x[2].includes(`data-do="${kind}"`)) + 1, last = T.length - 1, fin = T[last][0], own = fin >= 10 ? 5 : fin - 2;

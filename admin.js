@@ -2,7 +2,7 @@
 /* 관리자 화면: 메뉴(수업 슬라이드 · 학생 화면 · 공식 조립 설명서 · 학생 활동 현황).
    활동 현황은 학급마다 서버(action:"admin")에서 기록을 받아 학급·차시·종류로 거름 */
 const ADMIN_MENU = [["decks", "🎬", "수업 슬라이드"], ["student", "📽️", "학생 화면 바로가기"], ["guides", "📖", "레고 공식 조립 설명서"], ["status", "📊", "학생 활동 현황"]];
-const ADMIN_KIND = [["notes", "탐구노트"], ["reviews", "돌아보기"], ["stamps", "미션 스탬프"]];
+const ADMIN_KIND = [["notes", "탐구노트"], ["reviews", "돌아보기"], ["stamps", "개념 스탬프"]];
 let adminTab = "decks", adminPw = "", adminBusy = false, adminErr = "";
 let adminF = { grade: 5, cls: "1", lesson: "", kind: "notes" };
 const adminRec = {}; /* "학년-반" → 서버에서 받은 기록 */
@@ -40,8 +40,10 @@ function adminStatus() {
   if (!adminPw) return filters + `<form class="adminAsk" onsubmit="event.preventDefault();adminUnlock()"><label for="adminPw2">기록을 보려면 관리자 비밀번호를 한 번 더 넣어 주세요.</label><p><input id="adminPw2" type="password" autocomplete="off"><button class="act">기록 불러오기</button></p>${adminErr ? `<p role="alert">${adminErr}</p>` : ""}</form>`;
   const keys = classKeys(), ready = keys.every(k => adminRec[k]);
   if (!ready) return filters + `<p class="adminEmpty" role="status">${adminErr ? `${adminErr} <button class="sub" onclick="adminErr='';adminView()">다시 시도</button>` : "⏳ 기록을 불러오고 있어요"}</p>`;
+  /* 예전 방식(질문·탐구노트·돌아보기) 스탬프는 시트에 남겨 두고 화면에서는 뺌 */
+  const isConcept = r => conceptsOf(r["학년"], r["차시"]).some(c => c.k === r["종류"]);
   const hit = r => !adminF.lesson || String(r["차시"]) === adminF.lesson;
-  const all = kind => keys.flatMap(k => adminRec[k][kind]).filter(hit);
+  const all = kind => keys.flatMap(k => adminRec[k][kind]).filter(r => hit(r) && (kind !== "stamps" || isConcept(r)));
   const where = `${adminF.grade}학년 ${adminF.cls ? adminF.cls + "반" : "전체 학급"} · ${adminF.lesson ? adminF.lesson + "차시" : "전체 차시"}`;
   const sums = `<div class="adminSums">${ADMIN_KIND.map(([k, t]) => `<div><small>${t}</small><b>${all(k).length}</b></div>`).join("")}<div><small>탐구노트를 쓴 모둠</small><b>${new Set(all("notes").map(r => r["반"] + "-" + r["모둠"])).size}</b></div></div>`;
   const by = (a, b) => ["반", "차시", "모둠", "번호"].reduce((n, k) => n || Number(a[k] || 0) - Number(b[k] || 0), 0);
@@ -55,7 +57,7 @@ function adminStatus() {
     keys.forEach(k => adminRec[k].roster.forEach(r => { who[id(r)] = { ...r, got: {} }; }));
     all("stamps").forEach(r => { const w = who[id(r)] = who[id(r)] || { ...r, got: {} }; (w.got[r["차시"]] = w.got[r["차시"]] || []).push(r["종류"]); });
     const ls = adminF.lesson ? [adminF.lesson] : ["1", "2", "3", "4", "5"];
-    t = table([f("반", "반", "s"), f("번호", "번호", "s"), f("이름", "이름", "n"), ...ls.map(n => [n + "차시", w => STAMPS.map(x => (w.got[n] || []).includes(x[0]) ? `<span title="${x[1]}">${x[2]}</span>` : `<span class="no" title="${x[1]} 아직">${x[2]}</span>`).join(" "), "c"])], Object.values(who).sort(by));
+    t = table([f("반", "반", "s"), f("번호", "번호", "s"), f("이름", "이름", "n"), ...ls.map(n => [n + "차시", w => conceptsOf(adminF.grade, n).map(c => `<span class="cpt${(w.got[n] || []).includes(c.k) ? " ok" : ""}">${(w.got[n] || []).includes(c.k) ? "✓ " : ""}${c.k}</span>`).join(" "), "c"])], Object.values(who).sort(by));
   }
   return filters + `<div class="adminHead"><h3>${where}</h3><p><button class="sub" onclick="adminReload()">↻ 새로 고침</button><button class="sub" onclick="window.print()">인쇄 · PDF 저장</button></p></div>${sums}${t}`;
 }

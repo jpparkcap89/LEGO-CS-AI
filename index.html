@@ -65,10 +65,11 @@ textarea{min-height:84px;resize:vertical;line-height:1.5}
 table{width:100%;border-collapse:collapse;font-size:15px}th,td{border-bottom:1px solid #e6ecf5;padding:10px 8px;text-align:left}
 .stampGrid{display:grid;gap:14px;grid-template-columns:1fr}@media(min-width:600px){.stampGrid{grid-template-columns:repeat(2,1fr)}}@media(min-width:960px){.stampGrid{grid-template-columns:repeat(3,1fr)}}
 .stampCard{padding:12px;border-radius:18px}.stampHead{display:flex;align-items:center;gap:8px;margin-bottom:8px}.stampHead .tag{margin:0;padding:3px 10px;background:#fff;flex:none}.stampHead h3{margin:0;font-size:16px;line-height:1.3;word-break:keep-all}
-.stampRow{display:grid;grid-template-columns:1fr 1.25fr 1fr;gap:6px}
+.stampRow{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
 .stampBtn{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-width:0;min-height:60px;padding:6px 2px;border:2px dashed #b9bec8;border-radius:14px;background:#f1f2f4;color:#5f6673;font-family:inherit;font-size:13px;font-weight:700;word-break:keep-all;cursor:pointer;transition:.25s}
 .stampBtn i{font-style:normal;font-size:24px;line-height:1.1;filter:grayscale(1);opacity:.5;transition:.25s}
-.stampBtn.on{border:2px solid var(--c);background:var(--bg);color:var(--c)}.stampBtn.on i{filter:none;opacity:1}
+.stampBtn.on{border:2px solid var(--c);background:var(--bg);color:var(--c)}.stampBtn.on i{filter:none;opacity:1}.stampBtn i svg{width:54px;height:54px;display:block}.stampBtn{min-height:92px;font-size:15px}.stampBtn.on{border-color:#2F55E8;background:#fff;color:#1e2a4a}.stampBtn:focus-visible,.conceptA button:focus-visible{outline:3px solid #F0A020;outline-offset:2px}
+.conceptDialog{margin:auto;border:0;border-radius:24px;padding:26px 30px;width:min(92vw,760px);max-height:94vh;overflow:auto;color:#1e2a4a;word-break:keep-all}.conceptDialog::backdrop{background:#101833aa}.conceptTop{display:flex;align-items:center;gap:18px}.conceptTop svg{width:104px;height:104px;flex:none}.conceptTop small{font-size:16px;color:#4a5a7d}.conceptTop h2{font-size:32px}.conceptQ{margin:16px 0;font-size:21px;font-weight:600;line-height:1.55}.conceptA{display:grid;gap:10px}.conceptA button{padding:14px 20px;border:2px solid #cfdaf0;border-radius:16px;background:#f7f9ff;color:inherit;font:inherit;font-size:19px;line-height:1.45;text-align:left;cursor:pointer}.conceptA button:not(:disabled):hover{border-color:#2F55E8}.conceptA button.no{opacity:.5;text-decoration:line-through}.conceptA button.yes{border-color:#0A7F57;background:#dff6ea;font-weight:700}.conceptMsg{margin-top:14px;font-size:18px;line-height:1.55}.conceptMsg.hint,.conceptMsg.good,.conceptWhy{padding:14px 18px;border-radius:16px;background:#fff3d6}.conceptMsg.good,.conceptWhy{background:#dff6ea}.conceptWhy{margin-top:16px;font-size:20px;line-height:1.6}.conceptEnd{margin-top:16px;text-align:right}
 .muted{color:#5b6b8c}.hidden{display:none}
 #toast{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:#3B63F6;color:#fff;font-weight:700;padding:13px 24px;border-radius:999px;box-shadow:0 12px 28px rgba(59,99,246,.3);opacity:0;transition:.3s;z-index:9;pointer-events:none}
 footer{text-align:center;color:#8a97b5;padding:10px 0 30px;font-size:13px}
@@ -200,7 +201,7 @@ footer{padding:6px 0 16px;font-size:15px}
 .adminLinks{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.adminLinks>div{padding:22px;border:1.5px solid #dbe4f5;border-radius:20px;background:#f7f9ff;text-align:center}.adminLinks i{display:block;font-style:normal;font-size:44px}.adminLinks b{display:block;margin:6px 0 14px;font-size:20px}.adminLinks p{display:flex;gap:8px;justify-content:center}
 .adminFilters{display:grid;gap:10px;padding-bottom:18px;border-bottom:1px solid #e1e8f5}.adminFilter{display:flex;flex-wrap:wrap;align-items:center;gap:6px}.adminFilter b{width:52px;font-size:16px}.adminFilter button{min-height:42px;padding:6px 18px;border:1.5px solid #cfdaf0;border-radius:99px;background:#fff;font:inherit;font-size:16px;font-weight:600;color:#40506f;cursor:pointer}.adminFilter button.on{background:#3B63F6;border-color:#3B63F6;color:#fff}
 .adminHead{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:18px 0 12px}.adminHead h3{font-size:22px}.adminHead p{display:flex;gap:8px}.adminSums{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-bottom:16px}.adminSums div{padding:12px 18px;border-radius:16px;background:#eef3ff}.adminSums small{display:block;font-size:15px;color:#4a5a7d}.adminSums b{font-size:28px}
-.adminTable{overflow-x:auto}.adminTable table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}.adminTable th{padding:10px 12px;background:#eef3ff;text-align:left;white-space:nowrap}.adminTable td{padding:10px 12px;border-bottom:1px solid #e1e8f5;text-align:left;vertical-align:top;min-width:150px;word-break:keep-all;overflow-wrap:anywhere}.adminTable td.s{min-width:48px}.adminTable td.n{min-width:84px}.adminTable td.c{min-width:92px;white-space:nowrap}.adminTable .no{opacity:.16;filter:grayscale(1)}.adminEmpty{padding:36px 0;text-align:center;font-size:17px;color:#56657f}.adminAsk{padding:28px 0 8px}.adminAsk p{display:flex;gap:10px;margin-top:10px;max-width:520px}.adminAsk input{flex:1}.adminAsk .act{white-space:nowrap}
+.adminTable{overflow-x:auto}.adminTable table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}.adminTable th{padding:10px 12px;background:#eef3ff;text-align:left;white-space:nowrap}.adminTable td{padding:10px 12px;border-bottom:1px solid #e1e8f5;text-align:left;vertical-align:top;min-width:150px;word-break:keep-all;overflow-wrap:anywhere}.adminTable td.s{min-width:48px}.adminTable td.n{min-width:84px}.adminTable td.c{min-width:92px;white-space:nowrap}.cpt{display:block;width:max-content;margin:2px 0;padding:2px 9px;border-radius:9px;background:#f0f2f7;color:#5d6880;font-size:14px}.cpt.ok{background:#dff6ea;color:#07593d;font-weight:700}.adminEmpty{padding:36px 0;text-align:center;font-size:17px;color:#56657f}.adminAsk{padding:28px 0 8px}.adminAsk p{display:flex;gap:10px;margin-top:10px;max-width:520px}.adminAsk input{flex:1}.adminAsk .act{white-space:nowrap}
 @media(max-width:800px){.adminMenu{grid-template-columns:1fr 1fr}.adminPill{display:none}.adminMenu button.on{background:#3B63F6}.adminLinks,.adminSums{grid-template-columns:1fr 1fr}}@media print{.adminMenu,.adminFilters,footer{display:none!important}.adminTable{overflow:visible}}
 .slideStage .doPath span{background:var(--d)}.slideStage .doPath b{background:#fff;border:2px solid var(--m);color:var(--d)}.slideStage .doCard .doEx{background:rgba(255,255,255,.8);color:#45405F}.slideStage .doEx b{color:var(--d)}.slideStage .guideOpen{background:var(--d)}
 .teach .slideCard{background:none;border:0;box-shadow:none;padding:0}
@@ -227,9 +228,10 @@ footer{padding:6px 0 16px;font-size:15px}
 <div id="toast"></div>
 <dialog id="bigTimer" class="bigTimer" aria-label="큰 타이머"></dialog>
 <script src="diagrams.js?v=2"></script>
-<script src="slides.js?v=10"></script>
-<script src="teacher.js?v=7"></script>
-<script src="admin.js?v=1"></script>
+<script src="slides.js?v=11"></script>
+<script src="concepts.js?v=1"></script>
+<script src="teacher.js?v=8"></script>
+<script src="admin.js?v=2"></script>
 <script>
 "use strict";
 const LESSONS5=[
@@ -331,8 +333,6 @@ function needGate(d){if(d&&d.error==="login"){sessionStorage.removeItem("lego-ga
 function apiGet(q){const u=q+"&t="+encodeURIComponent(gate&&gate.token||"");return apiJsonp(u).catch(()=>apiFetch(u)).then(needGate)}
 async function apiPost(body){const r=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"text/plain"},body:JSON.stringify({...body,t:gate&&gate.token||""})});return needGate(await r.json())}
 const ROLES=["질문장","빌더","코더","기록관"];
-/* 미션 스탬프 종류: [kind(시트 '종류' 값), 화면 이름, 아이콘, 글자·테두리색, 배경색]. db.stamps에는 "차시-kind"로 저장 */
-const STAMPS=[["질문","질문","❓","#c2344d","#ffe3e8"],["탐구노트","탐구노트 쓰기","📒","#8a5a00","#ffedbf"],["돌아보기","돌아보기","⭐","#2a4fd0","#dfe8ff"]];
 /* 학생 명단: 실제 운영에서는 별도 시트(명단)에서 Apps Script로 불러옵니다. 아래는 미리보기용 샘플입니다. */
 const ROSTER={}; [5,6].forEach(g=>{[1,2,3,4].forEach(c=>{ROSTER[g+"-"+c]=Array.from({length:28},(_,i)=>({no:i+1,name:(i+1)+"번 학생"}))})});
 const $=id=>document.getElementById(id);
@@ -341,7 +341,7 @@ let db=JSON.parse(localStorage.getItem("lego-db")||'{"notes":[],"stamps":{},"rev
 const save=()=>localStorage.setItem("lego-db",JSON.stringify(db));
 function confetti(){for(let i=0;i<50;i++){const d=document.createElement("div");d.textContent=["🎉","⭐","💙","✨"][i%4];d.style.cssText=`position:fixed;top:-30px;left:${Math.random()*100}vw;font-size:${16+Math.random()*16}px;z-index:20;pointer-events:none;transition:all ${1.4+Math.random()}s ease-in`;document.body.appendChild(d);requestAnimationFrame(()=>{d.style.top="105vh";d.style.transform=`rotate(${Math.random()*540-270}deg)`});setTimeout(()=>d.remove(),2600)}}
 function toast(t){const e=$("toast");e.textContent=t;e.style.opacity=1;setTimeout(()=>e.style.opacity=0,2200)}
-const NAV=[["home","🏠 홈"],["learn","🔍 배워요"],["slides","📽️ 수업 자료"],["note","🛠️ 탐구노트"],["review","⭐ 돌아보기"],["gallery","🖼️ 갤러리"],["stamp","🎯 미션 스탬프"],["build","🧩 조립 설명서"],["admin","⚙️"]];
+const NAV=[["home","🏠 홈"],["learn","🔍 배워요"],["slides","📽️ 수업 자료"],["note","🛠️ 탐구노트"],["review","⭐ 돌아보기"],["gallery","🖼️ 갤러리"],["stamp","🎯 개념 스탬프"],["build","🧩 조립 설명서"],["admin","⚙️"]];
 function renderNav(){const nav=$("nav");const old=nav.querySelector("button.on");const oldL=old?old.offsetLeft:6,oldW=old?old.offsetWidth:60;
 nav.innerHTML='<span id="navPill"></span>'+NAV.map(([k,t])=>`<button class="${view===k?"on":""}" onclick="go('${k}')">${t}</button>`).join("");
 const pill=$("navPill"),cur=nav.querySelector("button.on");pill.style.left=oldL+"px";pill.style.width=oldW+"px";
@@ -556,13 +556,7 @@ function draw(){const peek=sessionStorage.getItem("lego-admin")==="1"&&["slides"
   <label>4. 설명 (예측과 결과를 비교하면… 실패했다면 원인)</label><textarea id="exp"></textarea>
   <p style="margin-top:18px"><button class="act" onclick="saveNote()">탐구노트 저장하기</button></p></div>`}
  else if(view==="stamp"){if(needMe())return;
-  const mine=db.stamps[me.grade+"-"+me.cls+"-"+me.no]||[];
-  const has=(n,kind)=>mine.includes(n+"-"+kind),total=LESSONS().length*STAMPS.length;
-  const got=LESSONS().reduce((s,l)=>s+STAMPS.filter(([kind])=>has(l.n,kind)).length,0);
-  $("app").innerHTML=`<div class="card"><h2>🎯 미션 스탬프</h2><p class="muted" style="margin:8px 0 12px">차시마다 질문, 탐구노트 쓰기, 돌아보기를 마치면 스탬프를 눌러 색을 채워요.</p>
-  <div class="xp"><i style="width:${got/total*100}%"></i></div><p class="muted" style="margin-bottom:14px">모은 스탬프 ${got}/${total}</p>
-  <div class="stampGrid">${LESSONS().map(l=>`<div class="lesson stampCard" style="background:${l.color}"><div class="stampHead"><span class="tag">${l.n}차시</span><h3>${l.title}</h3></div>
-  <div class="stampRow">${STAMPS.map(([kind,label,icon,c,bg])=>`<button class="stampBtn${has(l.n,kind)?" on":""}" style="--c:${c};--bg:${bg}" aria-pressed="${has(l.n,kind)}" onclick="stamp(${l.n},'${kind}')"><i aria-hidden="true">${icon}</i>${label}</button>`).join("")}</div></div>`).join("")}</div></div>`}
+  stampView()}
  else if(view==="review"){if(needMe())return;
   $("app").innerHTML=`<div class="card">${lessonPicker()}<div class="qLabel"><h2 style="margin:0">⭐ 돌아보기 · ${L.n}차시</h2><button type="button" class="qHelp" onclick="openReviewHelp()">💡 돌아보기 쓰는 방법</button></div>
   <label for="one">1. 내 말로 설명 한 문장</label><textarea id="one" placeholder="오늘의 단어를 넣어 친구에게 알려 주듯 적어요 (${L.words.slice(0,3).join(", ")})"></textarea>
@@ -606,8 +600,6 @@ function draw(){const peek=sessionStorage.getItem("lego-admin")==="1"&&["slides"
 }
 function saveNote(){localStorage.removeItem(draftKey());const payload={action:"saveNote",key:Date.now()+"-"+Math.random().toString(36).slice(2,8),grade:me.grade,cls:me.cls,team:me.team,lesson,q:$("q").value,pred:$("pred").value,res:$("res").value,exp:$("exp").value};if(API_URL)apiPost(payload).catch(()=>toast("시트 저장 실패, 기기에 임시 저장했어요"));db.notes.push({grade:me.grade,cls:me.cls,team:me.team,lesson,q:$("q").value,pred:$("pred").value,res:$("res").value,exp:$("exp").value,at:Date.now()});save();confetti();toast("탐구노트 저장했어요 🎉");go("gallery")}
 function saveReview(){localStorage.removeItem(draftKey());const payload={action:"saveReview",key:Date.now()+"-"+Math.random().toString(36).slice(2,8),grade:me.grade,cls:me.cls,no:me.no,name:me.name,team:me.team,lesson,one:$("one").value,whatif:$("whatif").value,next:$("next").value};if(API_URL)apiPost(payload).catch(()=>toast("시트 저장 실패, 기기에 임시 저장했어요"));db.reviews.push({grade:me.grade,cls:me.cls,no:me.no,lesson,one:$("one").value,whatif:$("whatif").value,next:$("next").value,at:Date.now()});save();toast("돌아보기 저장했어요 ⭐")}
-function stamp(n,kind){const k=me.grade+"-"+me.cls+"-"+me.no,id=n+"-"+kind;db.stamps[k]=db.stamps[k]||[];if(db.stamps[k].includes(id)){toast("이미 찍은 스탬프예요");return}
- db.stamps[k].push(id);if(API_URL)apiPost({action:"stamp",grade:me.grade,cls:me.cls,no:me.no,name:me.name,lesson:n,kind}).catch(()=>{});save();confetti();toast(`${n}차시 ${kind} 스탬프 획득! 🏅`);render()}
 async function adminLogin(){try{const d=await apiPost({action:"admin",password:$("pw").value});if(d&&d.ok){adminPw=$("pw").value;sessionStorage.setItem("lego-admin","1");render()}else toast("비밀번호를 확인해 주세요")}catch(e){toast("서버 연결을 확인해 주세요")}}
 function showGate(msg){document.body.classList.add("gated");const b=$("gateBtn");b.disabled=false;b.className="gateBtn";$("gateMsg").textContent=msg||"";$("gatePw").value="";$("gatePw").focus()}
 function openApp(){document.body.classList.remove("gated");render()}
