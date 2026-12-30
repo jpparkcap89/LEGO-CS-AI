@@ -163,11 +163,6 @@ const TEACHER = {
 let teach = false, teachStart = 0, notesWin = null, notesTick = null;
 const teachKey = () => gradeView + "-" + lesson;
 const teachMin = (key, n) => TEACHER[key].slice(0, n).reduce((a, x) => a + x[0], 0);
-/* 관리자 화면에 넣는 차시 목록 */
-function teachDecks() {
-  return [[5, LESSONS5], [6, LESSONS6]].map(([g, ls]) => `<h4 class="deckGrade">${g}학년</h4><div class="deckGrid">${ls.map(l =>
-    `<button class="deck" style="--c:${l.color}" onclick="openTeach(${g},${l.n})"><small>${l.n}차시 · ${l.unit}</small><b>${l.title}</b><span>▶ ${SLIDES[g + "-" + l.n].length + 1}장 · 40분</span></button>`).join("")}</div>`).join("");
-}
 function openTeach(g, n) {
   if (sessionStorage.getItem("lego-admin") !== "1") return go("admin");
   gradeView = g; lesson = n; slide = 0; teach = true; teachStart = 0; view = "slides"; render(); scrollTo(0, 0);
@@ -176,14 +171,35 @@ function closeTeach() {
   teach = false; if (document.fullscreenElement) document.exitFullscreen();
   if (notesWin && !notesWin.closed) notesWin.close(); go("admin");
 }
+/* 수업 시간: 이 활동을 마칠 시각 / 40분. 누르면 수업 시작(다시 누르면 처음으로) */
+const paceText = () => { const s = teachStart ? Math.floor((Date.now() - teachStart) / 1000) : 0, end = teachMin(teachKey(), slide + 1); return { now: `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`, end, late: s > end * 60 }; };
+function drawPace() {
+  const b = $("pace"); if (!b) return;
+  const n = document.querySelector(".bandNow");
+  if (n) { n.hidden = !teachStart; n.style.left = Math.min(100, (Date.now() - teachStart) / 24000) + "%"; }
+  const p = paceText(); b.classList.toggle("late", p.late);
+  b.title = teachStart ? "누르면 시간을 처음으로 돌려요" : "누르면 수업 시간을 재기 시작해요";
+  b.innerHTML = `⏱ <b>${p.end}/40</b>분까지 <span>${teachStart ? `지금 ${p.now}` : "▶ 수업 시작"}</span>`;
+}
+function teachGo() {
+  if (teachStart && !confirmReset()) return;
+  teachStart = teachStart ? 0 : Date.now(); resetAsk = 0; drawPace(); drawNotes();
+}
+/* 실수로 눌러 시간이 지워지지 않게 3초 안에 두 번 눌러야 처음으로 */
+let resetAsk = 0;
+function confirmReset() { if (Date.now() - resetAsk < 3000) return true; resetAsk = Date.now(); toast("한 번 더 누르면 시간이 처음으로 돌아가요"); return false; }
+setInterval(() => { if (teach && teachStart) drawPace(); }, 1000);
 /* 화면을 그릴 때마다 호출: 선생님용이면 아래 조작 막대와 노트 창을 맞춤 */
 function syncTeach() {
   if (view !== "slides") teach = false;
   document.body.classList.toggle("teach", teach);
-  if (!teach) { $("teachBar").innerHTML = ""; return; }
+  if (!teach) { $("teachBar").innerHTML = $("band").innerHTML = ""; return; }
   const last = TEACHER[teachKey()].length - 1;
-  $("teachBar").innerHTML = `<button onclick="closeTeach()">✕ 마치기</button><span>${gradeView}학년 ${lesson}차시</span>${officialGuides[teachKey()]?`<span class="code">🔑 <b>${officialGuides[teachKey()][3]}</b></span><button onclick="window.open('https://code.legoeducation.com/ko-kr/word/${officialGuides[teachKey()][3]}/connect/','_blank','noopener')">💻 Coding Canvas</button>`:""}<button onclick="slide--;render()" ${slide ? "" : "disabled"}>← 이전</button><b>${slide + 1} / ${last + 1}</b><button class="next" onclick="slide++;render()" ${slide < last ? "" : "disabled"}>다음 →</button><button onclick="openNotes()">📝 선생님 노트</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">전체 화면</button>`;
-  drawNotes();
+  $("teachBar").innerHTML = `<button onclick="closeTeach()">✕ 마치기</button><button id="pace" class="pace" onclick="teachGo()"></button>${officialGuides[teachKey()]?`<span class="code">🔑 <b>${officialGuides[teachKey()][3]}</b></span><button onclick="window.open('https://code.legoeducation.com/ko-kr/word/${officialGuides[teachKey()][3]}/connect/','_blank','noopener')">💻 Coding Canvas</button>`:""}<button onclick="slide--;render()" ${slide ? "" : "disabled"}>← 이전</button><b>${slide + 1} / ${last + 1}</b><button class="next" onclick="slide++;render()" ${slide < last ? "" : "disabled"}>다음 →</button><button onclick="openNotes()">📝 선생님 노트</button><button onclick="document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()">전체 화면</button>`;
+  /* 40분 띠 그래프: 칸 너비 = 활동 시간. 지난 활동·지금 활동·남은 활동을 색으로 나누고, 빨간 바늘이 지금 시각 */
+  const names = ["표지", ...SLIDES[teachKey()].map(x => x[0])];
+  $("band").innerHTML = `<div class="bandRow">${TEACHER[teachKey()].map((x, i) => `<button style="flex-grow:${x[0]}" class="${i < slide ? "done" : i === slide ? "cur" : ""}" title="${names[i]} · ${x[0]}분 (${teachMin(teachKey(), i + 1)}/40분까지)" aria-label="${names[i]} ${x[0]}분" ${i === slide ? 'aria-current="step"' : ""} onclick="slide=${i};render()">${x[0] >= 3 ? names[i] + " " : ""}${x[0]}분</button>`).join("")}</div><i class="bandNow" hidden></i>`;
+  drawPace(); drawNotes();
 }
 const noteHtml = ([min, say, ans, help]) => `<h3>🗣️ 이렇게 말해요 <small>${min}분</small></h3><p class="say">${say}</p>${ans ? `<h3>✅ 예상 답·정답</h3><p>${ans}</p>` : ""}${help ? `<h3>🛟 막힐 때·살필 점</h3><p>${help}</p>` : ""}`;
 function openNotes() {
@@ -192,7 +208,7 @@ function openNotes() {
   const d = notesWin.document; d.open();
   d.write(`<!DOCTYPE html><html lang="ko"><meta charset="utf-8"><title>선생님 노트</title><style>body{font:18px/1.6 "Pretendard Variable",Pretendard,"Malgun Gothic",sans-serif;margin:0;color:#1e2a4a;word-break:keep-all}header{position:sticky;top:0;background:#eef3ff;padding:12px 20px;display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center}header b{font-size:20px}button{font:inherit;font-weight:700;min-height:42px;padding:6px 16px;border:0;border-radius:99px;background:#2F55E8;color:#fff;cursor:pointer}button:disabled{opacity:.4}main{padding:8px 20px 24px}h2{margin:10px 0 0;font-size:24px}h3{margin:18px 0 4px;font-size:16px;color:#56657f}p{margin:0}.say{font-size:22px;font-weight:700}.nextUp{margin-top:22px;padding:12px 16px;border-radius:14px;background:#fff3e0}#all{display:none}@media print{header,main{display:none}#all{display:block;font-size:12px}#all section{break-inside:avoid;border-bottom:1px solid #ccc;padding:6px 0}#all .say{font-size:13px}#all h3{margin:4px 0 0;font-size:11px}#all h2{font-size:15px}}</style><header><span id="clock"></span><button id="st">▶ 수업 시작</button><button id="pv">← 이전</button><button id="nx">다음 →</button><button id="pr">노트 인쇄</button></header><main id="m"></main><div id="all"></div></html>`);
   d.close();
-  d.getElementById("st").onclick = () => { teachStart = teachStart ? 0 : Date.now(); drawNotes(); };
+  d.getElementById("st").onclick = () => { teachStart = teachStart ? 0 : Date.now(); drawPace(); drawNotes(); };
   d.getElementById("pv").onclick = () => { if (slide) { slide--; render(); } };
   d.getElementById("nx").onclick = () => { if (slide < TEACHER[teachKey()].length - 1) { slide++; render(); } };
   d.getElementById("pr").onclick = () => notesWin.print();
@@ -203,7 +219,7 @@ const notesOpen = () => notesWin && !notesWin.closed && notesWin.document.getEle
 function drawClock() {
   if (!notesOpen()) return clearInterval(notesTick);
   const s = teachStart ? Math.floor((Date.now() - teachStart) / 1000) : 0;
-  notesWin.document.getElementById("clock").innerHTML = `⏱ <b>${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}</b> / 이 장은 ${teachMin(teachKey(), slide + 1)}분까지`;
+  notesWin.document.getElementById("clock").innerHTML = `⏱ <b>${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}</b> · 이 활동은 <b>${teachMin(teachKey(), slide + 1)}/40</b>분까지`;
 }
 function drawNotes() {
   if (!notesOpen()) return;
