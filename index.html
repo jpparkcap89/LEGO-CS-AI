@@ -10,6 +10,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
 @font-face{font-family:"Pretendard Variable";font-weight:45 920;font-style:normal;font-display:swap;src:url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/woff2/PretendardVariable.woff2") format("woff2-variations")}
+@font-face{font-family:"Aggro";font-weight:45 920;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/@noonnu/sb-aggro-b@0.1.0/fonts/sbaggrob-normal.woff") format("woff");ascent-override:92%;descent-override:28%;line-gap-override:0%}
+@font-face{font-family:"OneTitle";font-weight:45 920;font-display:swap;src:url("https://cdn.jsdelivr.net/npm/@noonnu/one-mobile-title@0.1.0/fonts/one-mobile-title-normal.woff") format("woff")}
 .logo{display:inline-flex;vertical-align:-10px;margin-right:2px}.logo svg{width:54px;height:54px;filter:drop-shadow(0 5px 8px rgba(168,100,0,.28))}
 
 nav{overflow:hidden}
@@ -185,6 +187,10 @@ footer{padding:6px 0 16px;font-size:15px}
 .teach .slideCard{background:none;border:0;box-shadow:none;padding:0}
 .bigTimer{color:var(--d);background:linear-gradient(125deg,var(--a),var(--b))}.bigTimer .btBar{background:rgba(255,255,255,.8)}.bigTimer .btBar i{background:var(--m)}.btRow button{background:#fff;color:var(--d)}.btRow button:first-child{background:var(--d);color:#fff}.bigTimer.hot{color:#B3202C;background:linear-gradient(125deg,#FFC9CF,#FFE3C9)}.bigTimer.hot .btBar{background:#fff}.bigTimer.hot .btBar i{background:#F2606E}
 @media (prefers-reduced-motion:no-preference){.coverArt svg{animation:bob 3s ease-in-out infinite alternate}@keyframes bob{from{transform:translateY(-6px)}to{transform:translateY(6px)}}}
+/* 슬라이드 글씨체: 제목·숫자=어그로체, 설명=원 모바일 제목체 */
+.slideStage,.slideStage button,.slideStage input{font-family:"OneTitle","Pretendard Variable",sans-serif}
+.slideStage h2,.slideStage h3,.slideStage b,.slideStage strong,.slideStage th,.slideStage summary,.slideStage .sBig,.slideStage .tag,.slideStage .simClock,.slideStage .act,.slideStage .guideOpen,.slideStage .doPath span,.slideStage .sSeq li::before,.slideStage .doCard h3 em,.bigTimer,.bigTimer button{font-family:"Aggro","Pretendard Variable",sans-serif;letter-spacing:-.01em}
+.slideStage h2{letter-spacing:-.02em;line-height:1.25}.slideStage .sCards>div>b,.slideStage .sCards>div>h3{display:block;margin-top:.25em}
 </style>
 </head>
 <body class="gated">
@@ -504,7 +510,7 @@ function fitSlide(){const f=document.querySelector(".slideStage .fit");if(!f)ret
  const st=f.parentElement,cs=getComputedStyle(st),W=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight),H=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
  const ok=z=>{f.style.zoom=z;f.style.width=W/z+"px";const b=f.getBoundingClientRect(),q=st.getBoundingClientRect();if(b.height>H+1)return false;for(const e of f.querySelectorAll("*")){const x=e.getBoundingClientRect();if(x.width&&(x.right>q.right-4||x.left<q.left+4))return false}return ![...f.querySelectorAll("*")].some(e=>e.scrollWidth>e.clientWidth+2&&e.clientWidth&&e.tagName!=="LI"&&getComputedStyle(e).display!=="inline"&&!e.closest("svg"))};
  let lo=.5,hi=3.6;for(let i=0;i<9;i++){const m=(lo+hi)/2;ok(m)?lo=m:hi=m}ok(lo)}
-let fitWait;const refit=()=>{clearTimeout(fitWait);fitWait=setTimeout(fitSlide,60)};
+let fitWait;const refit=()=>{clearTimeout(fitWait);fitWait=setTimeout(fitSlide,60)};if(document.fonts)document.fonts.addEventListener("loadingdone",refit);
 addEventListener("resize",refit);document.addEventListener("fullscreenchange",refit);document.addEventListener("toggle",e=>{if(e.target.closest&&e.target.closest(".fit"))refit()},true);
 document.addEventListener("click",e=>{const f=e.target.closest&&e.target.closest(".fit"),st=f&&f.parentElement;if(st)setTimeout(()=>{if(f.isConnected&&f.getBoundingClientRect().height>st.clientHeight-30)refit()},30)});
 function draw(){if(me&&!teach)gradeView=me.grade;document.body.classList.toggle("locked",!!me);if(!me&&!teach&&view!=="home"&&view!=="admin"){view="home";toast("먼저 연구원으로 입장해 주세요")} 
